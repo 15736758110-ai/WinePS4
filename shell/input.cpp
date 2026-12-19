@@ -253,7 +253,7 @@ uint32_t input_quick_combo_default() {
 
 std::string input_buttons_name(uint32_t buttons) {
     static const std::pair<uint32_t, const char *> NAMES[] = {
-        {ORBIS_PAD_BUTTON_TOUCH_PAD, "Touch pad"}, {ORBIS_PAD_BUTTON_OPTIONS, "OPTIONS"}, {ORBIS_PAD_BUTTON_L1, "L1"},
+        {ORBIS_PAD_BUTTON_TOUCH_PAD, "触控板"}, {ORBIS_PAD_BUTTON_OPTIONS, "OPTIONS"}, {ORBIS_PAD_BUTTON_L1, "L1"},
         {ORBIS_PAD_BUTTON_R1, "R1"},               {ORBIS_PAD_BUTTON_L2, "L2"},           {ORBIS_PAD_BUTTON_R2, "R2"},
         {ORBIS_PAD_BUTTON_L3, "L3"},               {ORBIS_PAD_BUTTON_R3, "R3"},           {ORBIS_PAD_BUTTON_CROSS, "Cross"},
         {ORBIS_PAD_BUTTON_CIRCLE, "Circle"},       {ORBIS_PAD_BUTTON_SQUARE, "Square"},   {ORBIS_PAD_BUTTON_TRIANGLE, "Triangle"},
@@ -271,15 +271,15 @@ bool input_combo_taken(uint32_t buttons, std::string &reason) {
     // (one of the desktop's own, part of one or more than one: pressing either would set off both)
     const auto clashes = [&](uint32_t own) { return (buttons & own) == buttons || (buttons & own) == own; };
     if (__builtin_popcount(buttons) < 2) {
-        reason = "Hold two buttons or more";
+        reason = "同时按住两个或更多按钮";
         return true;
     }
     if (clashes(CHORD)) {
-        reason = "L1+L2+R1+R2 gives the controller to a game and back";
+        reason = "L1+L2+R1+R2 将手柄交给游戏并切回";
         return true;
     }
     if (clashes(CLOSE)) {
-        reason = "OPTIONS + touch pad closes the program in front";
+        reason = "OPTIONS + 触控板关闭前台程序";
         return true;
     }
     return false;

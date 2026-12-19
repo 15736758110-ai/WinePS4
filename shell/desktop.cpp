@@ -1274,58 +1274,58 @@ struct Toggle {
 };
 
 const Toggle TOGGLES[] = {
-    {"Hang report", "Writes where Wine is stuck to hang.log when a program runs for 20 s and more", "WINEPS4_HANG_DUMP", "20", ""},
-    {"Wine debug messages", "Exceptions, DLL loading and every stub's message in wine.log (WINEDEBUG=+seh,+loaddll)", "WINEDEBUG", "+seh,+loaddll", ""},
-    {"Memory log", "Every mapping of WinePS4's memory layer in wine.log (slow)", "WINEPS4_VM_LOG", "1", ""},
-    {"File read log", "Every 10 s, the files each program asks Wine for most and its reads on them (bytes asked and got, reads at the end of the file) in wine.log; applies to programs started after", "WINEPS4_FILE_READ_LOG", "1", ""},
-    {"Budget log", "The PS4's budget for the app (open files, threads, memory) in wine.log, what holds files when they run out", "WINEPS4_FILES_LOG", "", "0"},
-    {"Keyboard log", "How the USB keyboard's presses arrive and where they go, in wine.log (never which keys)", "WINEPS4_KEY_LOG", "", "0"},
-    {"Socket option log", "The socket options the PS4's kernel refuses a program, each once, in wine.log", "WINEPS4_SOCKET_LOG", "", "0"},
-    {"Vulkan log", "Programs' swapchains and frames a second (Vulkan, Direct3D through DXVK) in wine.log", "WINEPS4_VULKAN_LOG", "", "0"},
-    {"Mouse log", "Every second the mouse moved, in wine.log: where it came from, its counts, the largest in one frame", "WINEPS4_MOUSE_LOG", "1", ""},
-    {"Audio log", "Programs' sound streams in wine.log: their formats, and when one ran dry (the program wrote it late)", "WINEPS4_AUDIO_LOG", "", "0"},
-    {"Thread profile", "Every 10 s in wine.log: each program's busiest threads, their CPU time and how often they ran, waited for a core, or slept and on what (the kernel's view, no signals); applies when WinePS4 starts again", "WINEPS4_THREAD_PROFILE", "1", ""},
-    {"Code profile", "Every 10 s in wine.log: where each program's busiest threads run (the code they spend their time in: the program's, a DLL's, Wine's), from the kernel's profiling timer; applies to programs started after", "WINEPS4_CODE_PROFILE", "1", ""},
-    {"Syscall profile", "Every 10 s in wine.log: the Windows calls each program crossed into Wine's Unix side for most, and how often (each crossing costs a 32-bit program two system calls on the PS4; what the 32-bit fast paths meet themselves isn't counted): what to make faster next; applies to programs started after", "WINEPS4_SYSCALL_PROFILE", "1", ""},
-    {"Full-quality sound resampling", "Wine's own filter when DirectSound changes a sound's rate (GTA San Andreas' engines): smoother highs, but it took a whole PS4 core; off: straight interpolation; applies to programs started after", "WINEPS4_SOUND_FIR", "1", ""},
-    {"Performance log", "Every 10 s in wine.log: each process's share of the CPU, the desktop's drawing time, free memory and who holds it", "WINEPS4_PERF_LOG", "", "0"},
-    {"Freeze report", "When the desktop stands still for 6 s: where each thread of the app is (the kernel's view too), in hang.log", "WINEPS4_FREEZE_REPORT", "", "0"},
-    {"Memory guard", "When the memory programs share is nearly gone, restarts a launcher's web window (Steam's) instead of the app standing still", "WINEPS4_MEMORY_GUARD", "", "0"},
-    {"Crash trace", "A program that crashes ends at once with where (its module and calls) in wine.log; off: Wine's debugger comes up, two more of the PS4's 7 processes", "WINEPS4_CRASH_TRACE", "", "0"},
-    {"Direct shared memory", "Tries programs' shared memory in the PS4's direct memory, not the 1 GiB all programs share (the PS4 refused it in v00.69); applies when WinePS4 starts again", "WINEPS4_SECTIONS_DIRECT", "1", ""},
-    {"Threads take turns", "Programs' threads get Windows-like time slices (round robin): games' busy waits don't hold a core", "WINEPS4_THREADS_RR", "", "0"},
-    {"GPU handover wait", "A GPU program started after another one ended waits 5 s and lets the PS4 finish resetting its compositor before it draws (Worms' game and GTA started twice broke the PS4's GPU)", "WINEPS4_GPU_WAIT", "", "0"},
-    {"Frames in shared memory", "A game's frames go to the desktop through memory both map: copied once, not through the socket (five copies of each 8 MiB frame before v01.10); off: through the socket; applies to programs started after", "WINEPS4_FRAMES_SHM", "", "0"},
-    {"Full-screen games shown directly", "A full-screen game's frame goes from its memory straight onto the screen (one copy, not three) while nothing of the desktop is over it; off: through its window and the desktop's scene, as before v01.12", "WINEPS4_FRAMES_DIRECT", "", "0"},
-    {"Frames sent apart","A game's frames go to the desktop from a thread of their own and it doesn't wait for the desktop (off: in its present, as before v00.85)", "WINEPS4_FRAMES_ASYNC", "", "0"},
-    {"USB mouse read directly", "The USB mouse's own reports (libSceUsbd) instead of the PS4's mouse library; applies when WinePS4 starts again. Closed other than by Power > Exit: plug the mouse in again for the PS4's menus", "WINEPS4_USB_MOUSE", "", "0"},
-    {"Shared code test", "Tests whether programs' processes could share one copy of Windows' DLLs: each program, as it starts, maps the same 8 MiB of code from a file and from shared memory, runs it and says in wine.log what it cost its memory; applies when WinePS4 starts again", "WINEPS4_CODESHARE_PROBE", "1", ""},
-    {"Fast waits", "Windows' events, mutexes and semaphores are kept in shared memory and every program changes and waits on them itself, not through Wine's server (as Proton's ntsync); off: every wait goes through wineserver, as before v01.09; applies when WinePS4 starts again", "WINEPS4_FAST_SYNC", "", "0"},
-    {"Fast waits for 32-bit programs", "A 32-bit program's (GTA IV's) waits, SetEvent and ReleaseMutex that need no sleeping are done in wow64.dll itself, with no crossing into Wine's Unix side (two kernel calls each); off: every one crosses, as before v01.14; applies to programs started after", "WINEPS4_FAST_SYNC_32", "", "0"},
-    {"Fast timer for 32-bit programs", "A 32-bit program's QueryPerformanceCounter is read from the CPU's clock in wow64.dll, with no crossing into Wine's Unix side (GTA IV reads it thousands of times a second); off: every read crosses, as before v01.17; needs Fast waits for 32-bit programs; applies to programs started after", "WINEPS4_FAST_QPC", "", "0"},
-    {"Fast yields for 32-bit programs", "A 32-bit program's Sleep(0) and SwitchToThread go straight to the kernel from wow64.dll, with no crossing; off: as before v01.17; needs Fast waits for 32-bit programs; applies to programs started after", "WINEPS4_FAST_YIELD", "", "0"},
-    {"Fast waits: block signals","The older, slower way for fast waits' lock: every lock and unlock blocks the thread's signals (two system calls more each), as v01.09-v01.12; off: Wine's signals that come meanwhile wait until the unlock; applies when WinePS4 starts again", "WINEPS4_SYNC_SIGMASK", "1", ""},
-    {"Vulkan call batching","A 32-bit program's drawing calls (DXVK's Direct3D 9-11) go to the GPU's driver in batches, not one crossing each: each crossing costs a 32-bit program two system calls on the PS4; off: one by one, as before v01.06; applies to programs started after", "WINEPS4_VK_BATCH", "", "0"},
-    {"Vulkan batch log", "Every 10 s in wine.log: how many of a 32-bit program's Vulkan calls went in batches, how many batches, and which calls sent them", "WINEPS4_VK_BATCH_LOG", "1", ""},
-    {"Server request profile", "Every 10 s in wine.log: how many requests Wine's server (wineserver) handled, how much of a core they took, which requests took the most, how many waits had to wait, and which processes asked; applies when WinePS4 starts again", "WINEPS4_SERVER_PROFILE", "1", ""},
-    {"32-bit call test","Measures what a 32-bit program's call into Wine costs (DXVK makes thousands a frame) and whether the PS4 allows the cheaper way Linux uses (an LDT selector), in wine.log as each program starts", "WINEPS4_CALL_PROBE", "1", ""},
-    {"Starvation guard","A thread left without a core for a second is raised for a moment; applies when WinePS4 starts again", "WINEPS4_GUARD", "", "0"},
-    {"C: drive check","At every start, the C: drive is checked for the Windows files every start needs; when some are missing (deleted over FTP, or lost when the console was switched off), the missing ones are put back from WinePS4's package and nothing you changed is replaced; off: as before v01.32; applies when WinePS4 starts again", "WINEPS4_PREFIX_REPAIR", "", "0"},
-    {"GTA IV video memory","GTA IV gets 2048 MB of video memory, not 512 MB: in its process Wine's Windows graphics say 128 MB of video memory, so the game reads the shared memory (as DXVK's own GTA IV rule), and the machine is said to have 4096 MB, half of which that is; off: 512 MB, as before v01.34; applies when GTA IV starts again", "WINEPS4_GTA4_VRAM", "", "0"},
-    {"Programs see the PS4's memory","Windows programs are told the machine has the app's memory (about 5 GB), not the 636 MB the PS4's system gives (less than they were told is free: games checking for 1-2 GB of RAM took it); Chromium programs (Steam's web helper) keep 636 MB; off: 636 MB for all, as before v01.36; applies to programs started after", "WINEPS4_REAL_RAM", "", "0"},
-    {"Server waits with kqueue","Wine's server (wineserver) is woken with only the descriptors that are ready (the kernel's kqueue), not by checking every open one each time; off: poll() over all of them, as before v01.20; applies when WinePS4 starts again", "WINEPS4_SERVER_KQUEUE", "", "0"},
-    {"Folder change watching","A program that waits for changes in a folder (launchers, Java's watch service, editors) is told of them: the PS4 has no inotify, so watched folders are listed again every 25 ms to 2 s and compared; off: such a wait never ends, as before v01.20; applies when WinePS4 starts again", "WINEPS4_DIR_POLL", "", "0"},
-    {"Heap: delay frees", "For a game that crashes using memory it has just freed: each freed heap block is held back for a while before it can be handed out again (Proton's WINE_HEAP_DELAY_FREE); costs some memory; best set for one game on its own settings page; applies to programs started after", "WINE_HEAP_DELAY_FREE", "1", ""},
-    {"Heap: zero new memory", "For a game that crashes or glitches reading memory it never set: every heap block it gets is zeroed, as Windows' fresh pages often are (Proton's WINE_HEAP_ZERO_MEMORY); a little slower; best set for one game; applies to programs started after", "WINE_HEAP_ZERO_MEMORY", "1", ""},
-    {"Heap: high addresses first", "For a game that crashes when its heap sits low in memory: the heap takes address space from the top down (Proton's WINE_HEAP_TOP_DOWN); best set for one game; applies to programs started after", "WINE_HEAP_TOP_DOWN", "1", ""},
-    {"Hot files kept open","A file a program reads again and again (a game's archive read a little at a time) stays open in the program, up to 32 such files, so it no longer asks Wine's server for the file before every read; they count in the PS4's open-file budget like any other; off: every read asks, as before v01.25; applies when WinePS4 starts again", "WINEPS4_HOT_FILES", "", "0"},
-    {"TLS log", "Each HTTPS connection a program makes through Windows' own TLS (WinHTTP, WinINet, Schannel) in wine.log: the program, the server, the protocol and cipher, or why it failed; applies to programs started after", "WINEPS4_TLS_LOG", "", "0"},
-    {"Video playback", "Games' videos and cutscenes (Media Foundation, DirectShow, Windows Media: MP4, WMV, AVI, MPEG) decoded with FFmpeg; off: no picture or sound in them, as before v01.24; applies to programs started after", "WINEPS4_MEDIA", "", "0"},
-    {"Video log", "Each video a program opens in wine.log: its streams and formats, the decoders it uses and the frames they gave, and why one failed; applies to programs started after", "WINEPS4_MEDIA_LOG", "1", ""},
-    {"Launchers' windows wait during games","A launcher's web window (Steam's, Epic's) that starts again while a game runs waits until the game ends, before it loads anything: it no longer reloads Steam's whole window every 30 s under a game (the memory guard ended it, Steam started it again; the game stuttered each time); Steam's window comes back when the game ends; off: it starts at once, as before v01.27", "WINEPS4_WEB_HELPER_WAIT", "", "0"},
-    {"Sound: 80 ms ahead","Every program's sound stream holds at least 80 ms, so a sound thread late by a few milliseconds isn't heard (XAudio2 and XACT games asked for 30 ms: Bully's sound broke up about once a second); off: the buffer each program asks for, as before v01.27; applies to programs started after", "WINEPS4_AUDIO_BUFFER_MS", "", "0"},
-    {"Sound: XACT streams read ahead","An XACT game's streamed music and voices (Bully's) have their next second read from the disk ahead by a thread of its own; before, the sound mixer read it itself when it was due and all of the game's sound stopped while the disk was slow (50-70 ms each time); off: as before v01.28; applies to programs started after", "WINEPS4_XACT_READ_AHEAD", "", "0"},
-    {"Sound: XACT banks read where they start","An XACT game's streamed sound banks that sit inside a bigger file (Bully keeps its music, speech and ambience that way) have their sound read from where each bank starts; before, it was read from the file's start and other data played as noise (a bug in Wine's XACT); off: as before v01.29; applies to programs started after", "WINEPS4_XACT_BANK_OFFSET", "", "0"},
+    {"卡死报告", "当程序运行 20 秒以上仍卡住时，把 Wine 卡在哪里写入 hang.log", "WINEPS4_HANG_DUMP", "20", ""},
+    {"Wine 调试消息", "在 wine.log 记录异常、DLL 加载及每个桩函数的消息（WINEDEBUG=+seh,+loaddll）", "WINEDEBUG", "+seh,+loaddll", ""},
+    {"内存日志", "在 wine.log 记录 WinePS4 内存层的每一次映射（较慢）", "WINEPS4_VM_LOG", "1", ""},
+    {"文件读取日志", "每 10 秒在 wine.log 记录各程序向 Wine 请求最多的文件及其读取情况（请求与实际读到的字节、文件末尾读取）；对之后启动的程序生效", "WINEPS4_FILE_READ_LOG", "1", ""},
+    {"配额日志", "在 wine.log 记录 PS4 给应用的配额（打开文件、线程、内存），以及耗尽时是哪些程序占用着文件", "WINEPS4_FILES_LOG", "", "0"},
+    {"键盘日志", "在 wine.log 记录 USB 键盘的按键如何到达、去往何处（绝不记录具体按键）", "WINEPS4_KEY_LOG", "", "0"},
+    {"套接字选项日志", "在 wine.log 记录 PS4 内核拒绝程序使用的套接字选项，每项一次", "WINEPS4_SOCKET_LOG", "", "0"},
+    {"Vulkan 日志", "在 wine.log 记录程序的交换链与每秒帧数（Vulkan、经 DXVK 的 Direct3D）", "WINEPS4_VULKAN_LOG", "", "0"},
+    {"鼠标日志", "每秒在 wine.log 记录鼠标移动情况：来自何处、计数、单帧内最大值", "WINEPS4_MOUSE_LOG", "1", ""},
+    {"音频日志", "在 wine.log 记录程序的声音流：其格式，以及何时声音断流（程序写入过晚）", "WINEPS4_AUDIO_LOG", "", "0"},
+    {"线程剖析", "每 10 秒在 wine.log 记录各程序最繁忙的线程、其 CPU 占用，以及运行、等待核心、休眠及等待对象的次数（内核视角，不含信号）；在 WinePS4 下次重启后生效", "WINEPS4_THREAD_PROFILE", "1", ""},
+    {"代码剖析", "每 10 秒在 wine.log 记录各程序最繁忙线程运行在何处（耗时所在代码：程序自身、某个 DLL、Wine），取自内核剖析定时器；对之后启动的程序生效", "WINEPS4_CODE_PROFILE", "1", ""},
+    {"系统调用剖析", "每 10 秒在 wine.log 记录各程序最多跨进 Wine Unix 侧的 Windows 调用及次数（每次跨进在 PS4 上让 32 位程序付出两次系统调用；32 位快速路径自身相遇的部分不计入）：供后续优化参考；对之后启动的程序生效", "WINEPS4_SYSCALL_PROFILE", "1", ""},
+    {"全音质声音重采样", "DirectSound 改变声音采样率时使用 Wine 自带滤波器（GTA San Andreas 的引擎声）：高音更平滑，但会占满 PS4 一个核心；关闭：直接插值；对之后启动的程序生效", "WINEPS4_SOUND_FIR", "1", ""},
+    {"性能日志", "每 10 秒在 wine.log 记录各进程 CPU 占比、桌面绘制耗时、空闲内存及占用者", "WINEPS4_PERF_LOG", "", "0"},
+    {"冻结报告", "桌面静止 6 秒时，把应用各线程所在位置（含内核视角）写入 hang.log", "WINEPS4_FREEZE_REPORT", "", "0"},
+    {"内存保护", "程序共享内存接近耗尽时，重启启动器的网页窗口（Steam 的），而不是让应用僵住", "WINEPS4_MEMORY_GUARD", "", "0"},
+    {"崩溃回溯", "崩溃的程序立即结束并在 wine.log 记录位置（其模块与调用链）；关闭：弹出 Wine 调试器，再多占 PS4 七个进程中的两个", "WINEPS4_CRASH_TRACE", "", "0"},
+    {"直接共享内存", "尝试把程序共享内存放在 PS4 直接内存，而非所有程序共享的 1 GiB（v00.69 时 PS4 拒绝过）；在 WinePS4 下次重启后生效", "WINEPS4_SECTIONS_DIRECT", "1", ""},
+    {"线程轮转", "程序线程获得类似 Windows 的时间片（轮转调度）：游戏的忙等不会一直占住一个核心", "WINEPS4_THREADS_RR", "", "0"},
+    {"GPU 交接等待", "一个 GPU 程序在另一个结束后启动时，等待 5 秒让 PS4 完成合成器重置再绘制（Worms 和 GTA 连开两次曾弄坏 PS4 的 GPU）", "WINEPS4_GPU_WAIT", "", "0"},
+    {"共享内存传帧", "游戏帧经双方都映射的内存送到桌面：只拷贝一次，不经套接字（v01.10 前每帧 8 MiB 要拷五份）；关闭：经套接字；对之后启动的程序生效", "WINEPS4_FRAMES_SHM", "", "0"},
+    {"全屏游戏直出", "全屏游戏帧从其内存直接上屏（只拷一份而非三份），且桌面内容不叠在其上；关闭：像 v01.12 前那样经其窗口和桌面场景合成", "WINEPS4_FRAMES_DIRECT", "", "0"},
+    {"帧异步发送","游戏帧由独立线程送往桌面，不等桌面就绪（关闭：在呈现线程内发送，如 v00.85 前）", "WINEPS4_FRAMES_ASYNC", "", "0"},
+    {"直读 USB 鼠标", "直接读取 USB 鼠标自身报告（libSceUsbd），而非 PS4 鼠标库；在 WinePS4 下次重启后生效。除通过「电源 > 退出」关闭外，需重新插拔鼠标才能回到 PS4 菜单", "WINEPS4_USB_MOUSE", "", "0"},
+    {"共享代码测试", "测试各程序进程能否共享同一份 Windows DLL：各程序启动时从文件和共享内存映射同一段 8 MiB 代码，运行后在 wine.log 记录其内存代价；在 WinePS4 下次重启后生效", "WINEPS4_CODESHARE_PROBE", "1", ""},
+    {"快速等待", "Windows 事件、互斥体、信号量保存在共享内存，各程序自行变更和等待，不经 Wine 服务器（类似 Proton 的 ntsync）；关闭：每次等待都经 wineserver，如 v01.09 前；在 WinePS4 下次重启后生效", "WINEPS4_FAST_SYNC", "", "0"},
+    {"32 位程序快速等待", "32 位程序（GTA IV）无需休眠的等待、SetEvent 和 ReleaseMutex 在 wow64.dll 内完成，不跨进 Wine Unix 侧（每次各两次内核调用）；关闭：每次都跨进，如 v01.14 前；对之后启动的程序生效", "WINEPS4_FAST_SYNC_32", "", "0"},
+    {"32 位程序快速计时", "32 位程序的 QueryPerformanceCounter 在 wow64.dll 内直接读 CPU 时钟，不跨进 Wine Unix 侧（GTA IV 每秒读取数千次）；关闭：每次读取都跨进，如 v01.17 前；需开启「32 位程序快速等待」；对之后启动的程序生效", "WINEPS4_FAST_QPC", "", "0"},
+    {"32 位程序快速让出", "32 位程序的 Sleep(0) 和 SwitchToThread 从 wow64.dll 直接进内核，不跨进；关闭：如 v01.17 前；需开启「32 位程序快速等待」；对之后启动的程序生效", "WINEPS4_FAST_YIELD", "", "0"},
+    {"快速等待：屏蔽信号","快速等待加锁的旧做法（较慢）：每次加锁解锁都屏蔽线程信号（各多两次系统调用），如 v01.09–v01.12；关闭：期间到达的 Wine 信号等待到解锁后再处理；在 WinePS4 下次重启后生效", "WINEPS4_SYNC_SIGMASK", "1", ""},
+    {"Vulkan 调用批处理","32 位程序的绘制调用（DXVK 的 Direct3D 9-11）分批送往 GPU 驱动，而非每次单独跨进：每次跨进让 32 位程序在 PS4 付出两次系统调用；关闭：逐条发送，如 v01.06 前；对之后启动的程序生效", "WINEPS4_VK_BATCH", "", "0"},
+    {"Vulkan 批处理日志", "每 10 秒在 wine.log 记录 32 位程序有多少 Vulkan 调用走了批处理、多少批、由哪些调用发出", "WINEPS4_VK_BATCH_LOG", "1", ""},
+    {"服务器请求剖析", "每 10 秒在 wine.log 记录 Wine 服务器（wineserver）处理了多少请求、占了多少核心、哪些请求最耗时、有多少等待落空、由哪些进程发起；在 WinePS4 下次重启后生效", "WINEPS4_SERVER_PROFILE", "1", ""},
+    {"32 位调用测试","各程序启动时在 wine.log 测量 32 位程序调用进 Wine 的代价（DXVK 每帧达数千次），以及 PS4 是否允许 Linux 所用的更省方式（LDT 选择器）", "WINEPS4_CALL_PROBE", "1", ""},
+    {"饥饿保护","某个线程一秒内分不到核心时，临时提升其优先级；在 WinePS4 下次重启后生效", "WINEPS4_GUARD", "", "0"},
+    {"C: 盘检查","每次启动检查 C: 盘是否具备启动所需的 Windows 文件；缺失时（经 FTP 删除、或主机断电丢失）从 WinePS4 包内补回缺失文件，不会覆盖您改动过的内容；关闭：如 v01.32 前；在 WinePS4 下次重启后生效", "WINEPS4_PREFIX_REPAIR", "", "0"},
+    {"GTA IV 显存","给 GTA IV 分配 2048 MB 显存而非 512 MB：在其进程内 Wine 的 Windows 图形报 128 MB 显存，故游戏读取共享内存（遵循 DXVK 自身的 GTA IV 规则），并报整机 4096 MB、其中一半可用；关闭：512 MB，如 v01.34 前；在 GTA IV 下次重启后生效", "WINEPS4_GTA4_VRAM", "", "0"},
+    {"程序识别 PS4 内存","告知 Windows 程序本机拥有应用内存（约 5 GB），而非 PS4 系统给出的 636 MB（告知空闲少于实际会被占用：检查 1–2 GB 内存的游戏会受影响）；Chromium 程序（Steam 网页辅助）仍保留 636 MB；关闭：全部 636 MB，如 v01.36 前；对之后启动的程序生效", "WINEPS4_REAL_RAM", "", "0"},
+    {"服务器 kqueue 等待","Wine 服务器（wineserver）仅在就绪的描述符上被唤醒（内核 kqueue），而非每次检查所有打开的描述符；关闭：对全部描述符做 poll()，如 v01.20 前；在 WinePS4 下次重启后生效", "WINEPS4_SERVER_KQUEUE", "", "0"},
+    {"文件夹变更监视","等待文件夹变化的程序（启动器、Java 监视服务、编辑器）会收到通知：PS4 无 inotify，故每 25 毫秒至 2 秒重新列出被监视文件夹并比对；关闭：这类等待永不结束，如 v01.20 前；在 WinePS4 下次重启后生效", "WINEPS4_DIR_POLL", "", "0"},
+    {"堆：延迟释放", "针对使用刚释放内存而崩溃的游戏：每个释放的堆块保留一段时间后再重新分配（Proton 的 WINE_HEAP_DELAY_FREE）；占用一些内存；最好在单个游戏的独立设置页开启；对之后启动的程序生效", "WINE_HEAP_DELAY_FREE", "1", ""},
+    {"堆：新内存清零", "针对读取未设置内存而崩溃或花屏的游戏：其获得的每个堆块都清零，如同 Windows 新页通常的做法（Proton 的 WINE_HEAP_ZERO_MEMORY）；略慢；最好针对单个游戏开启；对之后启动的程序生效", "WINE_HEAP_ZERO_MEMORY", "1", ""},
+    {"堆：高地址优先", "针对堆位于低内存而崩溃的游戏：堆从高地址向下分配（Proton 的 WINE_HEAP_TOP_DOWN）；最好针对单个游戏开启；对之后启动的程序生效", "WINE_HEAP_TOP_DOWN", "1", ""},
+    {"热文件保持打开","程序反复读取的文件（逐段读取的游戏归档）在程序内保持打开，最多 32 个，从而每次读取前不再向 Wine 服务器请求文件；它们与其他文件一样计入 PS4 打开文件配额；关闭：每次读取都请求，如 v01.25 前；在 WinePS4 下次重启后生效", "WINEPS4_HOT_FILES", "", "0"},
+    {"TLS 日志", "在 wine.log 记录程序经 Windows 自带 TLS（WinHTTP、WinINet、Schannel）建立的每条 HTTPS 连接：程序、服务器、协议与加密套件，或失败原因；对之后启动的程序生效", "WINEPS4_TLS_LOG", "", "0"},
+    {"视频播放", "游戏视频与过场动画（Media Foundation、DirectShow、Windows Media：MP4、WMV、AVI、MPEG）用 FFmpeg 解码；关闭：其中无画面或声音，如 v01.24 前；对之后启动的程序生效", "WINEPS4_MEDIA", "", "0"},
+    {"视频日志", "在 wine.log 记录程序打开的每个视频：其流与格式、所用解码器及产出帧数，或失败原因；对之后启动的程序生效", "WINEPS4_MEDIA_LOG", "1", ""},
+    {"游戏期间等待启动器窗口","游戏运行期间再次启动的启动器网页窗口（Steam、Epic）会等待游戏结束后再加载内容：不再在游戏运行中每 30 秒重载 Steam 整个窗口（内存保护会结束它，Steam 又重启；每次游戏都卡顿）；Steam 窗口在游戏结束后恢复；关闭：立即启动，如 v01.27 前", "WINEPS4_WEB_HELPER_WAIT", "", "0"},
+    {"声音：提前 80 ms","各程序声音流至少保留 80 ms 缓冲，使晚几毫秒的声音线程不被听见（XAudio2 和 XACT 游戏要求 30 ms：Bully 的声音约每秒断一次）；关闭：使用各程序请求的缓冲，如 v01.27 前；对之后启动的程序生效", "WINEPS4_AUDIO_BUFFER_MS", "", "0"},
+    {"声音：XACT 流预读","XACT 游戏的流式音乐与语音（Bully）由独立线程提前从磁盘预读下一秒内容；此前声音混音器到点才自行读取，磁盘慢时整个游戏声音都停顿（每次 50–70 ms）；关闭：如 v01.28 前；对之后启动的程序生效", "WINEPS4_XACT_READ_AHEAD", "", "0"},
+    {"声音：XACT 音色库按偏移读取","位于更大文件内的 XACT 流式音色库（Bully 的音乐、语音、环境音都这样存放）从各音色库起始位置读取；此前从文件起始读取，其他数据被当噪声播放（Wine XACT 的一个缺陷）；关闭：如 v01.29 前；对之后启动的程序生效", "WINEPS4_XACT_BANK_OFFSET", "", "0"},
 };
 
 // Settings > Diagnostics > Keyboard log: where the USB keyboard's presses went, a line a second
@@ -2286,7 +2286,7 @@ std::string launch(std::vector<std::string> args, const std::vector<std::string>
     envp.push_back(nullptr);
     const int pid = env.empty() ? ps4_launch_program(argv.data()) : ps4_launch_program_env(argv.data(), envp.data());
     if (pid < 0)
-        return errno == EAGAIN ? "Windows is still being set up: try again in a moment." : std::string("It could not start: ") + std::strerror(errno);
+        return errno == EAGAIN ? "Windows 仍在初始化，请稍后再试。" : std::string("It could not start: ") + std::strerror(errno);
     {
         std::lock_guard lock(program_lock);
         // its name: the program's, or the installer's for msiexec /i <file>, the script's for cmd /c
@@ -2391,7 +2391,7 @@ void open_url_shortcut(const std::string &path) {
     std::string label = base_name(path);
     label = label.substr(0, label.size() - 4);
     if (u.url.empty()) {
-        show_message(label, "This shortcut names no address.");
+        show_message(label, "此快捷方式未指定地址。");
         return;
     }
     open_url(label, u.url);
@@ -2516,7 +2516,7 @@ void start_rename(Window &w, const std::string &path) {
     text_request = TextRequest{TextFor::Rename, path, w.id};
     if (!keyboard_open("Rename " + base_name(path), base_name(path))) {
         text_request = TextRequest{};
-        show_message("重命名", "The system keyboard did not open.");
+        show_message("重命名", "系统键盘未能打开。");
     }
 }
 
@@ -2533,7 +2533,7 @@ void finish_rename(Window *w, const std::string &path, std::string name) {
     if (name.find('/') != std::string::npos || name == "." || name == ".." ||
         (windows_drive && name.find_first_of("\\:*?\"<>|") != std::string::npos)) {
         show_message("重命名", windows_drive ? "A file name can't contain any of these characters:  \\ / : * ? \" < > |"
-                                             : "A name can't contain / or be . or ..");
+                                             : "名称不能包含 /，也不能是 . 或 ..");
         return;
     }
     const std::string to = folder_of(path) + "/" + name;
@@ -2551,7 +2551,7 @@ void finish_rename(Window *w, const std::string &path, std::string name) {
 void make_new(Window &w, bool folder) {
     if (w.path.empty() || w.path == RECYCLE_DIR)
         return;
-    const std::string name = folder ? unique_name(w.path, "新建文件夹", "") : unique_name(w.path, "New Text Document", ".txt");
+    const std::string name = folder ? unique_name(w.path, "新建文件夹", "") : unique_name(w.path, "新建文本文档", ".txt");
     const std::string path = w.path + "/" + name;
     const std::string error = folder ? make_folder(path) : make_file(path);
     if (!error.empty()) {
@@ -2574,7 +2574,7 @@ void paste_into(const std::string &folder) {
     if (clipboard.paths.empty() || folder.empty() || folder == RECYCLE_DIR)
         return;
     if (!job_paste(clipboard.paths, clipboard.cut, folder)) {
-        show_message("粘贴", "Wait for the copy that is running to finish.");
+        show_message("粘贴", "请等待正在进行的复制完成。");
         return;
     }
     if (clipboard.cut)
@@ -2707,7 +2707,7 @@ void empty_bin() {
     if (all.empty())
         return;
     if (!job_delete(all)) {
-        show_message("清空回收站", "Wait for the copy that is running to finish.");
+        show_message("清空回收站", "请等待正在进行的复制完成。");
         return;
     }
     write_lines(bin_index().c_str(), {});
@@ -2876,7 +2876,7 @@ void drop_dragged(const std::string &key) {
     if (effect == 3) {
         delete_paths(dragged.paths, false);
     } else if (effect && !job_paste(dragged.paths, effect == 1, folder)) {
-        show_message(effect == 1 ? "移动" : "复制", "Wait for the copy that is running to finish.");
+        show_message(effect == 1 ? "移动" : "复制", "请等待正在进行的复制完成。");
     }
 }
 
@@ -2925,7 +2925,7 @@ void show_properties(const std::vector<std::string> &paths, const Entry *place) 
     const std::string path = paths.empty() ? (place ? place->path : std::string()) : paths[0];
     struct stat st{};
     if (path.empty() || stat(path.c_str(), &st) != 0) {
-        show_message("属性", "It can't be read: " + std::string(std::strerror(errno)));
+        show_message("属性", "无法读取：" + std::string(std::strerror(errno)));
         return;
     }
     Entry e;
@@ -2981,7 +2981,7 @@ void open_entry(Window &w, const Entry &e) {
 // Notepad (text) or the hex editor
 void open_file(const Entry &e) {
     if (in_bin(e.path)) {
-        toast = Toast{"Restore it first (right-click it: Restore)", now_seconds() + 3};
+        toast = Toast{"先还原它（右键：还原）", now_seconds() + 3};
         return;
     }
     if (ends_with(lower(e.name), ".url")) {
@@ -2989,7 +2989,7 @@ void open_file(const Entry &e) {
     } else if (is_program(e.name)) {
         run_program(e.path);
     } else if (is_picture_name(e.name)) {
-        show_message("Use " + e.name + " as the background?", "It fills the desktop. Settings > Personalization has the others.");
+        show_message("Use " + e.name + " as the background?", "它将铺满桌面。其余壁纸在「设置 > 个性化」中。");
         dialog.kind = DialogKind::Wallpaper;
         dialog.program = e.path;
     } else {
@@ -3342,7 +3342,7 @@ void menu_action(const std::string &action) {
     }
     else if (action.rfind("libm-", 0) == 0) library_menu_action(action, target);
     else if (action == "restart") { ps4_end_programs(); sceSystemServiceLoadExec("/app0/eboot.bin", nullptr); }
-    else if (action == "exit") { ps4_boot_trace("shell: exit to the PS4 menu"); ps4_end_programs(); usbmouse_stop(); exit(0); }
+    else if (action == "exit") { ps4_boot_trace("shell：退出到 PS4 菜单"); ps4_end_programs(); usbmouse_stop(); exit(0); }
     else if (action == "icon-open") open_desktop_icon(number_after(target, "icon:"));
     else if (action == "taskmgr") open_window(Kind::TaskManager);
     else if (action == "close-kind") {
@@ -3362,7 +3362,7 @@ void menu_action(const std::string &action) {
                         if (v.pid == t.pid)
                             image = existing_path(console_path(v.image));
                     if (image.empty() || !is_file(image))
-                        show_message("创建快捷方式", "Its program's file was not found.");
+                        show_message("创建快捷方式", "未找到其程序文件。");
                     else
                         create_desktop_shortcut(image);
                 } else if (action == "wtask-close") {
@@ -3663,12 +3663,12 @@ bool nosteam_on() { return env_get("WINEPS4_NOSTEAM") != "0" && nosteam_availabl
 // made, the game's program started with them. False when it couldn't (a message says why).
 bool library_start_nosteam(const LibraryItem &it) {
     if (!nosteam_on()) {
-        show_message("不用 Steam 启动", nosteam_available() ? "Start without Steam is off: Settings > Apps > Steam games without Steam."
+        show_message("不用 Steam 启动", nosteam_available() ? "无 Steam 启动已关闭：设置 > 应用 > 无 Steam 启动的 Steam 游戏。"
                                                                 : "This WinePS4 package has no gbe_fork (/app0/wine/gbe).");
         return false;
     }
     if (!ps4_wine_ready()) {
-        show_message(it.title, "Windows is still starting: try again in a moment.");
+        show_message(it.title, "Windows 仍在启动，请稍后再试。");
         return false;
     }
     const NoSteamStart s = nosteam_prepare(resolve_windows_path, it.appid, it.folder, it.manifest, library_choice("exe", it.key));
@@ -3778,7 +3778,7 @@ void library_start_add() {
     hide_library();
     Window *f = open_window(Kind::Files, C_DRIVE);
     lib.add_window = f ? f->id : 0;
-    toast = Toast{"Choose a program, then Square (right-click) on it: Add to Library", now_seconds() + 8};
+    toast = Toast{"选择程序后按方块键（右键）：加入收藏库", now_seconds() + 8};
 }
 
 void library_add_file(const std::string &path) {
@@ -4056,9 +4056,9 @@ std::vector<PageRow> game_page_rows() {
     };
     if (!gpage.appid.empty()) {
         heading("Steam", "");
-        const std::string why = !nosteam_available() ? "Without Steam needs gbe_fork in the package"
-                              : env_get("WINEPS4_NOSTEAM") == "0" ? "Without Steam is off: Settings > Apps"
-                                                                  : "Without Steam: no Steam client running (less memory, two of the PS4's 7 processes free)";
+        const std::string why = !nosteam_available() ? "无 Steam 启动需要包内包含 gbe_fork"
+                              : env_get("WINEPS4_NOSTEAM") == "0" ? "无 Steam 启动已关闭：设置 > 应用"
+                                                                  : "无 Steam 启动：不运行 Steam 客户端（更省内存，释放 PS4 七个进程中的两个）";
         choice("start", "Cross 键启动", why, {"使用 Steam", "不用 Steam"}, library_choice("start", gpage.key) == "nosteam" ? 1 : 0);
         std::vector<std::string> names;
         int at = 0;
@@ -4070,10 +4070,10 @@ std::vector<PageRow> game_page_rows() {
         if (names.empty())
             names.push_back("未找到");
         choice("exe", "不用 Steam 的程序",
-               gpage.programs.empty() ? "No program was found in its folder" : gpage.programs[at].label + "; the settings below go by its name",
+               gpage.programs.empty() ? "在其文件夹中未找到程序" : gpage.programs[at].label + "; the settings below go by its name",
                names, at);
         action(RowKind::Action, "go", "现在直接启动（不用 Steam）",
-               "As the account last signed in to Steam here; Steam Cloud's files stay in Steam's folder");
+               "为此处在 Steam 上次登录的账号；Steam 云存档文件保留在 Steam 文件夹中");
     }
     if (gpage.program.empty())
         return rows;
@@ -4085,14 +4085,14 @@ std::vector<PageRow> game_page_rows() {
         if (i > 0 && lower(p.env_value("WINEPS4_WINVER")) == PAGE_WINVERS[i].value)
             at = static_cast<int>(i);
     }
-    choice("winver", "Windows 版本", "What Windows' functions tell it (Wine's own default: Windows 10)", names, at);
+    choice("winver", "Windows 版本", "Windows 函数向其报告的系统版本（Wine 自带默认：Windows 10）", names, at);
     names = {"默认（应用自带）"};
     for (int n = 1; n <= 8; n++)
         names.push_back(std::to_string(n) + (n == 1 ? " core" : " cores"));
-    choice("cpus", "可见处理器核心数", "For old games that break with many cores or start a thread for each",
+    choice("cpus", "可见处理器核心数", "针对多核心下崩溃、或为每个核心各起一个线程的老游戏",
            names, p.has_env("WINEPS4_CPU_COUNT") ? std::atoi(p.env_value("WINEPS4_CPU_COUNT").c_str()) : 0);
-    heading("Direct3D", "DXVK's options: given to it as dxvk.conf lines");
-    choice("d3d", "Direct3D 8 到 11", "DXVK on the PS4's GPU, or Wine's own (no GPU here: for games that draw little)",
+    heading("Direct3D", "DXVK 选项：以 dxvk.conf 配置行形式传入");
+    choice("d3d", "Direct3D 8 到 11", "在 PS4 GPU 上用 DXVK，或用 Wine 自带（此处无 GPU：适合绘制量小的游戏）",
            {"默认", "DXVK", "Wine 自带"}, !p.has_env("WINEPS4_DXVK") ? 0 : p.env_value("WINEPS4_DXVK") == "0" ? 2 : 1);
     names.clear();
     at = 0;
@@ -4110,9 +4110,9 @@ std::vector<PageRow> game_page_rows() {
         if (p.dxvk_value("d3d9.maxFrameRate") == PAGE_CAPS[i] || p.dxvk_value("dxgi.maxFrameRate") == PAGE_CAPS[i])
             at = static_cast<int>(i);
     }
-    choice("cap", "帧率上限", "Frames drawn a second at most: a steadier game, a cooler PS4", names, at);
+    choice("cap", "帧率上限", "每秒最多绘制帧数：画面更平稳，PS4 温度更低", names, at);
     const std::string vsync = p.dxvk_value("d3d9.presentInterval").empty() ? p.dxvk_value("dxgi.syncInterval") : p.dxvk_value("d3d9.presentInterval");
-    choice("vsync", "垂直同步", "Each frame waits for the screen's refresh (no tearing)", {"默认", "开", "关"},
+    choice("vsync", "垂直同步", "每帧等待屏幕刷新（无画面撕裂）", {"默认", "开", "关"},
            vsync.empty() ? 0 : vsync == "0" ? 2 : 1);
     names = {"默认"};
     at = 0;
@@ -4121,13 +4121,13 @@ std::vector<PageRow> game_page_rows() {
         if (p.dxvk_value("d3d9.samplerAnisotropy") == PAGE_ANISO[i] || p.dxvk_value("d3d11.samplerAnisotropy") == PAGE_ANISO[i])
             at = static_cast<int>(i);
     }
-    choice("aniso", "各向异性过滤", "Sharper textures at an angle (a little more GPU work)", names, at);
+    choice("aniso", "各向异性过滤", "斜视角下纹理更清晰（GPU 负载略增）", names, at);
     for (size_t i = 0; i < p.dxvk.size(); i++)
         if (!page_dxvk_line(p.dxvk[i]))
-            action(RowKind::DxvkLine, "dxvk:" + std::to_string(i), p.dxvk[i], "A dxvk.conf line of yours (Square: take it away)");
-    action(RowKind::Action, "add-dxvk", "添加一条 dxvk.conf 配置", "Any of DXVK's options, written as in dxvk.conf: d3d9.deferSurfaceCreation = True");
+            action(RowKind::DxvkLine, "dxvk:" + std::to_string(i), p.dxvk[i], "您的一条 dxvk.conf 配置（方块键：移除）");
+    action(RowKind::Action, "add-dxvk", "添加一条 dxvk.conf 配置", "任意 DXVK 选项，按 dxvk.conf 写法：d3d9.deferSurfaceCreation = True");
     // (v01.33) which copy of a DLL it loads: the DLLs next to it that Wine has too, then those added by hand
-    heading("DLL 覆盖", "Its own copy of a DLL (native) or Wine's (builtin), as Wine config's Libraries tab; for every program: Start > Wine config");
+    heading("DLL 覆盖", "DLL 用程序自带副本（native）还是 Wine 自带（builtin），同 Wine 配置的「库」选项卡；对所有程序：开始 > Wine 配置");
     std::vector<std::string> dll_names = gpage.folder_dlls;
     for (const auto &[name, mode] : p.dlls)
         if (std::find(dll_names.begin(), dll_names.end(), name) == dll_names.end())
@@ -4148,10 +4148,10 @@ std::vector<PageRow> game_page_rows() {
         }
         const bool here = std::find(gpage.folder_dlls.begin(), gpage.folder_dlls.end(), dll) != gpage.folder_dlls.end();
         choice("dll:" + dll, dll + (dll.find('.') == std::string::npos ? ".dll" : ""),
-               here ? "Next to the game, and Wine has its own: Default loads Wine's" : "Added by you (Default takes it away)", values, at);
+               here ? "Next to the game, and Wine has its own: Default loads Wine's" : "由您添加（默认会移除）", values, at);
     }
-    action(RowKind::Action, "add-dll", "添加 DLL 覆盖", "Its name, e.g. dinput8 or xinput1_3 (the game's own, then Wine's), or name=mode, e.g. d3d9=b");
-    heading("开关", "Settings > Diagnostics' switches, for this game's process only");
+    action(RowKind::Action, "add-dll", "添加 DLL 覆盖", "DLL 名，如 dinput8 或 xinput1_3（优先游戏自带，再用 Wine 自带），或 名称=模式，如 d3d9=b");
+    heading("开关", "「设置 > 诊断」开关，仅对本游戏进程生效");
     for (const char *key : PAGE_TOGGLES) {
         const Toggle *t = toggle_by_key(key);
         if (!t)
@@ -4160,13 +4160,13 @@ std::vector<PageRow> game_page_rows() {
         const int state = !p.has_env(key) ? 0 : (*t->on_value ? v == t->on_value : v != t->off_value) ? 1 : 2;
         choice(std::string("t:") + key, t->title, t->detail, {std::string("Default (") + (toggle_on(*t) ? "on)" : "off)"), "开", "关"}, state);
     }
-    heading("环境变量", "For this game's process and the programs it starts");
+    heading("环境变量", "对本游戏进程及其启动的程序生效");
     for (size_t i = 0; i < p.env.size(); i++)
         if (!page_env_key(p.env[i].first))
             action(RowKind::EnvLine, "env:" + std::to_string(i), p.env[i].first + "=" + p.env[i].second,
-                   p.env[i].second.empty() ? "Taken away for it (Square: take this line away)" : "A variable of yours (Square: take it away)");
+                   p.env[i].second.empty() ? "对本游戏移除（方块键：移除此行）" : "您的环境变量（方块键：移除）");
     action(RowKind::Action, "add-env", "添加环境变量", "NAME=value, e.g. DXVK_ASYNC=1 or WINEDLLOVERRIDES=dinput8=n,b");
-    action(RowKind::Action, "reset", "移除本游戏设置", "Everything on this page back to its default (its settings file deleted)");
+    action(RowKind::Action, "reset", "移除本游戏设置", "本页所有内容恢复默认（删除其设置文件）");
     return rows;
 }
 
@@ -4529,7 +4529,7 @@ void draw_game_page(Canvas &c) {
     const std::vector<Rect> rects = game_page_layout(rows);
     const int bottom = H - LIB_HINTS_H - 10;
     if (rows.empty())
-        c.text(LIB_LEFT, GP_TOP + 40, "Nothing to set for it.", 20, LIB_TEXT2);
+        c.text(LIB_LEFT, GP_TOP + 40, "没有可设置项。", 20, LIB_TEXT2);
     for (size_t i = 0; i < rows.size(); i++) {
         const PageRow &row = rows[i];
         Rect r = rects[i];
@@ -4610,7 +4610,7 @@ void library_menu(const std::string &target, std::vector<MenuItem> &items) {
         if (it.appid.empty()) {
             items.push_back({"Play", "libm-play"});
         } else {  // (v01.23) a Steam game: either way, whichever Cross does
-            items.push_back({"Start with Steam", "libm-steam"});
+            items.push_back({"用 Steam 启动", "libm-steam"});
             items.push_back({"不用 Steam 启动", "libm-nosteam", nosteam_on()});
         }
         const std::string l = lower(it.path);
@@ -4661,7 +4661,7 @@ void library_menu_action(const std::string &action, const std::string &target) {
             refresh(*f, it.path);
     } else if (action == "libm-rename" && on_item) {
         text_request = TextRequest{TextFor::LibraryName, it.key, 0};
-        if (!keyboard_open("Name in the Library (empty: its own)", it.title))
+        if (!keyboard_open("收藏库中的名称（留空：用原名）", it.title))
             text_request = TextRequest{};
     } else if (action == "libm-cover" && on_item) {
         const std::string covers = LIBRARY_COVERS;
@@ -4683,7 +4683,7 @@ void library_menu_action(const std::string &action, const std::string &target) {
     } else if (action == "libm-unhide") {
         library_unhide_all();
         library_refresh();
-        toast = Toast{"The removed items are back in the Library", now_seconds() + 3};
+        toast = Toast{"已移除的项目已回到收藏库", now_seconds() + 3};
     } else if (action == "libm-refresh") {
         library_refresh();
     } else if (action == "libm-desktop") {
@@ -4857,8 +4857,8 @@ void draw_library(Canvas &c) {
     if (n == 0) {
         c.text_centered(W / 2, 470, "这里还没有游戏或程序", 30, LIB_TEXT, Weight::Bold);
         const char *const lines[] = {
-            "Steam's games show up once installed, programs once you have run them.",
-            "To add one: Add a program (above), or in Files: Square on a program > Add to Library.",
+            "Steam 游戏安装后出现，程序在运行过一次后出现。",
+            "添加方式：上方「添加程序」，或在文件中：在程序上按方块键 > 加入收藏库。",
         };
         for (int k = 0; k < 2; k++)
             c.text_centered(W / 2, 520 + k * 32, lines[k], 18, LIB_TEXT2);
@@ -4955,7 +4955,7 @@ void clamp_scroll(Window &w, int count, int visible) {
 }
 
 // Settings: a page at a time, chosen on the left (as Windows 11's)
-const char *const SETTINGS_PAGES[] = {"System", "Bluetooth & devices", "Personalization", "Apps", "Diagnostics"};
+const char *const SETTINGS_PAGES[] = {"System", "蓝牙和设备", "Personalization", "Apps", "Diagnostics"};
 enum SettingsPage { PAGE_SYSTEM, PAGE_DEVICES, PAGE_PERSONALIZE, PAGE_APPS, PAGE_DIAGNOSTICS };
 constexpr int SET_NAV_W = 260, TILE_W = 176, TILE_H = 99, TILE_GAP = 14, TILE_LABEL = 26, SWATCH = 58;
 
@@ -5933,7 +5933,7 @@ void draw_notepad(Canvas &c, Window &w) {
     const std::string where = "Ln " + std::to_string(d.line + 1) + ", Col " + std::to_string(d.col + 1);
     c.text(w.x + 16, sy + 19, where, 13, TEXT2);
     c.text(w.x + 200, sy + 19, std::to_string(chars) + " characters", 13, TEXT2);
-    const std::string kind = std::string(d.crlf ? "Windows (CRLF)" : "Unix (LF)") + "    UTF-8";
+    const std::string kind = std::string(d.crlf ? "Windows（CRLF 换行）" : "Unix（LF 换行）") + "    UTF-8";
     c.text(w.x + w.w - 16 - c.text_width(kind, 13), sy + 19, kind, 13, TEXT2);
 }
 
@@ -6017,7 +6017,7 @@ void finish_text(const std::string &text) {
             if (std::isxdigit(static_cast<unsigned char>(ch)))
                 hex += ch;
         if (hex.size() != 6) {
-            show_message("背景颜色", "A color is six hex digits, like 1E64C8 (red, green, blue).");
+            show_message("背景颜色", "颜色为六位十六进制，如 1E64C8（红、绿、蓝）。");
             return;
         }
         Background b;
@@ -6909,7 +6909,7 @@ std::string hit(float px, float py) {
 void use_background(const Background &b) {
     std::string why;
     if (!set_background(b, &why)) {
-        show_message("背景", "That picture could not be used: " + why + ".");
+        show_message("背景", "该图片无法使用：" + why + ".");
         return;
     }
     save_desktop();
@@ -6951,13 +6951,13 @@ void settings_click(Window &w, const std::string &part) {
         char hex[16];
         std::snprintf(hex, sizeof hex, "%06X", background.color & 0xffffff);
         text_request = TextRequest{TextFor::Color, std::string(), w.id};
-        if (!keyboard_open("Background color (RRGGBB)", background.kind == BgKind::Color ? hex : ""))
+        if (!keyboard_open("背景颜色（RRGGBB）", background.kind == BgKind::Color ? hex : ""))
             text_request = TextRequest{};
     } else if (part == "diagoff") {
         diagnostics_off();
     } else if (part.rfind("toggle", 0) == 0) {
         toggle_flip(TOGGLES[number_after(part, "toggle")]);
-        toast = Toast{"Applies the next time a program starts", now_seconds() + 3};
+        toast = Toast{"对下次启动的程序生效", now_seconds() + 3};
     } else if (part.rfind("speed", 0) == 0) {
         pointer_speed = std::clamp(pointer_speed + (number_after(part, "speed") ? 1 : -1), 1, 20);
         input_set_pointer_speed(pointer_speed);
@@ -6992,14 +6992,14 @@ void settings_click(Window &w, const std::string &part) {
             quick_buttons = i == 1 ? input_quick_combo_default() : 0u;
             input_set_quick_combo(quick_buttons);
             save_desktop();
-            toast = Toast{quick_buttons ? "Quick menu: " + input_buttons_name(quick_buttons) : std::string("No buttons open the quick menu"),
+            toast = Toast{quick_buttons ? "Quick menu: " + input_buttons_name(quick_buttons) : std::string("无按钮可打开快捷菜单"),
                           now_seconds() + 3};
         }
     } else if (part.rfind("startscreen", 0) == 0) {
         lib.start = number_after(part, "startscreen") == 1;
         save_desktop();
-        toast = Toast{lib.start ? "WinePS4 starts in the Library (Start > Library, the desktop's Library icon open it too)"
-                                : "WinePS4 starts on the desktop", now_seconds() + 4};
+        toast = Toast{lib.start ? "WinePS4 启动时进入收藏库（开始 > 收藏库，桌面收藏库图标也可打开）"
+                                : "WinePS4 启动时进入桌面", now_seconds() + 4};
     } else if (part.rfind("area", 0) == 0) {
         static const int AREAS[] = {0, 100, 95, 90, 85};
         const int i = std::clamp(number_after(part, "area"), 0, 4);
@@ -7012,30 +7012,30 @@ void settings_click(Window &w, const std::string &part) {
         dialog = Dialog{};
         dialog.open = true;
         dialog.kind = DialogKind::RemoveAll;
-        dialog.title = "Remove WinePS4's files?";
+        dialog.title = "删除 WinePS4 的文件？";
         dialog.text = "All of /data/WinePS4 is deleted for good: the C: drive,\n"
                       "installed programs and games, Steam, settings and logs.\n"
                       "WinePS4 closes; its next start sets Windows up again.\n"
-                      "(Not over FTP: the Z: drive in it links to the whole PS4.)";
+                      "（不要经 FTP 删除：其中 Z: 盘链接到整台 PS4。）";
     } else if (part == "nosteam") {
         if (!nosteam_available()) {
             toast = Toast{"This package has no gbe_fork: built without scripts/build-gbe.ps1", now_seconds() + 4};
         } else {
             const bool on = env_get("WINEPS4_NOSTEAM") == "0";
             env_set("WINEPS4_NOSTEAM", on ? "" : "0");
-            toast = Toast{on ? "Steam games can start without Steam: Triangle on a game in the Library"
-                             : "Steam games start with Steam only", now_seconds() + 3};
+            toast = Toast{on ? "Steam 游戏可无 Steam 启动：在收藏库对游戏按三角键"
+                             : "Steam 游戏仅通过 Steam 启动", now_seconds() + 3};
         }
     } else if (part == "profiles") {
         const bool on = env_get("WINEPS4_PROFILES") == "0";
         env_set("WINEPS4_PROFILES", on ? "" : "0");
-        toast = Toast{on ? "Games read their own settings (Library > Triangle > Game settings): from the next game started"
-                         : "Games' own settings are left unread: from the next game started", now_seconds() + 3};
+        toast = Toast{on ? "游戏读取自身设置（收藏库 > 三角键 > 游戏设置）：对下次启动的游戏生效"
+                         : "游戏自身设置不再被读取：对下次启动的游戏生效", now_seconds() + 3};
     } else if (part == "fps") {
         const bool on = env_get("DXVK_HUD").empty();
         env_set("DXVK_HUD", on ? "fps" : "");
-        toast = Toast{on ? "Games through DXVK show their frames per second: from the next game started"
-                         : "No frame counter from the next game started", now_seconds() + 3};
+        toast = Toast{on ? "经 DXVK 的游戏显示每秒帧数：对下次启动的游戏生效"
+                         : "对下次启动的游戏不显示帧数", now_seconds() + 3};
     } else if (part == "autokb") {
         auto_keyboard = !auto_keyboard;
         save_desktop();
@@ -7044,17 +7044,17 @@ void settings_click(Window &w, const std::string &part) {
                           : part == "rules"  ? "WINEPS4_PROCESS_RULES"
                                              : "WINEPS4_OUTSIDE";
         env_set(key, env_get(key) != "0" ? "0" : "");
-        toast = Toast{"Applies the next time WinePS4 starts", now_seconds() + 3};
+        toast = Toast{"在 WinePS4 下次重启后生效", now_seconds() + 3};
     } else if (part == "dxvk") {
         env_set("WINEPS4_DXVK", env_get("WINEPS4_DXVK") != "0" ? "0" : "");
-        toast = Toast{"Applies the next time a program starts", now_seconds() + 3};
+        toast = Toast{"对下次启动的程序生效", now_seconds() + 3};
     } else if (part.rfind("uninstall", 0) == 0) {
         const auto &apps = installed_apps();
         const int i = number_after(part, "uninstall");
         if (i < 0 || i >= static_cast<int>(apps.size()))
             return;
         std::vector<std::string> args = split_command_line(apps[i].uninstall);
-        const std::string error = args.empty() ? "It has no uninstaller." : launch(args);
+        const std::string error = args.empty() ? "没有卸载程序。" : launch(args);
         if (!error.empty())
             show_message("Uninstall " + apps[i].name, error);
         else
@@ -7086,7 +7086,7 @@ std::vector<TmRow> tm_rows() {
             n += v.windows_own == own;
         if (!n)
             continue;
-        rows.push_back({std::string(own ? "Windows processes" : "Apps") + " (" + std::to_string(n) + ")"});
+        rows.push_back({std::string(own ? "Windows 进程" : "Apps") + " (" + std::to_string(n) + ")"});
         for (const ProcessView &v : process_views)
             if (v.windows_own == own)
                 rows.push_back({std::string(), &v});
@@ -7170,7 +7170,7 @@ void click(const std::string &key, bool twice, float px, float py) {
         const Dialog d = dialog;
         dialog.open = false;
         if (i == 0 && d.kind == DialogKind::Delete && !job_delete(d.paths))
-            show_message("删除", "Wait for the copy that is running to finish.");
+            show_message("删除", "请等待正在进行的复制完成。");
         else if (i == 0 && d.kind == DialogKind::EmptyBin)
             empty_bin();
         else if (i == 0 && d.kind == DialogKind::RemoveAll)
@@ -7227,7 +7227,7 @@ void click(const std::string &key, bool twice, float px, float py) {
             std::snprintf(text, sizeof text, "WinePS4 could not restart itself (%08x).", static_cast<unsigned>(r));
             show_message("重启 WinePS4", text);
         } else {
-            ps4_boot_trace("shell: exit to the PS4 menu");
+            ps4_boot_trace("shell：退出到 PS4 菜单");
             ps4_end_programs();
             exit(0);
         }
@@ -7870,7 +7870,7 @@ void draw_settings(Canvas &c, Window &w) {
     // the pages, on the left
     c.fill_rect(w.x + 1, w.y + TITLE_H, SET_NAV_W, w.h - TITLE_H - 1, WINDOW_BG);
     draw_icon(c, Icon::User, w.x + 40, w.y + TITLE_H + 34, 36);
-    c.text(w.x + 70, w.y + TITLE_H + 32, "PS4 user", 16, TEXT, Weight::Bold);
+    c.text(w.x + 70, w.y + TITLE_H + 32, "PS4 用户", 16, TEXT, Weight::Bold);
     c.text(w.x + 70, w.y + TITLE_H + 52, "WinePS4 " WINEPS4_VERSION, 13, TEXT3);
     const Icon page_icons[] = {Icon::Computer, Icon::Keyboard, Icon::Brush, Icon::Apps, Icon::Settings};
     for (int i = 0; i < static_cast<int>(std::size(SETTINGS_PAGES)); i++) {
@@ -7896,12 +7896,12 @@ void draw_settings(Canvas &c, Window &w) {
         const Rect tc = theme_card(w), bc = bg_card(w);
         panel(c, tc.x, tc.y, tc.w, tc.h, 6, CARD, CARD_BORDER);
         c.text(tc.x + 22, tc.y + 32, "主题", 16, TEXT);
-        c.text(tc.x + 22, tc.y + 56, "Dark or light windows, menus and taskbar", 14, TEXT3);
+        c.text(tc.x + 22, tc.y + 56, "窗口、菜单和任务栏的深色/浅色主题", 14, TEXT3);
         const char *const themes[] = {"深色", "浅色"};
         draw_segments(c, tc, themes, 2, 116, light_theme ? 1 : 0, id + "theme");
         panel(c, bc.x, bc.y, bc.w, bc.h, 6, CARD, CARD_BORDER);
         c.text(bc.x + 22, bc.y + 32, "背景", 16, TEXT);
-        c.text(bc.x + 22, bc.y + 56, "A picture (any of yours too), or a solid color", 14, TEXT3);
+        c.text(bc.x + 22, bc.y + 56, "一张图片（也可用您自己的），或纯色", 14, TEXT3);
         const char *const tabs[] = {"图片", "纯色"};
         draw_segments(c, bc, tabs, 2, 140, w.bg_tab, id + "bgtab");
         if (w.bg_tab == 0) {
@@ -8000,7 +8000,7 @@ void draw_settings(Canvas &c, Window &w) {
             c.fill_round_rect(a.x + a.w + 10, top, 6, h, 3, CARD);
             c.fill_round_rect(a.x + a.w + 10, by, 6, bh, 3, TEXT3);
             if (first < scroll_max)
-                c.text(a.x + a.w - 330, a.y + 40, "More below: D-pad, right stick or wheel", 13, TEXT3);
+                c.text(a.x + a.w - 330, a.y + 40, "更多：方向键、右摇杆或滚轮", 13, TEXT3);
         }
     }
 }
@@ -8027,7 +8027,7 @@ void draw_system_page(Canvas &c, const Window &w) {
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
     draw_icon(c, Icon::Computer, r.x + 48, r.y + r.h / 2.f, 48);
     c.text(r.x + 92, r.y + 38, name ? name : "PS4", 22, TEXT, Weight::Bold);
-    c.text(r.x + 92, r.y + 66, pro ? "PlayStation 4 Pro, in its own (NEO) mode: CPU at 2.1 GHz" : "PlayStation 4 (CPU at 1.6 GHz)", 14, TEXT3);
+    c.text(r.x + 92, r.y + 66, pro ? "PlayStation 4 Pro，专属（NEO）模式：CPU 2.1 GHz" : "PlayStation 4（CPU 1.6 GHz）", 14, TEXT3);
     // memory (the direct memory programs get) and the PS4's storage (/data: the C: drive is in it)
     struct statvfs fs{};
     const double disk_total = statvfs("/data", &fs) == 0 ? static_cast<double>(fs.f_blocks) * fs.f_frsize : 0;
@@ -8059,7 +8059,7 @@ void draw_system_page(Canvas &c, const Window &w) {
     r = start_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
     c.text(r.x + 22, r.y + 32, "开始屏幕", 16, TEXT);
-    c.text(r.x + 22, r.y + 56, "What WinePS4 shows when it starts: this desktop, or the Library of your games", 14, TEXT3,
+    c.text(r.x + 22, r.y + 56, "WinePS4 启动时显示：本桌面，或您的游戏收藏库", 14, TEXT3,
            Weight::Regular, r.w - 340);
     const char *const starts[] = {"桌面", "资料库"};
     draw_segments(c, r, starts, 2, 130, lib.start ? 1 : 0, id + "startscreen");
@@ -8075,16 +8075,16 @@ void draw_system_page(Canvas &c, const Window &w) {
     // (v01.31) the quick menu's buttons
     r = quick_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, quick_set.active ? CARD_HOT : CARD, quick_set.active ? ACCENT : CARD_BORDER);
-    c.text(r.x + 22, r.y + 32, quick_set.active ? "Quick menu: hold the buttons you want together for 2 seconds" : "Quick menu", 16, TEXT,
+    c.text(r.x + 22, r.y + 32, quick_set.active ? "快捷菜单：把想要的按钮一起按住 2 秒" : "快捷菜单", 16, TEXT,
            Weight::Regular, r.w - 440);
     std::string about;
     if (quick_set.active)
-        about = quick_set.wait_release ? (quick_set.note.empty() ? "Let go of every button first" : quick_set.note)
+        about = quick_set.wait_release ? (quick_set.note.empty() ? "先松开所有按钮" : quick_set.note)
               : quick_set.buttons    ? input_buttons_name(quick_set.buttons) + "..."
-                                     : "Two buttons or more (not L1+L2+R1+R2 nor OPTIONS+touch pad); one alone cancels";
+                                     : "两个或更多按钮（不能是 L1+L2+R1+R2 或 OPTIONS+触控板）；单独一个则取消";
     else
         about = quick_buttons ? input_buttons_name(quick_buttons) + " opens it, in games too: quit the game, the controller, the keyboard"
-                              : "Off: no buttons open it";
+                              : "关闭：无按钮打开它";
     c.text(r.x + 22, r.y + 56, about, 14, TEXT3, Weight::Regular, r.w - 440);
     const char *const quick_labels[] = {"Change", "默认", "关"};
     for (int i = 0; i < 3; i++) {
@@ -8143,7 +8143,7 @@ void draw_devices_page(Canvas &c, const Window &w) {
     r = size_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
     c.text(r.x + 22, r.y + 32, "指针大小", 16, TEXT);
-    c.text(r.x + 22, r.y + 54, "The desktop's pointer (programs' own cursors keep theirs)", 14, TEXT3, Weight::Regular, r.w - 520);
+    c.text(r.x + 22, r.y + 54, "桌面指针（程序自身光标保持不变）", 14, TEXT3, Weight::Regular, r.w - 520);
     const char *const sizes[] = {"小", "中", "大", "特大"};
     draw_segments(c, r, sizes, 4, 120, pointer_size, id + "psize");
 
@@ -8175,8 +8175,8 @@ void draw_devices_page(Canvas &c, const Window &w) {
                           : pads == 1 ? "已连接控制器"
                                       : std::to_string(pads) + " controllers connected (one for each signed-in user)";
     c.text(r.x + 64, r.y + 34, who, 16, TEXT, Weight::Regular, r.w - 520);
-    c.text(r.x + 64, r.y + 58, game.on ? (game.keys ? "Now a program's, as keys and the mouse" : "Now a program's, as an Xbox controller")
-                                       : "Now the pointer's",
+    c.text(r.x + 64, r.y + 58, game.on ? (game.keys ? "现在交给程序，作为按键和鼠标" : "现在交给程序，作为 Xbox 手柄")
+                                       : "现在用于指针",
            14, TEXT3, Weight::Regular, r.w - 520);
     const char *const modes[] = {"自动", "指针", "程序"};
     draw_segments(c, r, modes, 3, 130, pad_mode == PadMode::Pointer ? 1 : pad_mode == PadMode::Programs ? 2 : 0, id + "padmode");
@@ -8215,7 +8215,7 @@ void draw_apps_page(Canvas &c, const Window &w) {
     panel(c, cr.x, cr.y, cr.w, cr.h, 6, hover == id + "chromium" ? CARD_HOT : CARD, CARD_BORDER);
     draw_icon(c, Icon::Apps, cr.x + 34, cr.y + cr.h / 2.f, 26);
     c.text(cr.x + 66, cr.y + 34, "Chromium 程序合并为单进程", 16, TEXT);
-    c.text(cr.x + 66, cr.y + 58, "Steam, Chrome, Edge, Discord: the PS4 runs 7 processes for the app, they would take more", 13, TEXT3,
+    c.text(cr.x + 66, cr.y + 58, "Steam、Chrome、Edge、Discord：PS4 为应用运行 7 个进程，它们会占用更多", 13, TEXT3,
            Weight::Regular, cr.w - 180);
     draw_switch(c, cr, env_get("WINEPS4_CHROMIUM_ONE_PROCESS") != "0");
     // helper programs that would only take processes (Steam's start-up probes, its overlay)
@@ -8223,7 +8223,7 @@ void draw_apps_page(Canvas &c, const Window &w) {
     panel(c, rr.x, rr.y, rr.w, rr.h, 6, hover == id + "rules" ? CARD_HOT : CARD, CARD_BORDER);
     draw_icon(c, Icon::Gauge, rr.x + 34, rr.y + rr.h / 2.f, 26);
     c.text(rr.x + 66, rr.y + 34, "精简仅占用进程的后台程序", 16, TEXT);
-    c.text(rr.x + 66, rr.y + 58, "Steam's start-up probes, overlay window, error reporter and hardware updater", 13, TEXT3,
+    c.text(rr.x + 66, rr.y + 58, "Steam 启动探测、覆盖层窗口、错误上报和硬件更新程序", 13, TEXT3,
            Weight::Regular, rr.w - 180);
     draw_switch(c, rr, env_get("WINEPS4_PROCESS_RULES") != "0");
     // Windows' background programs and helpers outside the PS4's 7, and any program once 7 run
@@ -8232,37 +8232,37 @@ void draw_apps_page(Canvas &c, const Window &w) {
     draw_icon(c, Icon::Program, orr.x + 34, orr.y + orr.h / 2.f, 26);
     c.text(orr.x + 66, orr.y + 34, "超过 7 个进程（测试）", 16, TEXT);
     c.text(orr.x + 66, orr.y + 58, "Windows' services and helpers run outside the PS4's 7, which stay for programs and games. "
-                                   "Close WinePS4 with Power > Exit", 13, TEXT3, Weight::Regular, orr.w - 180);
+                                   "通过「电源 > 退出」关闭 WinePS4", 13, TEXT3, Weight::Regular, orr.w - 180);
     draw_switch(c, orr, env_get("WINEPS4_OUTSIDE") != "0");
     // Direct3D 8-11 through DXVK on the PS4's GPU (Vulkan, RADV), else Wine's own (which has no GPU here)
     const Rect dr = dxvk_card(w);
     panel(c, dr.x, dr.y, dr.w, dr.h, 6, hover == id + "dxvk" ? CARD_HOT : CARD, CARD_BORDER);
     draw_icon(c, Icon::Gauge, dr.x + 34, dr.y + dr.h / 2.f, 26);
     c.text(dr.x + 66, dr.y + 34, "PS4 GPU 上运行的 3D 游戏（DXVK）", 16, TEXT);
-    c.text(dr.x + 66, dr.y + 58, "Direct3D 8 to 11 through DXVK and Vulkan; off: Wine's own Direct3D, which has no GPU here", 13,
+    c.text(dr.x + 66, dr.y + 58, "经 DXVK 和 Vulkan 的 Direct3D 8 至 11；关闭：用 Wine 自带 Direct3D，此处无 GPU", 13,
            TEXT3, Weight::Regular, dr.w - 180);
     draw_switch(c, dr, env_get("WINEPS4_DXVK") != "0");
     // frames per second in games (DXVK's own counter: #3)
     const Rect fr = fps_card(w);
     panel(c, fr.x, fr.y, fr.w, fr.h, 6, hover == id + "fps" ? CARD_HOT : CARD, CARD_BORDER);
     draw_icon(c, Icon::Gauge, fr.x + 34, fr.y + fr.h / 2.f, 26);
-    c.text(fr.x + 66, fr.y + 34, "Frame counter in games", 16, TEXT);
-    c.text(fr.x + 66, fr.y + 58, "Frames per second in the corner of Direct3D 8-11 games (DXVK's); from the next game started", 13,
+    c.text(fr.x + 66, fr.y + 34, "游戏内帧数计数器", 16, TEXT);
+    c.text(fr.x + 66, fr.y + 58, "在 Direct3D 8-11 游戏（DXVK）角落显示每秒帧数：对下次启动的游戏生效", 13,
            TEXT3, Weight::Regular, fr.w - 180);
     draw_switch(c, fr, !env_get("DXVK_HUD").empty());
     // (v01.23) Steam games without the Steam client (gbe_fork), games' own settings (the Library's page)
     const Rect nr = nosteam_card(w);
     panel(c, nr.x, nr.y, nr.w, nr.h, 6, hover == id + "nosteam" ? CARD_HOT : CARD, CARD_BORDER);
     draw_icon(c, Icon::Apps, nr.x + 34, nr.y + nr.h / 2.f, 26);
-    c.text(nr.x + 66, nr.y + 34, "Steam games without Steam", 16, TEXT);
-    c.text(nr.x + 66, nr.y + 58, nosteam_available() ? "Library: Triangle > Start without Steam (gbe_fork)" : "Not in this package (gbe_fork)",
+    c.text(nr.x + 66, nr.y + 34, "无 Steam 启动的 Steam 游戏", 16, TEXT);
+    c.text(nr.x + 66, nr.y + 58, nosteam_available() ? "收藏库 > 三角键 > 无 Steam 启动（gbe_fork）" : "本包未包含（gbe_fork）",
            13, TEXT3, Weight::Regular, nr.w - 170);
     draw_switch(c, nr, nosteam_available() && env_get("WINEPS4_NOSTEAM") != "0");
     const Rect pr = profiles_card(w);
     panel(c, pr.x, pr.y, pr.w, pr.h, 6, hover == id + "profiles" ? CARD_HOT : CARD, CARD_BORDER);
     draw_icon(c, Icon::Gauge, pr.x + 34, pr.y + pr.h / 2.f, 26);
-    c.text(pr.x + 66, pr.y + 34, "Per-game settings", 16, TEXT);
-    c.text(pr.x + 66, pr.y + 58, "Library: Triangle > Game settings; off: all are left unread", 13, TEXT3, Weight::Regular, pr.w - 170);
+    c.text(pr.x + 66, pr.y + 34, "单游戏设置", 16, TEXT);
+    c.text(pr.x + 66, pr.y + 58, "收藏库 > 三角键 > 游戏设置；关闭：不读取任何游戏自身设置", 13, TEXT3, Weight::Regular, pr.w - 170);
     draw_switch(c, pr, env_get("WINEPS4_PROFILES") != "0");
     c.text(a.x, a.y + 642, apps.empty() ? "No Windows programs are installed yet: run an installer (.exe or .msi) from Files."
                                         : "Installed apps (" + std::to_string(apps.size()) + ")",
@@ -8358,7 +8358,7 @@ void draw_taskmgr(Canvas &c, Window &w) {
                 c.blit(*icon, name_x + 4, ry + TM_ROW_H / 2 - 8);
             else
                 draw_icon(c, row.desktop ? Icon::Logo : row.view->windows_own ? Icon::Settings : Icon::Program, name_x + 12, ry + TM_ROW_H / 2.f, 18);
-            const std::string name = row.desktop ? "Desktop and Windows server"
+            const std::string name = row.desktop ? "桌面与 Windows 服务器"
                                      : row.view->outside ? row.view->name + "  (outside the 7)" : row.view->name;
             const float cpu = row.desktop ? desktop_cpu_percent : row.view->cpu_percent;
             const unsigned long long memory = row.desktop ? ps4_vm_backed_bytes() : row.view->memory;
@@ -8379,7 +8379,7 @@ void draw_taskmgr(Canvas &c, Window &w) {
         const double used = memory_total - std::min(memory_free, memory_total);
         c.text(x0 + 48 + gw, gy - 14, "Memory  " + gib_text(used) + " of " + gib_text(memory_total), 16, TEXT, Weight::Bold);
         draw_graph(c, Rect{x0 + 48 + gw, gy, gw, gh}, memory_history, 60, rgb(0xb36ae2));
-        c.text(x0 + 24, gy + gh + 22, "60 seconds", 13, TEXT3);
+        c.text(x0 + 24, gy + gh + 22, "60 秒", 13, TEXT3);
         const long up = static_cast<long>(now_seconds() - desktop_started);
         char up_text[32];
         std::snprintf(up_text, sizeof up_text, "%ld:%02ld:%02ld", up / 3600, up / 60 % 60, up % 60);
@@ -8389,11 +8389,11 @@ void draw_taskmgr(Canvas &c, Window &w) {
             outside += v.outside;
         const int local = static_cast<int>(process_views.size()) - outside;
         const std::string lines[][2] = {
-            {"Windows processes", std::to_string(local) + " of the PS4's 7" +
+            {"Windows 进程", std::to_string(local) + " of the PS4's 7" +
                                       (outside ? ", " + std::to_string(outside) + " outside them" : std::string())},
             {"Cores", std::to_string(APP_CORES) + " for apps (AMD Jaguar)"},
-            {"CPU speed", pro ? "2.13 GHz (PS4 Pro, NEO mode)" : "1.6 GHz"},
-            {"Up time", up_text},
+            {"CPU 速度", pro ? "2.13 GHz (PS4 Pro, NEO mode)" : "1.6 GHz"},
+            {"运行时长", up_text},
         };
         int y = gy + gh + 64;
         for (const auto &line : lines) {
@@ -8525,7 +8525,7 @@ void draw_start_menu(Canvas &c) {
     c.text(m.x + 52, m.y + RECENT_TOP - 18, "最近使用的程序", 16, TEXT, Weight::Bold);
     const auto recent = recent_programs();
     if (recent.empty())
-        c.text(m.x + 52, m.y + RECENT_TOP + 20, "Programs you run show here.", 14, TEXT3);
+        c.text(m.x + 52, m.y + RECENT_TOP + 20, "您运行过的程序显示在此。", 14, TEXT3);
     for (int i = 0; i < static_cast<int>(recent.size()); i++) {
         const Rect r = recent_rect(i);
         if (hover == "recent:" + std::to_string(i))
@@ -8541,7 +8541,7 @@ void draw_start_menu(Canvas &c) {
     c.fill_rect(m.x, m.y + m.h - 80, m.w, 1, LINE);
     acrylic(c, m.x, m.y + m.h - 79, m.w, 79, 0, START_FOOTER);
     draw_icon(c, Icon::User, m.x + 64, m.y + m.h - 40, 34);
-    c.text(m.x + 92, m.y + m.h - 34, "PS4 user", 15, TEXT);
+    c.text(m.x + 92, m.y + m.h - 34, "PS4 用户", 15, TEXT);
     const Rect p = power_button();
     if (hover == "powerbutton" || popup == Popup::Power)
         c.fill_round_rect(p.x, p.y, p.w, p.h, 6, HOVER);
@@ -9017,7 +9017,7 @@ bool update_game_mode(const Input &in, double t) {
     std::string told;
     if (in.pad_chord) {
         if (!pid || name.empty()) {
-            told = "No program in front to give the controller to";
+            told = "前台没有可交接手柄的程序";
         } else if (game.on && game.pid == pid) {
             pad_declined.insert(name), pad_given.erase(name);
         } else {
@@ -9043,7 +9043,7 @@ bool update_game_mode(const Input &in, double t) {
         else if (on)
             told = "Controller: " + who + " (hold L1+L2+R1+R2 for the pointer)";
         else if (game.on)
-            told = "Controller: the pointer" + std::string(pid ? " (hold L1+L2+R1+R2 to give it to " + who + ")" : "");
+            told = "手柄：指针" + std::string(pid ? " (hold L1+L2+R1+R2 to give it to " + who + ")" : "");
     }
     const bool shown = !told.empty() && in.pad;
     if (shown)
@@ -9154,13 +9154,13 @@ std::vector<QuickItem> quick_items() {
         items.push_back({qmenu.confirm == "quit" ? "Quit " + who + "? Cross again" : "Quit " + who,
                          "Asked to close as Alt+F4 does; ended if it still runs 6 seconds later", "quit"});
     else
-        items.push_back({"退出游戏", "No program is in front", "quit", false});
+        items.push_back({"退出游戏", "前台没有程序", "quit", false});
     if (!qmenu.name.empty())
-        items.push_back({qmenu.game_on ? "Controller: back to the pointer" : "Controller: give it to " + who,
+        items.push_back({qmenu.game_on ? "手柄：切回指针" : "Controller: give it to " + who,
                          "Remembered for " + qmenu.name + " (L1+L2+R1+R2 does the same)", "pad"});
     else
-        items.push_back({"Controller", "No program in front to give it to", "pad", false});
-    items.push_back({"Type into " + who, "The PS4's keyboard; what you type goes to it", "keyboard", qmenu.pid != 0});
+        items.push_back({"Controller", "前台没有可交接的对象", "pad", false});
+    items.push_back({"Type into " + who, "PS4 键盘；您输入的内容将进入其中", "keyboard", qmenu.pid != 0});
     items.push_back({"资料库", qmenu.pid ? "Your games; " + who + " keeps running behind it" : "你的游戏",
                      "library", !lib.shown});
     items.push_back({qmenu.confirm == "restart" ? "重启 WinePS4？再次按 Cross" : "重启 WinePS4",
@@ -9244,7 +9244,7 @@ void quick_pick(const QuickItem &it, double t) {
         close_quick();
         show_message("重启 WinePS4", text);
     } else if (a == "exit") {
-        ps4_boot_trace("shell: exit to the PS4 menu (the quick menu)");
+        ps4_boot_trace("shell：退出到 PS4 菜单（快捷菜单）");
         ps4_end_programs();
         usbmouse_stop();
         exit(0);
@@ -9374,7 +9374,7 @@ void draw_quick_menu(Canvas &c) {
     c.fill_rect(0, 0, W, H, rgb(0x000000, 0x70));
     c.blit(shadow_for(r.w, r.h, true), r.x - SHADOW, r.y - SHADOW);
     panel(c, r.x, r.y, r.w, r.h, RADIUS + 4, DIALOG_BG, POPUP_BORDER);
-    c.text(r.x + 30, r.y + 48, "Quick menu", 22, TEXT, Weight::Bold);
+    c.text(r.x + 30, r.y + 48, "快捷菜单", 22, TEXT, Weight::Bold);
     std::time_t now = std::time(nullptr);
     std::tm local{};
     localtime_r(&now, &local);
@@ -9641,7 +9641,7 @@ extern "C" void ps4_shell_run(const char *) {
             const uint64_t front = desktop_on_top || lib.shown ? 0 : winwin_active();
             const int pid = front ? winwin_pid(front) : 0;
             if (!pid) {
-                toast = Toast{"No program in front to close", t + 3};
+                toast = Toast{"前台没有可关闭的程序", t + 3};
             } else if (pid == asked_pid && t - asked_at < 10) {
                 ps4_local_kill(pid);
                 toast = Toast{"Ended " + winwin_title(pid), t + 3};

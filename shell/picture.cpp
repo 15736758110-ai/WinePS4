@@ -79,7 +79,7 @@ struct Decoder {
 bool from_ffmpeg(const std::string &path, Picture &out, std::string &error) {
     AVFormatContext *fmt = nullptr;
     if (avformat_open_input(&fmt, path.c_str(), nullptr, nullptr) < 0) {
-        error = "not a picture WinePS4 can read";
+        error = "不是 WinePS4 可读取的图片";
         return false;
     }
     avformat_find_stream_info(fmt, nullptr);
@@ -102,7 +102,7 @@ bool from_ffmpeg(const std::string &path, Picture &out, std::string &error) {
         const int best = av_find_best_stream(fmt, AVMEDIA_TYPE_VIDEO, -1, -1, nullptr, 0);
         if (best < 0) {
             avformat_close_input(&fmt);
-            error = "no picture in it";
+            error = "其中没有图片";
             return false;
         }
         wanted.push_back(best);
@@ -178,7 +178,7 @@ bool from_ffmpeg(const std::string &path, Picture &out, std::string &error) {
         }
     }
     if (!ok)
-        error = "the picture could not be decoded (or is over 50 megapixels)";
+        error = "图片无法解码（或超过 5000 万像素）";
     for (Decoder &d : dec) {
         av_frame_free(&d.frame);
         avcodec_free_context(&d.ctx);

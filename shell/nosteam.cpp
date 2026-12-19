@@ -1,4 +1,4 @@
-// The Library's "Start without Steam" (nosteam.h): Steam's files read, gbe_fork's folder made
+// The Library's "无 Steam 启动" (nosteam.h): Steam's files read, gbe_fork's folder made
 #include "nosteam.h"
 
 #include <algorithm>
