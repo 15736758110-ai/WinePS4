@@ -75,13 +75,13 @@ std::string copy_file(const std::string &from, const std::string &to, mode_t mod
     // in the memory the app's processes share)
     static char *const buffer = static_cast<char *>(std::malloc(4 << 20));
     if (!buffer)
-        return "Out of memory";
+        return "内存不足";
     const int in = open(from.c_str(), O_RDONLY);
     if (in < 0)
-        return why("Could not open", from);
+        return why("无法打开", from);
     const int out = open(to.c_str(), O_WRONLY | O_CREAT | O_TRUNC, mode & 0777 ? mode & 0777 : 0666);
     if (out < 0) {
-        const std::string e = why("Could not create", to);
+        const std::string e = why("无法创建", to);
         close(in);
         return e;
     }
@@ -92,11 +92,11 @@ std::string copy_file(const std::string &from, const std::string &to, mode_t mod
         if (n == 0)
             break;
         if (n < 0) {
-            error = why("Could not read", from);
+            error = why("无法读取", from);
             break;
         }
         if (write(out, buffer, n) != n) {
-            error = why("Could not write", to);  // (full, most likely)
+            error = why("无法写入", to);  // (full, most likely)
             break;
         }
         add_done(n);
@@ -111,14 +111,14 @@ std::string copy_file(const std::string &from, const std::string &to, mode_t mod
 std::string copy_tree(const std::string &from, const std::string &to) {
     struct stat st{};
     if (lstat(from.c_str(), &st) != 0)
-        return why("Could not read", from);
+        return why("无法读取", from);
     if (!S_ISDIR(st.st_mode))
         return copy_file(from, to, st.st_mode);
     if (mkdir(to.c_str(), 0777) != 0 && errno != EEXIST)
-        return why("Could not create", to);
+        return why("无法创建", to);
     DIR *dir = opendir(from.c_str());
     if (!dir)
-        return why("Could not open", from);
+        return why("无法打开", from);
     std::string error;
     while (dirent *e = readdir(dir)) {
         if (!std::strcmp(e->d_name, ".") || !std::strcmp(e->d_name, ".."))
@@ -134,7 +134,7 @@ std::string copy_tree(const std::string &from, const std::string &to) {
 std::string remove_tree(const std::string &path) {
     struct stat st{};
     if (lstat(path.c_str(), &st) != 0)
-        return why("Could not read", path);
+        return why("无法读取", path);
     set_current(path);
     if (S_ISDIR(st.st_mode)) {
         if (DIR *dir = opendir(path.c_str())) {
@@ -150,9 +150,9 @@ std::string remove_tree(const std::string &path) {
             }
         }
         if (rmdir(path.c_str()) != 0)
-            return why("Could not delete", path);
+            return why("无法删除", path);
     } else if (unlink(path.c_str()) != 0) {
-        return why("Could not delete", path);
+        return why("无法删除", path);
     }
     add_done(1);
     return {};
@@ -261,13 +261,13 @@ std::string unique_name(const std::string &dir, const std::string &stem, const s
 }
 
 std::string make_folder(const std::string &path) {
-    return mkdir(path.c_str(), 0777) == 0 ? std::string() : why("Could not create", path);
+    return mkdir(path.c_str(), 0777) == 0 ? std::string() : why("无法创建", path);
 }
 
 std::string make_file(const std::string &path) {
     const int fd = open(path.c_str(), O_WRONLY | O_CREAT | O_EXCL, 0666);
     if (fd < 0)
-        return why("Could not create", path);
+        return why("无法创建", path);
     close(fd);
     return {};
 }
@@ -275,7 +275,7 @@ std::string make_file(const std::string &path) {
 std::string rename_entry(const std::string &from, const std::string &to) {
     if (exists(to))
         return base_of(to) + " is already there";
-    return rename(from.c_str(), to.c_str()) == 0 ? std::string() : why("Could not rename", from);
+    return rename(from.c_str(), to.c_str()) == 0 ? std::string() : why("无法重命名", from);
 }
 
 long long folder_size(const std::string &path, long long &items) { return tree_size(path, items); }

@@ -109,7 +109,8 @@ void load_fonts() {
         sources.push_back({ vita_font_dir, { "ltn0.pvf" }, { "ltn4.pvf" }, { "jpn0.pvf", "cn0.pvf", "kr0.pvf" } });
     sources.push_back({ "/preinst/common/font/", { "SST-Roman.otf", "SST-Medium.otf" }, { "SST-Bold.otf", "SST-Medium.otf" },
         { "SSTJpPro-Regular.otf", "DFHEI5-SONY.ttf", "SCEPS4Yoongd-Medium.otf" } });
-    sources.push_back({ "/app0/fonts/", { "Roboto-Regular.ttf" }, { "Roboto-Bold.ttf" }, {} });
+    sources.push_back({ "/app0/fonts/", { "Roboto-Regular.ttf" }, { "Roboto-Bold.ttf" },
+        { "NotoSansSC-Regular.ttf", "NotoSansSC-Bold.ttf" } });
 
     const auto first = [](const FontSource &source, const std::vector<const char *> &names) -> std::shared_ptr<Font> {
         for (const char *name : names) {

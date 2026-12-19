@@ -467,7 +467,7 @@ NoSteamStart nosteam_prepare(NoSteamResolver resolve, const std::string &appid, 
             program = list[0];
     }
     if (program.exe.empty()) {
-        s.error = "No program to start was found in its folder.";
+        s.error = "在其文件夹中未找到可启动的程序。";
         return s;
     }
     s.program = program.exe;

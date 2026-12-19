@@ -381,9 +381,9 @@ struct Photo {
     const char *path;
 };
 const Photo PHOTOS[] = {
-    {"Mountain lake", "/app0/wallpapers/mountain-lake.jpg"}, {"Dunes", "/app0/wallpapers/dunes.jpg"},
-    {"Starry night", "/app0/wallpapers/starry-night.jpg"}, {"Ocean sunset", "/app0/wallpapers/ocean-sunset.jpg"},
-    {"Forest mist", "/app0/wallpapers/forest-mist.jpg"},
+    {"山湖", "/app0/wallpapers/mountain-lake.jpg"}, {"沙丘", "/app0/wallpapers/dunes.jpg"},
+    {"星夜", "/app0/wallpapers/starry-night.jpg"}, {"海上落日", "/app0/wallpapers/ocean-sunset.jpg"},
+    {"林间薄雾", "/app0/wallpapers/forest-mist.jpg"},
 };
 
 // Solid colours to pick from (0xRRGGBB)
@@ -1047,19 +1047,19 @@ std::vector<Entry> quick_access() {
 // This PS4: Windows' C: drive, the console's whole file system and its own folders, USB drives
 std::vector<Entry> find_drives() {
     std::vector<Entry> list;
-    list.push_back({"Local Disk (C:)", C_DRIVE, true, -1, 0, Icon::Drive});
-    list.push_back({"PS4 (/)", "/", true, -1, 0, Icon::Computer});
+    list.push_back({"本地磁盘（C:）", C_DRIVE, true, -1, 0, Icon::Drive});
+    list.push_back({"PS4（/）", "/", true, -1, 0, Icon::Computer});
     for (int i = 0; i < 8; i++) {
         const std::string usb = "/mnt/usb" + std::to_string(i);
         if (is_dir(usb))
             list.push_back({"USB drive " + std::to_string(i + 1), usb, true, -1, 0, Icon::Usb});
     }
     const struct { const char *name, *path; Icon icon; } own[] = {
-        {"Data (/data)", "/data", Icon::Drive},
-        {"Games and apps (/user/app)", "/user/app", Icon::Apps},
-        {"Saved data (/user/home)", "/user/home", Icon::User},
-        {"Captures (/user/av_contents)", "/user/av_contents", Icon::Video},
-        {"System (/system)", "/system", Icon::Settings},
+        {"数据（/data）", "/data", Icon::Drive},
+        {"游戏与应用（/user/app）", "/user/app", Icon::Apps},
+        {"存档数据（/user/home）", "/user/home", Icon::User},
+        {"截图与录制（/user/av_contents）", "/user/av_contents", Icon::Video},
+        {"系统（/system）", "/system", Icon::Settings},
         {"WinePS4 (/app0)", "/app0", Icon::Package},
     };
     for (const auto &o : own)
@@ -1096,10 +1096,10 @@ const std::vector<Entry> &quick() {
 
 // The navigation pane's places, top to bottom: Home, Quick access, the Recycle Bin, This PS4's drives
 std::vector<Entry> places() {
-    std::vector<Entry> list{{"This PS4", "", true, -1, 0, Icon::Computer}};
+    std::vector<Entry> list{{"本机 PS4", "", true, -1, 0, Icon::Computer}};
     for (const Entry &e : quick())
         list.push_back(e);
-    list.push_back({"Recycle Bin", RECYCLE_DIR, true, -1, 0, Icon::Trash});
+    list.push_back({"回收站", RECYCLE_DIR, true, -1, 0, Icon::Trash});
     for (const Entry &e : drives())
         list.push_back(e);
     return list;
@@ -1163,19 +1163,19 @@ std::string size_text(long long size) {
 
 std::string type_text(const Entry &e) {
     if (e.dir)
-        return e.icon == Icon::Drive || e.icon == Icon::Usb || e.icon == Icon::Computer ? "Drive"
-             : e.icon == Icon::Folder ? "File folder" : "System folder";
+        return e.icon == Icon::Drive || e.icon == Icon::Usb || e.icon == Icon::Computer ? "驱动器"
+             : e.icon == Icon::Folder ? "文件夹" : "系统文件夹";
     const std::string l = lower(e.name);
     if (ends_with(l, ".exe"))
-        return "Application";
+        return "应用程序";
     if (ends_with(l, ".msi"))
-        return "Windows Installer";
+        return "Windows 安装程序";
     if (ends_with(l, ".lnk"))
-        return "Shortcut";
+        return "快捷方式";
     if (ends_with(l, ".dll"))
-        return "Application extension";
+        return "应用程序扩展";
     if (ends_with(l, ".txt"))
-        return "Text Document";
+        return "文本文档";
     const size_t dot = e.name.find_last_of('.');
     if (dot == std::string::npos || dot == 0)
         return "File";
@@ -1529,7 +1529,7 @@ void program_text_events(double t) {
             return;
         program_click.when = -100;  // (once a click)
         const std::string title = winwin_title(pid);
-        if (keyboard_open(title.empty() ? "Type into the program" : "Type into " + title, "", password)) {
+        if (keyboard_open(title.empty() ? "输入到程序" : "Type into " + title, "", password)) {
             text_request = TextRequest{};
             text_request.what = TextFor::Wine;
         }
@@ -1625,13 +1625,13 @@ void load_entries(Window &w) {
 
 std::string place_title(const std::string &path) {
     if (path.empty())
-        return "This PS4";
+        return "本机 PS4";
     if (path == C_DRIVE)
-        return "Local Disk (C:)";
+        return "本地磁盘（C:）";
     if (path == RECYCLE_DIR)
-        return "Recycle Bin";
+        return "回收站";
     if (path == "/")
-        return "PS4 (/)";
+        return "PS4（/）";
     return base_name(path);
 }
 
@@ -1680,16 +1680,16 @@ Window *open_window(Kind kind, const std::string &path = std::string()) {
         break;
     case Kind::Terminal:
         w.w = 1040, w.h = 600, w.x = 420 + 30 * (n % 5), w.y = 160 + 24 * (n % 5);
-        w.title = "Terminal";
+        w.title = "终端";
         break;
     case Kind::Settings:
         w.w = 1320, w.h = 1000, w.x = 300, w.y = 30;  // (Diagnostics' switches, in two columns)
         w.bg_tab = background.kind == BgKind::Color;
-        w.title = "Settings";
+        w.title = "设置";
         break;
     case Kind::TaskManager:
         w.w = 1000, w.h = 680, w.x = 460, w.y = 140;
-        w.title = "Task Manager";
+        w.title = "任务管理器";
         break;
     }
     windows.push_back(w);
@@ -2210,7 +2210,7 @@ std::string icon_source(const std::string &path, const std::string &name, bool d
 
 void refresh_all(const std::vector<std::string> &folders);  // (below, with Files)
 
-// "Create shortcut on the desktop": a Shell Link to path in the Desktop folder, named as it is (a
+// "在桌面创建快捷方式": a Shell Link to path in the Desktop folder, named as it is (a
 // program without its .exe), "(2)" and on when the name is taken; a shortcut or an Internet shortcut is
 // copied instead
 void create_desktop_shortcut(const std::string &path) {
@@ -2245,7 +2245,7 @@ void create_desktop_shortcut(const std::string &path) {
         ok = write_lnk(file, windows_path(path), windows_path(is_dir(path) ? path : folder_of(path)));
     }
     if (!ok) {
-        show_message("Create shortcut", "It could not be written to the desktop: " + std::string(std::strerror(errno)));
+        show_message("创建快捷方式", "It could not be written to the desktop: " + std::string(std::strerror(errno)));
         return;
     }
     refresh_all({desktop});
@@ -2492,7 +2492,7 @@ void refresh_all(const std::vector<std::string> &folders) {
 // a path as Windows writes it when it is on C: (C:\users\ps4), else as the console's
 std::string shown_path(const std::string &path) {
     if (path.empty())
-        return "This PS4";
+        return "本机 PS4";
     const std::string c = C_DRIVE;
     if (path == c || path.rfind(c + "/", 0) == 0) {
         std::string rest = path.substr(c.size());
@@ -2516,7 +2516,7 @@ void start_rename(Window &w, const std::string &path) {
     text_request = TextRequest{TextFor::Rename, path, w.id};
     if (!keyboard_open("Rename " + base_name(path), base_name(path))) {
         text_request = TextRequest{};
-        show_message("Rename", "The system keyboard did not open.");
+        show_message("重命名", "The system keyboard did not open.");
     }
 }
 
@@ -2532,14 +2532,14 @@ void finish_rename(Window *w, const std::string &path, std::string name) {
     const bool windows_drive = path.rfind(std::string(C_DRIVE) + "/", 0) == 0;
     if (name.find('/') != std::string::npos || name == "." || name == ".." ||
         (windows_drive && name.find_first_of("\\:*?\"<>|") != std::string::npos)) {
-        show_message("Rename", windows_drive ? "A file name can't contain any of these characters:  \\ / : * ? \" < > |"
+        show_message("重命名", windows_drive ? "A file name can't contain any of these characters:  \\ / : * ? \" < > |"
                                              : "A name can't contain / or be . or ..");
         return;
     }
     const std::string to = folder_of(path) + "/" + name;
     const std::string error = rename_entry(path, to);
     if (!error.empty()) {
-        show_message("Rename", error);
+        show_message("重命名", error);
         return;
     }
     if (w)
@@ -2551,11 +2551,11 @@ void finish_rename(Window *w, const std::string &path, std::string name) {
 void make_new(Window &w, bool folder) {
     if (w.path.empty() || w.path == RECYCLE_DIR)
         return;
-    const std::string name = folder ? unique_name(w.path, "New folder", "") : unique_name(w.path, "New Text Document", ".txt");
+    const std::string name = folder ? unique_name(w.path, "新建文件夹", "") : unique_name(w.path, "New Text Document", ".txt");
     const std::string path = w.path + "/" + name;
     const std::string error = folder ? make_folder(path) : make_file(path);
     if (!error.empty()) {
-        show_message(folder ? "New folder" : "New text document", error);
+        show_message(folder ? "新建文件夹" : "新建文本文档", error);
         return;
     }
     refresh(w, path);
@@ -2574,7 +2574,7 @@ void paste_into(const std::string &folder) {
     if (clipboard.paths.empty() || folder.empty() || folder == RECYCLE_DIR)
         return;
     if (!job_paste(clipboard.paths, clipboard.cut, folder)) {
-        show_message("Paste", "Wait for the copy that is running to finish.");
+        show_message("粘贴", "Wait for the copy that is running to finish.");
         return;
     }
     if (clipboard.cut)
@@ -2624,7 +2624,7 @@ std::string recycle(const std::vector<std::string> &paths) {
         const auto [stem, ext] = stem_ext(base_name(p), is_dir(p));
         const std::string name = unique_name(RECYCLE_DIR, stem, ext);
         if (rename(p.c_str(), (std::string(RECYCLE_DIR) + "/" + name).c_str()) != 0) {
-            error = "Could not move " + base_name(p) + " to the Recycle Bin: " + std::strerror(errno);
+            error = "无法移动 " + base_name(p) + " to the Recycle Bin: " + std::strerror(errno);
             break;
         }
         lines.push_back(name + "\t" + p);
@@ -2653,7 +2653,7 @@ std::string restore(const std::vector<std::string> &paths) {
             to = folder + "/" + unique_name(folder, stem, ext);
         }
         if (rename(p.c_str(), to.c_str()) != 0) {
-            error = "Could not restore " + base_name(p) + ": " + std::strerror(errno);
+            error = "无法还原 " + base_name(p) + ": " + std::strerror(errno);
             continue;
         }
         done.insert(base_name(p));
@@ -2694,7 +2694,7 @@ void delete_paths(const std::vector<std::string> &paths, bool forever) {
         folders.push_back(folder_of(p));
     refresh_all(folders);
     if (!error.empty())
-        show_message("Delete", error);
+        show_message("删除", error);
     else
         toast = Toast{(paths.size() == 1 ? base_name(paths[0]) : std::to_string(paths.size()) + " items") + " moved to the Recycle Bin",
                       now_seconds() + 3};
@@ -2707,7 +2707,7 @@ void empty_bin() {
     if (all.empty())
         return;
     if (!job_delete(all)) {
-        show_message("Empty Recycle Bin", "Wait for the copy that is running to finish.");
+        show_message("清空回收站", "Wait for the copy that is running to finish.");
         return;
     }
     write_lines(bin_index().c_str(), {});
@@ -2720,21 +2720,21 @@ struct Crumb {
 };
 
 std::vector<Crumb> crumbs(const std::string &path) {
-    std::vector<Crumb> list{{"This PS4", ""}};
+    std::vector<Crumb> list{{"本机 PS4", ""}};
     if (path.empty())
         return list;
     std::string root, rest;
     const std::string c = C_DRIVE, bin = RECYCLE_DIR;
     if (path == bin || path.rfind(bin + "/", 0) == 0) {
-        list = {{"Recycle Bin", bin}};
+        list = {{"回收站", bin}};
         rest = path.substr(bin.size());
         root = bin;
     } else if (path == c || path.rfind(c + "/", 0) == 0) {
-        list.push_back({"Local Disk (C:)", c});
+        list.push_back({"本地磁盘（C:）", c});
         rest = path.substr(c.size());
         root = c;
     } else {
-        list.push_back({"PS4 (/)", "/"});
+        list.push_back({"PS4（/）", "/"});
         rest = path == "/" ? std::string() : path;
     }
     std::string at = root;
@@ -2768,7 +2768,7 @@ void go_to_address(Window &w, const std::string &typed) {
         navigate(w, folder_of(path));
         refresh(w, path);
     } else {
-        show_message("Files", "WinePS4 can't find '" + typed + "'. Check the spelling and try again.");
+        show_message("文件", "WinePS4 can't find '" + typed + "'. Check the spelling and try again.");
     }
 }
 
@@ -2876,7 +2876,7 @@ void drop_dragged(const std::string &key) {
     if (effect == 3) {
         delete_paths(dragged.paths, false);
     } else if (effect && !job_paste(dragged.paths, effect == 1, folder)) {
-        show_message(effect == 1 ? "Move" : "Copy", "Wait for the copy that is running to finish.");
+        show_message(effect == 1 ? "移动" : "复制", "Wait for the copy that is running to finish.");
     }
 }
 
@@ -2925,7 +2925,7 @@ void show_properties(const std::vector<std::string> &paths, const Entry *place) 
     const std::string path = paths.empty() ? (place ? place->path : std::string()) : paths[0];
     struct stat st{};
     if (path.empty() || stat(path.c_str(), &st) != 0) {
-        show_message("Properties", "It can't be read: " + std::string(std::strerror(errno)));
+        show_message("属性", "It can't be read: " + std::string(std::strerror(errno)));
         return;
     }
     Entry e;
@@ -3040,7 +3040,7 @@ void files_command(Window &w, const std::string &cmd, int row = -1) {
         if (text.empty())
             text = shown_path(w.path);
         text_clipboard = text;
-        toast = Toast{"Copied its path: paste it into a program (Ctrl+V)", now_seconds() + 3};
+        toast = Toast{"已复制路径：粘贴到程序中（Ctrl+V）", now_seconds() + 3};
     } else if (cmd == "paste") {
         paste_into(w.path);
     } else if (cmd == "paste-into" && e && e->dir) {
@@ -3055,10 +3055,10 @@ void files_command(Window &w, const std::string &cmd, int row = -1) {
         const std::string error = restore(subject(w, row));
         refresh_all({});
         if (!error.empty())
-            show_message("Restore", error);
+            show_message("还原", error);
     } else if (cmd == "empty-bin") {
         if (!list_dir(RECYCLE_DIR).empty()) {
-            show_message("Empty the Recycle Bin?", "Everything in it is deleted for good.");
+            show_message("清空回收站？", "其中所有内容将被永久删除。");
             dialog.kind = DialogKind::EmptyBin;
         }
     } else if (cmd == "properties") {
@@ -3111,65 +3111,65 @@ void open_menu(const std::string &target, float px, float py) {
             return;
         const Entry &e = desktop_files()[i];
         selected_icon = target;
-        items.push_back({is_program(e.name) ? "Run" : "Open", "dfile-open"});
+        items.push_back({is_program(e.name) ? "运行" : "打开", "dfile-open"});
         if (!e.dir)
-            items.push_back({"Edit in Notepad", "dfile-notepad"});
-        items.push_back({"Open file location", "dfile-location"});
+            items.push_back({"在记事本中编辑", "dfile-notepad"});
+        items.push_back({"打开文件位置", "dfile-location"});
         if (!e.dir && library_accepts(e.path))
-            items.push_back({"Add to Library", "dfile-library"});
+            items.push_back({"加入资料库", "dfile-library"});
         sep();
-        items.push_back({"Cut", "dfile-cut"});
-        items.push_back({"Copy", "dfile-copy"});
-        items.push_back({"Rename", "dfile-rename"});
-        items.push_back({"Delete", "dfile-delete"});
+        items.push_back({"剪切", "dfile-cut"});
+        items.push_back({"复制", "dfile-copy"});
+        items.push_back({"重命名", "dfile-rename"});
+        items.push_back({"删除", "dfile-delete"});
         sep();
-        items.push_back({"Properties", "dfile-properties"});
+        items.push_back({"属性", "dfile-properties"});
     } else if (target == "desktop" || target.rfind("icon:", 0) == 0) {
         if (target != "desktop")
-            items.push_back({"Open", "icon-open"}), sep();
-        items.push_back({"Open Files", "files"});
-        items.push_back({"Open Terminal", "terminal"});
-        items.push_back({"Settings", "settings"});
+            items.push_back({"打开", "icon-open"}), sep();
+        items.push_back({"打开文件", "files"});
+        items.push_back({"打开终端", "terminal"});
+        items.push_back({"设置", "settings"});
         sep();
-        items.push_back({"Paste", "paste-desktop", !clipboard.paths.empty()});
-        items.push_back({"Refresh", "refresh-all"});
+        items.push_back({"粘贴", "paste-desktop", !clipboard.paths.empty()});
+        items.push_back({"刷新", "refresh-all"});
     } else if (target.rfind("taskbar:", 0) == 0) {
         const int i = number_after(target, "taskbar:");
         if (i <= 1) {
-            items.push_back({"Files", "files"});
-            items.push_back({"Terminal", "terminal"});
-            items.push_back({"Settings", "settings"});
-            items.push_back({"Task Manager", "taskmgr"});
+            items.push_back({"文件", "files"});
+            items.push_back({"终端", "terminal"});
+            items.push_back({"设置", "settings"});
+            items.push_back({"任务管理器", "taskmgr"});
             sep();
-            items.push_back({"Restart WinePS4", "restart"});
-            items.push_back({"Exit to the PS4 menu", "exit"});
+            items.push_back({"重启 WinePS4", "restart"});
+            items.push_back({"退出到 PS4 菜单", "exit"});
         } else {
             const char *kinds[] = {"files", "terminal", "settings"};
-            const char *names[] = {"New Files window", "Terminal", "Settings"};
+            const char *names[] = {"新建文件窗口", "终端", "设置"};
             items.push_back({names[i - 2], kinds[i - 2]});
             sep();
-            items.push_back({"Close window", "close-kind"});
+            items.push_back({"关闭窗口", "close-kind"});
         }
     } else if (target.rfind("edtask:", 0) == 0) {  // Notepad's or the hex editor's window
-        items.push_back({"Close window", "edtask-close"});
+        items.push_back({"关闭窗口", "edtask-close"});
     } else if (target.rfind("wtask:", 0) == 0) {  // a Windows program's window
-        items.push_back({"Close window", "wtask-close"});
-        items.push_back({"Paste text", "wtask-paste", !text_clipboard.empty()});
-        items.push_back({"Create shortcut on the desktop", "wtask-shortcut"});
+        items.push_back({"关闭窗口", "wtask-close"});
+        items.push_back({"粘贴文本", "wtask-paste", !text_clipboard.empty()});
+        items.push_back({"在桌面创建快捷方式", "wtask-shortcut"});
         sep();
-        items.push_back({"End task", "wtask-end"});
-        items.push_back({"Task Manager", "taskmgr"});
+        items.push_back({"结束任务", "wtask-end"});
+        items.push_back({"任务管理器", "taskmgr"});
     } else if (target.rfind("lib", 0) == 0) {  // the Library's
         library_menu(target, items);
     } else if (target == "tests") {  // (v01.33) Start's Tests pin
-        items.push_back({"Wine test (64-bit)", "test:4"});
-        items.push_back({"32-bit test", "test:6"});
-        items.push_back({"Window test", "test:7"});
-        items.push_back({"HTTPS test", "test:12"});
-        items.push_back({"Video test", "test:13"});
+        items.push_back({"Wine 测试（64 位）", "test:4"});
+        items.push_back({"32 位测试", "test:6"});
+        items.push_back({"窗口测试", "test:7"});
+        items.push_back({"HTTPS 测试", "test:12"});
+        items.push_back({"视频测试", "test:13"});
     } else if (target == "taskbar") {
-        items.push_back({"Task Manager", "taskmgr"});
-        items.push_back({"Settings", "settings"});
+        items.push_back({"任务管理器", "taskmgr"});
+        items.push_back({"设置", "settings"});
     } else if (target.rfind("win:", 0) == 0) {
         const int id = number_after(target, "win:");
         const std::string part = target.substr(target.find(':', 4) + 1);
@@ -3178,16 +3178,16 @@ void open_menu(const std::string &target, float px, float py) {
             return;
         const bool row_part = part.rfind("row", 0) == 0 || part.rfind("check", 0) == 0;
         if (part == "title" || part.rfind("cap", 0) == 0 || part.rfind("edge", 0) == 0) {
-            items.push_back({"Restore", "restore", w->maximized});
-            items.push_back({"Minimize", "minimize"});
-            items.push_back({"Maximize", "maximize", !w->maximized});
+            items.push_back({"还原", "restore", w->maximized});
+            items.push_back({"最小化", "minimize"});
+            items.push_back({"最大化", "maximize", !w->maximized});
             sep();
-            items.push_back({"Close", "close"});
+            items.push_back({"关闭", "close"});
         } else if (w->kind == Kind::Files && part == "menunew") {
-            items.push_back({"Folder", "new-folder", !w->path.empty()});
-            items.push_back({"Text document", "new-file", !w->path.empty()});
+            items.push_back({"文件夹", "new-folder", !w->path.empty()});
+            items.push_back({"文本文档", "new-file", !w->path.empty()});
         } else if (w->kind == Kind::Files && part == "menusort") {
-            static const char *const sorts[] = {"Name", "Date modified", "Type", "Size"};
+            static const char *const sorts[] = {"名称", "修改日期", "类型", "大小"};
             for (int i = 0; i < 4; i++)
                 items.push_back({std::string(w->sort_by == i ? (w->sort_down ? "\xe2\x86\x93 " : "\xe2\x86\x91 ") : "    ") + sorts[i],
                                  "sort" + std::to_string(i), !w->path.empty()});
@@ -3199,85 +3199,85 @@ void open_menu(const std::string &target, float px, float py) {
             const Entry &e = w->entries[row];
             const bool place = w->path.empty(), many = list.size() > 1, bin = in_bin(e.path);
             if (bin) {
-                items.push_back({"Restore", "restore"});
+                items.push_back({"还原", "restore"});
                 sep();
-                items.push_back({"Cut", "cut"});
+                items.push_back({"剪切", "cut"});
                 sep();
-                items.push_back({"Delete for good", "delete-now"});
+                items.push_back({"彻底删除", "delete-now"});
             } else {
                 if (!many) {
-                    items.push_back({is_program(e.name) ? "Run" : "Open", "open"});
+                    items.push_back({is_program(e.name) ? "运行" : "打开", "open"});
                     if (e.dir)
-                        items.push_back({"Open in new window", "open-new"});
+                        items.push_back({"在新窗口打开", "open-new"});
                     if (!e.dir) {
-                        items.push_back({"Edit in Notepad", "notepad"});
-                        items.push_back({"Open in Hex editor", "hex"});
+                        items.push_back({"在记事本中编辑", "notepad"});
+                        items.push_back({"在十六进制编辑器中打开", "hex"});
                     }
                     if (!e.dir && is_picture_name(e.name))
-                        items.push_back({"Set as desktop background", "wallpaper"});
+                        items.push_back({"设为桌面背景", "wallpaper"});
                     if (folder_of(e.path) != user_folder("Desktop"))
-                        items.push_back({"Create shortcut on the desktop", "shortcut"});
+                        items.push_back({"在桌面创建快捷方式", "shortcut"});
                     if (!e.dir && library_accepts(e.path))
-                        items.push_back({"Add to Library", "lib-add"});
+                        items.push_back({"加入资料库", "lib-add"});
                 }
                 if (!place) {
                     sep();
-                    items.push_back({"Cut", "cut"});
-                    items.push_back({"Copy", "copy"});
+                    items.push_back({"剪切", "cut"});
+                    items.push_back({"复制", "copy"});
                     if (e.dir && !many)
-                        items.push_back({"Paste into folder", "paste-into", !clipboard.paths.empty()});
-                    items.push_back({"Copy as path", "copy-path"});
+                        items.push_back({"粘贴到文件夹", "paste-into", !clipboard.paths.empty()});
+                    items.push_back({"复制路径", "copy-path"});
                     sep();
-                    items.push_back({"Rename", "rename", !many});
-                    items.push_back({"Delete", "delete"});
-                    items.push_back({"Delete for good", "delete-now"});
+                    items.push_back({"重命名", "rename", !many});
+                    items.push_back({"删除", "delete"});
+                    items.push_back({"彻底删除", "delete-now"});
                 }
             }
             sep();
-            items.push_back({"Properties", "properties"});
+            items.push_back({"属性", "properties"});
         } else if (w->kind == Kind::Files) {
             const bool place = w->path.empty(), bin = w->path == RECYCLE_DIR;
-            static const char *const sorts[] = {"Name", "Date modified", "Type", "Size"};
+            static const char *const sorts[] = {"名称", "修改日期", "类型", "大小"};
             for (int i = 0; i < 4; i++)
                 items.push_back({std::string(w->sort_by == i ? (w->sort_down ? "\xe2\x86\x93 " : "\xe2\x86\x91 ") : "    ") + "Sort by " + sorts[i],
                                  "sort" + std::to_string(i), !place});
-            items.push_back({"Refresh", "refresh"});
+            items.push_back({"刷新", "refresh"});
             if (bin) {
                 sep();
-                items.push_back({"Empty Recycle Bin", "empty-bin", !w->entries.empty()});
+                items.push_back({"清空回收站", "empty-bin", !w->entries.empty()});
             } else if (!place) {
                 sep();
-                items.push_back({"Paste", "paste", !clipboard.paths.empty()});
+                items.push_back({"粘贴", "paste", !clipboard.paths.empty()});
                 sep();
-                items.push_back({"New folder", "new-folder"});
-                items.push_back({"New text document", "new-file"});
+                items.push_back({"新建文件夹", "new-folder"});
+                items.push_back({"新建文本文档", "new-file"});
                 sep();
-                items.push_back({"Select all", "select-all"});
-                items.push_back({"Copy as path", "copy-path"});
-                items.push_back({"Properties", "properties"});
+                items.push_back({"全选", "select-all"});
+                items.push_back({"复制路径", "copy-path"});
+                items.push_back({"属性", "properties"});
             }
         } else if (w->kind == Kind::Terminal) {
-            items.push_back({"Scroll to the end", "terminal-end"});
+            items.push_back({"滚动到末尾", "terminal-end"});
             sep();
-            items.push_back({"Close", "close"});
+            items.push_back({"关闭", "close"});
         } else if (w->kind == Kind::Notepad) {
-            items.push_back({"Undo", "note-undo", w->text && !w->text->undo.empty()});
+            items.push_back({"撤销", "note-undo", w->text && !w->text->undo.empty()});
             sep();
-            items.push_back({"Cut", "note-cut"});
-            items.push_back({"Copy", "note-copy"});
-            items.push_back({"Paste", "note-paste", !text_clipboard.empty()});
-            items.push_back({"Type text here", "note-type"});
+            items.push_back({"剪切", "note-cut"});
+            items.push_back({"复制", "note-copy"});
+            items.push_back({"粘贴", "note-paste", !text_clipboard.empty()});
+            items.push_back({"在此输入文字", "note-type"});
             sep();
-            items.push_back({"Select all", "note-all"});
-            items.push_back({"Save", "note-save"});
+            items.push_back({"全选", "note-all"});
+            items.push_back({"保存", "note-save"});
         } else if (w->kind == Kind::HexEditor) {
-            items.push_back({"Go to offset", "hex-goto"});
-            items.push_back({"Write bytes here", "hex-bytes"});
+            items.push_back({"跳转偏移", "hex-goto"});
+            items.push_back({"写入字节", "hex-bytes"});
             sep();
-            items.push_back({"Save", "hex-save", w->hex && !w->hex->edits.empty()});
-            items.push_back({"Undo all changes", "hex-revert", w->hex && !w->hex->edits.empty()});
+            items.push_back({"保存", "hex-save", w->hex && !w->hex->edits.empty()});
+            items.push_back({"撤销全部更改", "hex-revert", w->hex && !w->hex->edits.empty()});
         } else {
-            items.push_back({"Close", "close"});
+            items.push_back({"关闭", "close"});
         }
     } else {
         return;
@@ -3362,7 +3362,7 @@ void menu_action(const std::string &action) {
                         if (v.pid == t.pid)
                             image = existing_path(console_path(v.image));
                     if (image.empty() || !is_file(image))
-                        show_message("Create shortcut", "Its program's file was not found.");
+                        show_message("创建快捷方式", "Its program's file was not found.");
                     else
                         create_desktop_shortcut(image);
                 } else if (action == "wtask-close") {
@@ -3429,12 +3429,12 @@ struct Pin {
 // (v01.33) Wine's own configuration and registry editor pinned; the five test programs in one Tests pin (its
 // menu), so the pins stay two rows and the six recent programs keep their room
 const Pin PINS[] = {
-    {"Files", Icon::Folder, 0}, {"Terminal", Icon::Terminal, 1}, {"Settings", Icon::Settings, 2},
-    {"Task Manager", Icon::Gauge, 9}, {"C: drive", Icon::Drive, 3}, {"Steam", Icon::Package, 8},
-    {"Library", Icon::Pad, 11}, {"Wine config", Icon::Apps, 14}, {"Registry", Icon::Hex, 15},
-    {"Tests", Icon::Program, 16},
+    {"文件", Icon::Folder, 0}, {"终端", Icon::Terminal, 1}, {"设置", Icon::Settings, 2},
+    {"任务管理器", Icon::Gauge, 9}, {"C: 盘", Icon::Drive, 3}, {"Steam", Icon::Package, 8},
+    {"资料库", Icon::Pad, 11}, {"Wine 配置", Icon::Apps, 14}, {"注册表", Icon::Hex, 15},
+    {"测试", Icon::Program, 16},
 };
-// the pins in rows of 6 (as Windows 11's), "Recent programs" below them
+// the pins in rows of 6 (as Windows 11's), "最近使用的程序" below them
 constexpr int PINS_PER_ROW = 6, RECENT_TOP = 370;
 Rect pin_rect(int i) {
     const Rect m = start_menu_rect();
@@ -3460,8 +3460,8 @@ struct DesktopIcon {
     Icon icon;
     int action;
 };
-const DesktopIcon DESKTOP_ICONS[] = {{"This PS4", Icon::Computer, 5}, {"Recycle Bin", Icon::Trash, 10}, {"C: drive", Icon::Drive, 3},
-                                     {"Terminal", Icon::Terminal, 1}, {"Library", Icon::Pad, 11}};
+const DesktopIcon DESKTOP_ICONS[] = {{"本机 PS4", Icon::Computer, 5}, {"回收站", Icon::Trash, 10}, {"C: 盘", Icon::Drive, 3},
+                                     {"终端", Icon::Terminal, 1}, {"资料库", Icon::Pad, 11}};
 // the desktop's icons down columns: its own first, then the Desktop folder's files (as Windows')
 Rect desktop_slot(int i) {
     const int per_column = std::max(1, (H - TASKBAR_H - 16) / 116);
@@ -3578,7 +3578,7 @@ std::vector<LibButton> library_buttons() {
     std::vector<LibButton> list;
     if (lib.steam)
         list.push_back({"Steam", "steam", Icon::Package, 150});
-    list.push_back({"Add a program", "add", Icon::Plus, 236});
+    list.push_back({"添加程序", "add", Icon::Plus, 236});
     list.push_back({"Desktop", "desktop", Icon::Desktop, 170});
     return list;
 }
@@ -3663,7 +3663,7 @@ bool nosteam_on() { return env_get("WINEPS4_NOSTEAM") != "0" && nosteam_availabl
 // made, the game's program started with them. False when it couldn't (a message says why).
 bool library_start_nosteam(const LibraryItem &it) {
     if (!nosteam_on()) {
-        show_message("Start without Steam", nosteam_available() ? "Start without Steam is off: Settings > Apps > Steam games without Steam."
+        show_message("不用 Steam 启动", nosteam_available() ? "Start without Steam is off: Settings > Apps > Steam games without Steam."
                                                                 : "This WinePS4 package has no gbe_fork (/app0/wine/gbe).");
         return false;
     }
@@ -3783,7 +3783,7 @@ void library_start_add() {
 
 void library_add_file(const std::string &path) {
     if (!library_accepts(path)) {
-        show_message("Add to Library", "Only programs go into the Library (.exe, .lnk, .bat, .cmd).");
+        show_message("加入资料库", "Only programs go into the Library (.exe, .lnk, .bat, .cmd).");
         return;
     }
     library_add(path);
@@ -3937,9 +3937,9 @@ const char *const QUIET_WINEDEBUG = "fixme-manipulation,fixme-dwmapi,fixme-appba
 struct PageChoice {
     const char *label, *value;
 };
-const PageChoice PAGE_WINVERS[] = {{"Default", ""},           {"Windows 11", "win11"}, {"Windows 10", "win10"},   {"Windows 8.1", "win81"},
+const PageChoice PAGE_WINVERS[] = {{"默认", ""},           {"Windows 11", "win11"}, {"Windows 10", "win10"},   {"Windows 8.1", "win81"},
                                    {"Windows 8", "win8"},     {"Windows 7", "win7"},   {"Windows Vista", "vista"}, {"Windows XP", "winxp"}};
-const PageChoice PAGE_HUDS[] = {{"Default", ""}, {"Off", ""}, {"Frames per second", "fps"}, {"Frames and frame times", "fps,frametimes"},
+const PageChoice PAGE_HUDS[] = {{"默认", ""}, {"关", ""}, {"Frames per second", "fps"}, {"Frames and frame times", "fps,frametimes"},
                                 {"Frames, times, GPU load", "fps,frametimes,gpuload"}, {"Everything", "full"}};
 const char *const PAGE_CAPS[] = {"", "20", "25", "30", "40", "45", "50", "60"};
 const char *const PAGE_ANISO[] = {"", "2", "4", "8", "16"};
@@ -3949,12 +3949,12 @@ const char *const PAGE_DXVK_KEYS[] = {"d3d9.maxFrameRate", "dxgi.maxFrameRate", 
 const char *const PAGE_ENV_KEYS[] = {"WINEPS4_WINVER", "WINEPS4_CPU_COUNT", "WINEPS4_DXVK", "DXVK_HUD"};
 // (v01.33) DLL overrides, as winecfg's Libraries tab has them for one program: Wine's load order letters and
 // the page's names for them. Default: no override (Wine's own copy for a DLL Wine has, the game's otherwise)
-const PageChoice PAGE_DLL_MODES[] = {{"Default", ""},
-                                     {"The game's own, then Wine's", "n,b"},
-                                     {"The game's own only", "n"},
-                                     {"Wine's own", "b"},
-                                     {"Wine's, then the game's", "b,n"},
-                                     {"Off (not loaded)", "d"}};
+const PageChoice PAGE_DLL_MODES[] = {{"默认", ""},
+                                     {"游戏自带，其次 Wine", "n,b"},
+                                     {"仅游戏自带", "n"},
+                                     {"Wine 自带", "b"},
+                                     {"Wine 自带，其次游戏", "b,n"},
+                                     {"关闭（不加载）", "d"}};
 const char *const WINE_DLL_DIRS[] = {"/app0/wine/lib/wine/i386-windows", "/app0/wine/lib/wine/x86_64-windows"};
 
 // The DLLs next to a program that Wine has its own of: those a mod or a fix puts there to replace Wine's
@@ -3990,7 +3990,7 @@ const Toggle *toggle_by_key(const std::string &key) {
     return nullptr;
 }
 
-// (v01.36) Settings > Diagnostics' "Profilers and logs off": the switches that record while programs run (each
+// (v01.36) Settings > Diagnostics' "关闭分析器与日志": the switches that record while programs run (each
 // costs a little of the CPU games need), back to off. The light logs that are on by default (budget, keyboard,
 // sockets, Vulkan, audio, performance, TLS) and the reports made only when something goes wrong stay as they are.
 const char *const DIAG_KEYS[] = {"WINEDEBUG", "WINEPS4_VM_LOG", "WINEPS4_FILE_READ_LOG", "WINEPS4_MOUSE_LOG",
@@ -4059,7 +4059,7 @@ std::vector<PageRow> game_page_rows() {
         const std::string why = !nosteam_available() ? "Without Steam needs gbe_fork in the package"
                               : env_get("WINEPS4_NOSTEAM") == "0" ? "Without Steam is off: Settings > Apps"
                                                                   : "Without Steam: no Steam client running (less memory, two of the PS4's 7 processes free)";
-        choice("start", "Cross starts it", why, {"With Steam", "Without Steam"}, library_choice("start", gpage.key) == "nosteam" ? 1 : 0);
+        choice("start", "Cross 键启动", why, {"使用 Steam", "不用 Steam"}, library_choice("start", gpage.key) == "nosteam" ? 1 : 0);
         std::vector<std::string> names;
         int at = 0;
         for (size_t i = 0; i < gpage.programs.size(); i++) {
@@ -4068,11 +4068,11 @@ std::vector<PageRow> game_page_rows() {
                 at = static_cast<int>(i);
         }
         if (names.empty())
-            names.push_back("None found");
-        choice("exe", "Program without Steam",
+            names.push_back("未找到");
+        choice("exe", "不用 Steam 的程序",
                gpage.programs.empty() ? "No program was found in its folder" : gpage.programs[at].label + "; the settings below go by its name",
                names, at);
-        action(RowKind::Action, "go", "Start without Steam now",
+        action(RowKind::Action, "go", "现在直接启动（不用 Steam）",
                "As the account last signed in to Steam here; Steam Cloud's files stay in Steam's folder");
     }
     if (gpage.program.empty())
@@ -4085,15 +4085,15 @@ std::vector<PageRow> game_page_rows() {
         if (i > 0 && lower(p.env_value("WINEPS4_WINVER")) == PAGE_WINVERS[i].value)
             at = static_cast<int>(i);
     }
-    choice("winver", "Windows version", "What Windows' functions tell it (Wine's own default: Windows 10)", names, at);
-    names = {"Default (the app's)"};
+    choice("winver", "Windows 版本", "What Windows' functions tell it (Wine's own default: Windows 10)", names, at);
+    names = {"默认（应用自带）"};
     for (int n = 1; n <= 8; n++)
         names.push_back(std::to_string(n) + (n == 1 ? " core" : " cores"));
-    choice("cpus", "Processor cores it sees", "For old games that break with many cores or start a thread for each",
+    choice("cpus", "可见处理器核心数", "For old games that break with many cores or start a thread for each",
            names, p.has_env("WINEPS4_CPU_COUNT") ? std::atoi(p.env_value("WINEPS4_CPU_COUNT").c_str()) : 0);
     heading("Direct3D", "DXVK's options: given to it as dxvk.conf lines");
-    choice("d3d", "Direct3D 8 to 11", "DXVK on the PS4's GPU, or Wine's own (no GPU here: for games that draw little)",
-           {"Default", "DXVK", "Wine's own"}, !p.has_env("WINEPS4_DXVK") ? 0 : p.env_value("WINEPS4_DXVK") == "0" ? 2 : 1);
+    choice("d3d", "Direct3D 8 到 11", "DXVK on the PS4's GPU, or Wine's own (no GPU here: for games that draw little)",
+           {"默认", "DXVK", "Wine 自带"}, !p.has_env("WINEPS4_DXVK") ? 0 : p.env_value("WINEPS4_DXVK") == "0" ? 2 : 1);
     names.clear();
     at = 0;
     for (size_t i = 0; i < std::size(PAGE_HUDS); i++) {
@@ -4101,33 +4101,33 @@ std::vector<PageRow> game_page_rows() {
         if (i > 0 && p.has_env("DXVK_HUD") && p.env_value("DXVK_HUD") == PAGE_HUDS[i].value)
             at = static_cast<int>(i);
     }
-    choice("hud", "Frame counter", std::string("DXVK's, in the corner (Settings > Apps has it ") + (env_get("DXVK_HUD").empty() ? "off" : "on") + " for all)",
+    choice("hud", "帧率显示", std::string("DXVK's, in the corner (Settings > Apps has it ") + (env_get("DXVK_HUD").empty() ? "off" : "on") + " for all)",
            names, at);
-    names = {"Off"};
+    names = {"关"};
     at = 0;
     for (size_t i = 1; i < std::size(PAGE_CAPS); i++) {
         names.push_back(std::string(PAGE_CAPS[i]) + " a second");
         if (p.dxvk_value("d3d9.maxFrameRate") == PAGE_CAPS[i] || p.dxvk_value("dxgi.maxFrameRate") == PAGE_CAPS[i])
             at = static_cast<int>(i);
     }
-    choice("cap", "Frame rate cap", "Frames drawn a second at most: a steadier game, a cooler PS4", names, at);
+    choice("cap", "帧率上限", "Frames drawn a second at most: a steadier game, a cooler PS4", names, at);
     const std::string vsync = p.dxvk_value("d3d9.presentInterval").empty() ? p.dxvk_value("dxgi.syncInterval") : p.dxvk_value("d3d9.presentInterval");
-    choice("vsync", "Vertical sync", "Each frame waits for the screen's refresh (no tearing)", {"Default", "On", "Off"},
+    choice("vsync", "垂直同步", "Each frame waits for the screen's refresh (no tearing)", {"默认", "开", "关"},
            vsync.empty() ? 0 : vsync == "0" ? 2 : 1);
-    names = {"Default"};
+    names = {"默认"};
     at = 0;
     for (size_t i = 1; i < std::size(PAGE_ANISO); i++) {
         names.push_back(std::string(PAGE_ANISO[i]) + "x");
         if (p.dxvk_value("d3d9.samplerAnisotropy") == PAGE_ANISO[i] || p.dxvk_value("d3d11.samplerAnisotropy") == PAGE_ANISO[i])
             at = static_cast<int>(i);
     }
-    choice("aniso", "Anisotropic filtering", "Sharper textures at an angle (a little more GPU work)", names, at);
+    choice("aniso", "各向异性过滤", "Sharper textures at an angle (a little more GPU work)", names, at);
     for (size_t i = 0; i < p.dxvk.size(); i++)
         if (!page_dxvk_line(p.dxvk[i]))
             action(RowKind::DxvkLine, "dxvk:" + std::to_string(i), p.dxvk[i], "A dxvk.conf line of yours (Square: take it away)");
-    action(RowKind::Action, "add-dxvk", "Add a dxvk.conf line", "Any of DXVK's options, written as in dxvk.conf: d3d9.deferSurfaceCreation = True");
+    action(RowKind::Action, "add-dxvk", "添加一条 dxvk.conf 配置", "Any of DXVK's options, written as in dxvk.conf: d3d9.deferSurfaceCreation = True");
     // (v01.33) which copy of a DLL it loads: the DLLs next to it that Wine has too, then those added by hand
-    heading("DLL overrides", "Its own copy of a DLL (native) or Wine's (builtin), as Wine config's Libraries tab; for every program: Start > Wine config");
+    heading("DLL 覆盖", "Its own copy of a DLL (native) or Wine's (builtin), as Wine config's Libraries tab; for every program: Start > Wine config");
     std::vector<std::string> dll_names = gpage.folder_dlls;
     for (const auto &[name, mode] : p.dlls)
         if (std::find(dll_names.begin(), dll_names.end(), name) == dll_names.end())
@@ -4150,23 +4150,23 @@ std::vector<PageRow> game_page_rows() {
         choice("dll:" + dll, dll + (dll.find('.') == std::string::npos ? ".dll" : ""),
                here ? "Next to the game, and Wine has its own: Default loads Wine's" : "Added by you (Default takes it away)", values, at);
     }
-    action(RowKind::Action, "add-dll", "Add a DLL override", "Its name, e.g. dinput8 or xinput1_3 (the game's own, then Wine's), or name=mode, e.g. d3d9=b");
-    heading("Switches", "Settings > Diagnostics' switches, for this game's process only");
+    action(RowKind::Action, "add-dll", "添加 DLL 覆盖", "Its name, e.g. dinput8 or xinput1_3 (the game's own, then Wine's), or name=mode, e.g. d3d9=b");
+    heading("开关", "Settings > Diagnostics' switches, for this game's process only");
     for (const char *key : PAGE_TOGGLES) {
         const Toggle *t = toggle_by_key(key);
         if (!t)
             continue;
         const std::string v = p.env_value(key);
         const int state = !p.has_env(key) ? 0 : (*t->on_value ? v == t->on_value : v != t->off_value) ? 1 : 2;
-        choice(std::string("t:") + key, t->title, t->detail, {std::string("Default (") + (toggle_on(*t) ? "on)" : "off)"), "On", "Off"}, state);
+        choice(std::string("t:") + key, t->title, t->detail, {std::string("Default (") + (toggle_on(*t) ? "on)" : "off)"), "开", "关"}, state);
     }
-    heading("Environment variables", "For this game's process and the programs it starts");
+    heading("环境变量", "For this game's process and the programs it starts");
     for (size_t i = 0; i < p.env.size(); i++)
         if (!page_env_key(p.env[i].first))
             action(RowKind::EnvLine, "env:" + std::to_string(i), p.env[i].first + "=" + p.env[i].second,
                    p.env[i].second.empty() ? "Taken away for it (Square: take this line away)" : "A variable of yours (Square: take it away)");
-    action(RowKind::Action, "add-env", "Add a variable", "NAME=value, e.g. DXVK_ASYNC=1 or WINEDLLOVERRIDES=dinput8=n,b");
-    action(RowKind::Action, "reset", "Remove this game's settings", "Everything on this page back to its default (its settings file deleted)");
+    action(RowKind::Action, "add-env", "添加环境变量", "NAME=value, e.g. DXVK_ASYNC=1 or WINEDLLOVERRIDES=dinput8=n,b");
+    action(RowKind::Action, "reset", "移除本游戏设置", "Everything on this page back to its default (its settings file deleted)");
     return rows;
 }
 
@@ -4315,7 +4315,7 @@ void game_page_set(const PageRow &row, int v) {
     game_page_save();
 }
 
-// (v01.33) "Add a DLL override": its name (dinput8, dinput8.dll), or name=mode with Wine's letters
+// (v01.33) "添加 DLL 覆盖": its name (dinput8, dinput8.dll), or name=mode with Wine's letters
 void game_page_add_dll(std::string text) {
     std::string clean;
     for (char ch : text)
@@ -4333,7 +4333,7 @@ void game_page_add_dll(std::string text) {
     });
     const bool mode_ok = std::all_of(mode.begin(), mode.end(), [](char ch) { return ch == 'n' || ch == 'b' || ch == 'd' || ch == ','; });
     if (!name_ok || !mode_ok) {
-        show_message("Add a DLL override", "Write the DLL's name, e.g. dinput8, or name=mode with Wine's letters: n,b (the game's own, "
+        show_message("添加 DLL 覆盖", "Write the DLL's name, e.g. dinput8, or name=mode with Wine's letters: n,b (the game's own, "
                                            "then Wine's), n, b, b,n or d (not loaded).");
         return;
     }
@@ -4361,7 +4361,7 @@ void game_page_add(bool dxvk, std::string text) {
         return std::isalnum(static_cast<unsigned char>(ch)) || ch == '_' || (dxvk && ch == '.');
     });
     if (eq == std::string::npos || !name_ok) {
-        show_message(dxvk ? "Add a dxvk.conf line" : "Add a variable",
+        show_message(dxvk ? "添加一条 dxvk.conf 配置" : "添加环境变量",
                      dxvk ? "Write it as option = value, e.g. d3d9.deferSurfaceCreation = True." : "Write it as NAME=value, e.g. DXVK_ASYNC=1.");
         return;
     }
@@ -4522,7 +4522,7 @@ bool game_page_input(Input &in) {
 
 void draw_game_page(Canvas &c) {
     c.clear_gradient(rgb(0x1b2433), LIB_BOTTOM);
-    c.text(LIB_LEFT, 108, "Game settings", 46, LIB_TEXT, Weight::Bold);
+    c.text(LIB_LEFT, 108, "游戏设置", 46, LIB_TEXT, Weight::Bold);
     c.text(LIB_LEFT, 146, gpage.title + (gpage.program.empty() ? std::string() : "   |   " + base_name(gpage.program)), 17, LIB_TEXT2,
            Weight::Regular, W - 2 * LIB_LEFT);
     const std::vector<PageRow> rows = game_page_rows();
@@ -4594,11 +4594,11 @@ void draw_game_page(Canvas &c) {
         x += c.text(x, cy + 6, label, 17, LIB_TEXT2) + 34;
     };
     const bool choice = gpage.sel < static_cast<int>(rows.size()) && rows[gpage.sel].kind == RowKind::Choice;
-    hint(&Canvas::cross_button, choice ? "Next" : "Select");
+    hint(&Canvas::cross_button, choice ? "下一步" : "选择");
     if (choice)
         x += c.text(x, cy + 6, "Left / Right  Choose", 17, LIB_TEXT2) + 34;
-    hint(&Canvas::square_button, choice ? "Default" : "Remove");
-    hint(&Canvas::circle_button, "Back");
+    hint(&Canvas::square_button, choice ? "默认" : "Remove");
+    hint(&Canvas::circle_button, "返回");
 }
 
 // A tile's menu (its own items, then the Library's), or the Library's alone
@@ -4611,20 +4611,20 @@ void library_menu(const std::string &target, std::vector<MenuItem> &items) {
             items.push_back({"Play", "libm-play"});
         } else {  // (v01.23) a Steam game: either way, whichever Cross does
             items.push_back({"Start with Steam", "libm-steam"});
-            items.push_back({"Start without Steam", "libm-nosteam", nosteam_on()});
+            items.push_back({"不用 Steam 启动", "libm-nosteam", nosteam_on()});
         }
         const std::string l = lower(it.path);
-        items.push_back({"Game settings", "libm-settings", !ends_with(l, ".bat") && !ends_with(l, ".cmd")});
-        items.push_back({"Open file location", "libm-folder", !it.folder.empty() && is_dir(it.folder)});
-        items.push_back({"Rename", "libm-rename"});
-        items.push_back({"Cover picture", "libm-cover"});
-        items.push_back({"Remove from Library", "libm-remove"});
+        items.push_back({"游戏设置", "libm-settings", !ends_with(l, ".bat") && !ends_with(l, ".cmd")});
+        items.push_back({"打开文件位置", "libm-folder", !it.folder.empty() && is_dir(it.folder)});
+        items.push_back({"重命名", "libm-rename"});
+        items.push_back({"封面图片", "libm-cover"});
+        items.push_back({"从资料库移除", "libm-remove"});
         items.push_back({"", "", false});
     }
-    items.push_back({"Add a program", "libm-add"});
+    items.push_back({"添加程序", "libm-add"});
     if (lib.hidden)
         items.push_back({"Show removed items (" + std::to_string(lib.hidden) + ")", "libm-unhide"});
-    items.push_back({"Read the list again", "libm-refresh"});
+    items.push_back({"刷新列表", "libm-refresh"});
     items.push_back({"Desktop", "libm-desktop"});
 }
 
@@ -4827,12 +4827,12 @@ void draw_library(Canvas &c) {
     }
     c.clear_gradient(top, LIB_BOTTOM);
     // the top row: Library, what's in it, the buttons, the time
-    c.text(LIB_LEFT, 108, "Library", 46, LIB_TEXT, Weight::Bold);
+    c.text(LIB_LEFT, 108, "资料库", 46, LIB_TEXT, Weight::Bold);
     int steam = 0;
     for (const LibraryItem &it : lib.items)
         steam += !it.appid.empty();
     std::string sub = !ps4_wine_ready() ? std::string("Windows is starting: what you start now waits for it")
-                    : n == 0            ? std::string("Nothing here yet")
+                    : n == 0            ? std::string("暂无内容")
                                         : std::to_string(steam) + (steam == 1 ? " Steam game, " : " Steam games, ") +
                                               std::to_string(n - steam) + (n - steam == 1 ? " program" : " programs");
     c.text(LIB_LEFT, 146, sub, 17, LIB_TEXT2);
@@ -4855,7 +4855,7 @@ void draw_library(Canvas &c) {
     }
     // the grid (the chosen tile last: its ring over its shadow)
     if (n == 0) {
-        c.text_centered(W / 2, 470, "No games or programs here yet", 30, LIB_TEXT, Weight::Bold);
+        c.text_centered(W / 2, 470, "这里还没有游戏或程序", 30, LIB_TEXT, Weight::Bold);
         const char *const lines[] = {
             "Steam's games show up once installed, programs once you have run them.",
             "To add one: Add a program (above), or in Files: Square on a program > Add to Library.",
@@ -4881,7 +4881,7 @@ void draw_library(Canvas &c) {
         x += 36;
         x += c.text(x, cy + 6, label, 17, LIB_TEXT2) + 34;
     };
-    hint(&Canvas::cross_button, lib.header >= 0 ? "Select" : "Play");
+    hint(&Canvas::cross_button, lib.header >= 0 ? "选择" : "Play");
     hint(&Canvas::triangle_button, "Options");
     hint(&Canvas::circle_button, "Desktop");
     if (library_rows() > LIB_ROWS_SHOWN)
@@ -4907,10 +4907,10 @@ struct CmdButton {
 const CmdButton FILES_CMDS[] = {{"new", "New", Icon::Plus, 96}, {"", nullptr, Icon::File, 14}, {"cut", nullptr, Icon::Cut, 46},
                                 {"copy", nullptr, Icon::Copy, 46}, {"paste", nullptr, Icon::Paste, 46}, {"rename", nullptr, Icon::Rename, 46},
                                 {"delete", nullptr, Icon::Trash, 46}, {"", nullptr, Icon::File, 14}, {"sort", "Sort", Icon::Sort, 96},
-                                {"", nullptr, Icon::File, 14}, {"properties", "Properties", Icon::Info, 132}};
-const CmdButton BIN_CMDS[] = {{"empty-bin", "Empty Recycle Bin", Icon::Trash, 196}, {"", nullptr, Icon::File, 14},
-                              {"restore", "Restore", Icon::Back, 120}, {"delete-now", "Delete", Icon::Trash, 112},
-                              {"", nullptr, Icon::File, 14}, {"properties", "Properties", Icon::Info, 132}};
+                                {"", nullptr, Icon::File, 14}, {"properties", "属性", Icon::Info, 132}};
+const CmdButton BIN_CMDS[] = {{"empty-bin", "清空回收站", Icon::Trash, 196}, {"", nullptr, Icon::File, 14},
+                              {"restore", "还原", Icon::Back, 120}, {"delete-now", "删除", Icon::Trash, 112},
+                              {"", nullptr, Icon::File, 14}, {"properties", "属性", Icon::Info, 132}};
 
 const CmdButton *files_cmds(const Window &w, int &count) {
     const bool bin = w.path == RECYCLE_DIR;
@@ -6017,7 +6017,7 @@ void finish_text(const std::string &text) {
             if (std::isxdigit(static_cast<unsigned char>(ch)))
                 hex += ch;
         if (hex.size() != 6) {
-            show_message("Background color", "A color is six hex digits, like 1E64C8 (red, green, blue).");
+            show_message("背景颜色", "A color is six hex digits, like 1E64C8 (red, green, blue).");
             return;
         }
         Background b;
@@ -6372,11 +6372,11 @@ std::string key_target() {
     if (!w)
         return "desktop (no window open)";
     switch (w->kind) {
-    case Kind::Files: return "Files";
-    case Kind::Terminal: return "Terminal";
-    case Kind::Settings: return "Settings";
-    case Kind::TaskManager: return "Task Manager";
-    case Kind::Notepad: return w->text ? "Notepad" : "Notepad (no document)";
+    case Kind::Files: return "文件";
+    case Kind::Terminal: return "终端";
+    case Kind::Settings: return "设置";
+    case Kind::TaskManager: return "任务管理器";
+    case Kind::Notepad: return w->text ? "记事本" : "Notepad (no document)";
     case Kind::HexEditor: return "hex editor";
     }
     return "window";
@@ -6645,8 +6645,8 @@ std::vector<Tile> settings_tiles() {
         tiles.push_back({"style:" + std::to_string(i), STYLES[i].name});
     if (background.kind == BgKind::Photo &&
         std::none_of(std::begin(PHOTOS), std::end(PHOTOS), [](const Photo &p) { return background.photo == p.path; }))
-        tiles.push_back({"photo:" + background.photo, "Your photo"});
-    tiles.push_back({"browse", "Browse photos"});
+        tiles.push_back({"photo:" + background.photo, "你的图片"});
+    tiles.push_back({"browse", "浏览图片"});
     return tiles;
 }
 
@@ -6909,11 +6909,11 @@ std::string hit(float px, float py) {
 void use_background(const Background &b) {
     std::string why;
     if (!set_background(b, &why)) {
-        show_message("Background", "That picture could not be used: " + why + ".");
+        show_message("背景", "That picture could not be used: " + why + ".");
         return;
     }
     save_desktop();
-    toast = Toast{"Background changed", now_seconds() + 2};
+    toast = Toast{"背景已更换", now_seconds() + 2};
 }
 
 void settings_click(Window &w, const std::string &part) {
@@ -6934,7 +6934,7 @@ void settings_click(Window &w, const std::string &part) {
         Background b;
         if (key == "browse") {
             open_window(Kind::Files, "");
-            toast = Toast{"Double-click a picture, or right-click it: Set as desktop background", now_seconds() + 6};
+            toast = Toast{"双击图片，或右键：设为桌面背景", now_seconds() + 6};
             return;
         }
         if (key.rfind("style:", 0) == 0)
@@ -7170,7 +7170,7 @@ void click(const std::string &key, bool twice, float px, float py) {
         const Dialog d = dialog;
         dialog.open = false;
         if (i == 0 && d.kind == DialogKind::Delete && !job_delete(d.paths))
-            show_message("Delete", "Wait for the copy that is running to finish.");
+            show_message("删除", "Wait for the copy that is running to finish.");
         else if (i == 0 && d.kind == DialogKind::EmptyBin)
             empty_bin();
         else if (i == 0 && d.kind == DialogKind::RemoveAll)
@@ -7180,7 +7180,7 @@ void click(const std::string &key, bool twice, float px, float py) {
                 if (i == 0 && ed->text) {
                     std::string error;
                     if (!save_text(ed->file, *ed->text, error)) {
-                        show_message("Notepad", "Could not save " + base_name(ed->file) + ": " + error);
+                        show_message("记事本", "Could not save " + base_name(ed->file) + ": " + error);
                         return;
                     }
                 } else if (i == 0 && ed->hex) {
@@ -7225,7 +7225,7 @@ void click(const std::string &key, bool twice, float px, float py) {
             const int r = sceSystemServiceLoadExec("/app0/eboot.bin", nullptr);
             char text[120];
             std::snprintf(text, sizeof text, "WinePS4 could not restart itself (%08x).", static_cast<unsigned>(r));
-            show_message("Restart WinePS4", text);
+            show_message("重启 WinePS4", text);
         } else {
             ps4_boot_trace("shell: exit to the PS4 menu");
             ps4_end_programs();
@@ -7659,8 +7659,8 @@ void draw_files(Canvas &c, Window &w) {
     // the list's header: its columns, the one it is sorted by with an arrow
     const Rect hd = files_header(w);
     c.fill_rect(hd.x, hd.y, hd.w, hd.h, CONTENT_BG);
-    const char *const titles[] = {"Name", bin ? "Original location" : place ? "Type" : "Date modified", place ? "Free space" : bin ? "Date modified" : "Type",
-                                  place ? "" : "Size"};
+    const char *const titles[] = {"名称", bin ? "原始位置" : place ? "类型" : "修改日期", place ? "可用空间" : bin ? "修改日期" : "类型",
+                                  place ? "" : "大小"};
     for (int i = 0; i < 4; i++) {
         const int x = files_column_x(w, i), next = i < 3 ? files_column_x(w, i + 1) : hd.x + hd.w;
         if (!place && hover == id + "col" + std::to_string(i))
@@ -7683,11 +7683,11 @@ void draw_files(Canvas &c, Window &w) {
     clamp_scroll(w, n, visible);
     const int first = static_cast<int>(w.scroll);
     if (!n) {
-        const char *why = !w.filter.empty() ? "No items match your search."
-                        : bin ? "The Recycle Bin is empty."
+        const char *why = !w.filter.empty() ? "未找到匹配项。"
+                        : bin ? "回收站为空。"
                         : place ? ""
-                        : access(w.path.c_str(), R_OK | X_OK) != 0 ? "This folder can't be opened: the PS4 doesn't let the app read it."
-                        : "This folder is empty.";
+                        : access(w.path.c_str(), R_OK | X_OK) != 0 ? "无法打开此文件夹：PS4 不允许应用读取它。"
+                        : "此文件夹为空。";
         c.text_centered(list.x + list.w / 2, list.y + 60, why, 15, TEXT3);
     }
     const bool checks = any;
@@ -7820,7 +7820,7 @@ void draw_terminal(Canvas &c, Window &w) {
         head = last_ended;
         head_col = last_ended_code == 0 ? rgb(0x6ccb5f) : rgb(0xff99a4);
     } else {
-        head = "No program is running. Open one from Files or the Start menu.";
+        head = "没有正在运行的程序。从文件或开始菜单打开一个。";
     }
     c.text(w.x + 18, w.y + TITLE_H + 28, head, 15, head_col, Weight::Bold, w.w - 36);
     c.fill_rect(w.x + 12, w.y + TITLE_H + 42, w.w - 24, 1, rgb(0x333333));
@@ -7858,7 +7858,7 @@ void draw_switch(Canvas &c, const Rect &r, bool on) {
         c.fill_round_rect(sx + 1, sy + 1, 46, 22, 11, CARD);
         c.fill_circle(sx + 12, sy + 12, 6, TEXT2);
     }
-    c.text(sx - 40, r.y + r.h / 2 + 6, on ? "On" : "Off", 15, TEXT2);
+    c.text(sx - 40, r.y + r.h / 2 + 6, on ? "开" : "关", 15, TEXT2);
 }
 
 void draw_system_page(Canvas &c, const Window &w);   // (below)
@@ -7895,14 +7895,14 @@ void draw_settings(Canvas &c, Window &w) {
     } else if (w.page == PAGE_PERSONALIZE) {
         const Rect tc = theme_card(w), bc = bg_card(w);
         panel(c, tc.x, tc.y, tc.w, tc.h, 6, CARD, CARD_BORDER);
-        c.text(tc.x + 22, tc.y + 32, "Theme", 16, TEXT);
+        c.text(tc.x + 22, tc.y + 32, "主题", 16, TEXT);
         c.text(tc.x + 22, tc.y + 56, "Dark or light windows, menus and taskbar", 14, TEXT3);
-        const char *const themes[] = {"Dark", "Light"};
+        const char *const themes[] = {"深色", "浅色"};
         draw_segments(c, tc, themes, 2, 116, light_theme ? 1 : 0, id + "theme");
         panel(c, bc.x, bc.y, bc.w, bc.h, 6, CARD, CARD_BORDER);
-        c.text(bc.x + 22, bc.y + 32, "Background", 16, TEXT);
+        c.text(bc.x + 22, bc.y + 32, "背景", 16, TEXT);
         c.text(bc.x + 22, bc.y + 56, "A picture (any of yours too), or a solid color", 14, TEXT3);
-        const char *const tabs[] = {"Picture", "Solid color"};
+        const char *const tabs[] = {"图片", "纯色"};
         draw_segments(c, bc, tabs, 2, 140, w.bg_tab, id + "bgtab");
         if (w.bg_tab == 0) {
             const auto tiles = settings_tiles();
@@ -7930,7 +7930,7 @@ void draw_settings(Canvas &c, Window &w) {
             const Rect cr = custom_color_rect(w);
             const bool hot = hover == id + "customcolor";
             panel(c, cr.x, cr.y, cr.w, cr.h, 5, hot ? BUTTON_HOT : BUTTON, BUTTON_BORDER);
-            c.text_centered(cr.x + cr.w / 2, cr.y + 26, "Custom color...", 15, TEXT);
+            c.text_centered(cr.x + cr.w / 2, cr.y + 26, "自定义颜色…", 15, TEXT);
             if (background.kind == BgKind::Color) {
                 char hex[24];
                 std::snprintf(hex, sizeof hex, "Now: #%06X", background.color & 0xffffff);
@@ -7947,7 +7947,7 @@ void draw_settings(Canvas &c, Window &w) {
         {  // (v01.36) every profiler and log that runs while programs do, off with one press
             const Rect br = diag_off_rect(w);
             panel(c, br.x, br.y, br.w, br.h, 5, hover == id + "diagoff" ? BUTTON_HOT : BUTTON, BUTTON_BORDER);
-            c.text_centered(br.x + br.w / 2, br.y + 26, "Profilers and logs off", 15, TEXT);
+            c.text_centered(br.x + br.w / 2, br.y + 26, "关闭分析器与日志", 15, TEXT);
         }
         // each row's height: its longer description's lines
         int row_h[TOGGLE_ROWS];
@@ -8036,7 +8036,7 @@ void draw_system_page(Canvas &c, const Window &w) {
     const struct {
         const char *title;
         double used, total;
-    } meters[] = {{"Memory for Windows programs", mem_used, mem_total}, {"Storage (/data)", disk_total - disk_free, disk_total}};
+    } meters[] = {{"Windows 程序可用内存", mem_used, mem_total}, {"存储空间（/data）", disk_total - disk_free, disk_total}};
     for (int i = 0; i < 2; i++) {
         r = card_at(w, 166 + i * 100, 88);
         panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
@@ -8049,7 +8049,7 @@ void draw_system_page(Canvas &c, const Window &w) {
     const std::string id = "win:" + std::to_string(w.id) + ":";
     r = display_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
-    c.text(r.x + 22, r.y + 32, "Screen area", 16, TEXT);
+    c.text(r.x + 22, r.y + 32, "屏幕区域", 16, TEXT);
     c.text(r.x + 22, r.y + 56, "1920 x 1080, 60 Hz, made smaller when the TV cuts its edges (PS4's: Settings > Sound and Screen)", 14,
            TEXT3, Weight::Regular, r.w - 540);
     const char *const areas[] = {"PS4's", "100%", "95%", "90%", "85%"};
@@ -8058,20 +8058,20 @@ void draw_system_page(Canvas &c, const Window &w) {
     // (v01.19) what WinePS4 shows when it starts
     r = start_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
-    c.text(r.x + 22, r.y + 32, "Start screen", 16, TEXT);
+    c.text(r.x + 22, r.y + 32, "开始屏幕", 16, TEXT);
     c.text(r.x + 22, r.y + 56, "What WinePS4 shows when it starts: this desktop, or the Library of your games", 14, TEXT3,
            Weight::Regular, r.w - 340);
-    const char *const starts[] = {"Desktop", "Library"};
+    const char *const starts[] = {"桌面", "资料库"};
     draw_segments(c, r, starts, 2, 130, lib.start ? 1 : 0, id + "startscreen");
     // removing WinePS4's files (#10, #11)
     r = remove_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
-    c.text(r.x + 22, r.y + 32, "Remove WinePS4's files", 16, TEXT);
+    c.text(r.x + 22, r.y + 32, "删除 WinePS4 文件", 16, TEXT);
     c.text(r.x + 22, r.y + 56, "Deletes /data/WinePS4 (the C: drive, programs, settings) before you delete the app", 14, TEXT3,
            Weight::Regular, r.w - 240);
     const Rect rb = remove_button(w);
     panel(c, rb.x, rb.y, rb.w, rb.h, 5, hover == id + "removeall" ? rgb(0xe0453a) : CLOSE_RED, rgb(0xa32317));
-    c.text_centered(rb.x + rb.w / 2, rb.y + 24, "Remove...", 15, rgb(0xffffff));
+    c.text_centered(rb.x + rb.w / 2, rb.y + 24, "删除…", 15, rgb(0xffffff));
     // (v01.31) the quick menu's buttons
     r = quick_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, quick_set.active ? CARD_HOT : CARD, quick_set.active ? ACCENT : CARD_BORDER);
@@ -8086,7 +8086,7 @@ void draw_system_page(Canvas &c, const Window &w) {
         about = quick_buttons ? input_buttons_name(quick_buttons) + " opens it, in games too: quit the game, the controller, the keyboard"
                               : "Off: no buttons open it";
     c.text(r.x + 22, r.y + 56, about, 14, TEXT3, Weight::Regular, r.w - 440);
-    const char *const quick_labels[] = {"Change", "Default", "Off"};
+    const char *const quick_labels[] = {"Change", "默认", "关"};
     for (int i = 0; i < 3; i++) {
         const Rect b = quick_button(w, i);
         panel(c, b.x, b.y, b.w, b.h, 5, hover == id + "quickbtn" + std::to_string(i) ? BUTTON_HOT : BUTTON, BUTTON_BORDER);
@@ -8128,29 +8128,29 @@ void draw_devices_page(Canvas &c, const Window &w) {
     Rect r = mouse_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
     draw_icon(c, Icon::Mouse, r.x + 34, r.y + r.h / 2.f, 30);
-    c.text(r.x + 64, r.y + 34, "Mouse speed", 16, TEXT);
-    c.text(r.x + 64, r.y + 58, in.mouse ? "A mouse is connected (also games' mouse look)" : "No mouse connected", 14, TEXT3,
+    c.text(r.x + 64, r.y + 34, "鼠标速度", 16, TEXT);
+    c.text(r.x + 64, r.y + 58, in.mouse ? "已连接鼠标（也用于游戏视角转动）" : "未连接鼠标", 14, TEXT3,
            Weight::Regular, r.w - 470);
     slider(r, "speed", pointer_speed);
 
     r = stick_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
     draw_icon(c, Icon::Pad, r.x + 34, r.y + r.h / 2.f, 30);
-    c.text(r.x + 64, r.y + 34, "Left stick and touch pad speed", 16, TEXT);
-    c.text(r.x + 64, r.y + 58, "How fast the controller moves the pointer", 14, TEXT3, Weight::Regular, r.w - 470);
+    c.text(r.x + 64, r.y + 34, "左摇杆与触摸板速度", 16, TEXT);
+    c.text(r.x + 64, r.y + 58, "控制器移动光标的速度", 14, TEXT3, Weight::Regular, r.w - 470);
     slider(r, "stick", stick_speed);
 
     r = size_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
-    c.text(r.x + 22, r.y + 32, "Pointer size", 16, TEXT);
+    c.text(r.x + 22, r.y + 32, "指针大小", 16, TEXT);
     c.text(r.x + 22, r.y + 54, "The desktop's pointer (programs' own cursors keep theirs)", 14, TEXT3, Weight::Regular, r.w - 520);
-    const char *const sizes[] = {"Small", "Medium", "Large", "Extra large"};
+    const char *const sizes[] = {"小", "中", "大", "特大"};
     draw_segments(c, r, sizes, 4, 120, pointer_size, id + "psize");
 
     r = keyboard_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
     draw_icon(c, Icon::Keyboard, r.x + 34, r.y + 38, 30);
-    c.text(r.x + 64, r.y + 34, hwkeyboard_connected() ? "A keyboard is connected" : "Keyboard", 16, TEXT);
+    c.text(r.x + 64, r.y + 34, hwkeyboard_connected() ? "已连接键盘" : "键盘", 16, TEXT);
     c.text_wrapped(r.x + 64, r.y + 62,
                    "A USB keyboard plugged into the PS4 types straight into the program in front, as on a PC (ENG on the "
                    "taskbar); Alt+Tab switches programs. Without one, Triangle over a program opens the PS4's keyboard.",
@@ -8158,7 +8158,7 @@ void draw_devices_page(Canvas &c, const Window &w) {
 
     r = autokb_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, hover == id + "autokb" ? CARD_HOT : CARD, CARD_BORDER);
-    c.text(r.x + 22, r.y + 30, "Open the PS4's keyboard for a text field clicked", 16, TEXT);
+    c.text(r.x + 22, r.y + 30, "点击文本框时弹出 PS4 键盘", 16, TEXT);
     c.text(r.x + 22, r.y + 54,
            "In programs (Steam's sign-in, Windows' text boxes) and Notepad; not while a USB keyboard is connected.",
            14, TEXT3, Weight::Regular, r.w - 140);
@@ -8171,14 +8171,14 @@ void draw_devices_page(Canvas &c, const Window &w) {
     int pads = 0;
     for (const PadState &p : in.pads)
         pads += p.connected ? 1 : 0;
-    const std::string who = pads == 0 ? "No controller connected"
-                          : pads == 1 ? "Controller connected"
+    const std::string who = pads == 0 ? "未连接控制器"
+                          : pads == 1 ? "已连接控制器"
                                       : std::to_string(pads) + " controllers connected (one for each signed-in user)";
     c.text(r.x + 64, r.y + 34, who, 16, TEXT, Weight::Regular, r.w - 520);
     c.text(r.x + 64, r.y + 58, game.on ? (game.keys ? "Now a program's, as keys and the mouse" : "Now a program's, as an Xbox controller")
                                        : "Now the pointer's",
            14, TEXT3, Weight::Regular, r.w - 520);
-    const char *const modes[] = {"Automatic", "Pointer", "Programs"};
+    const char *const modes[] = {"自动", "指针", "程序"};
     draw_segments(c, r, modes, 3, 130, pad_mode == PadMode::Pointer ? 1 : pad_mode == PadMode::Programs ? 2 : 0, id + "padmode");
     const char *const lines[] = {
         "Automatic: a game that reads controllers (XInput, DirectInput) gets them as Xbox controllers while it is in",
@@ -8201,7 +8201,7 @@ void draw_devices_page(Canvas &c, const Window &w) {
                TEXT, Weight::Regular, row.w - 140);
         const Rect b = pad_program_forget(w, i);
         panel(c, b.x, b.y, b.w, b.h, 5, hover == id + "padforget" + std::to_string(i) ? BUTTON_HOT : BUTTON, BUTTON_BORDER);
-        c.text_centered(b.x + b.w / 2, b.y + 22, "Forget", 14, TEXT);
+        c.text_centered(b.x + b.w / 2, b.y + 22, "忘记", 14, TEXT);
     }
 }
 
@@ -8214,7 +8214,7 @@ void draw_apps_page(Canvas &c, const Window &w) {
     const Rect cr = chromium_card(w);
     panel(c, cr.x, cr.y, cr.w, cr.h, 6, hover == id + "chromium" ? CARD_HOT : CARD, CARD_BORDER);
     draw_icon(c, Icon::Apps, cr.x + 34, cr.y + cr.h / 2.f, 26);
-    c.text(cr.x + 66, cr.y + 34, "Chromium programs in one process", 16, TEXT);
+    c.text(cr.x + 66, cr.y + 34, "Chromium 程序合并为单进程", 16, TEXT);
     c.text(cr.x + 66, cr.y + 58, "Steam, Chrome, Edge, Discord: the PS4 runs 7 processes for the app, they would take more", 13, TEXT3,
            Weight::Regular, cr.w - 180);
     draw_switch(c, cr, env_get("WINEPS4_CHROMIUM_ONE_PROCESS") != "0");
@@ -8222,7 +8222,7 @@ void draw_apps_page(Canvas &c, const Window &w) {
     const Rect rr = rules_card(w);
     panel(c, rr.x, rr.y, rr.w, rr.h, 6, hover == id + "rules" ? CARD_HOT : CARD, CARD_BORDER);
     draw_icon(c, Icon::Gauge, rr.x + 34, rr.y + rr.h / 2.f, 26);
-    c.text(rr.x + 66, rr.y + 34, "Leave out helpers that only take processes", 16, TEXT);
+    c.text(rr.x + 66, rr.y + 34, "精简仅占用进程的后台程序", 16, TEXT);
     c.text(rr.x + 66, rr.y + 58, "Steam's start-up probes, overlay window, error reporter and hardware updater", 13, TEXT3,
            Weight::Regular, rr.w - 180);
     draw_switch(c, rr, env_get("WINEPS4_PROCESS_RULES") != "0");
@@ -8230,7 +8230,7 @@ void draw_apps_page(Canvas &c, const Window &w) {
     const Rect orr = outside_card(w);
     panel(c, orr.x, orr.y, orr.w, orr.h, 6, hover == id + "outside" ? CARD_HOT : CARD, CARD_BORDER);
     draw_icon(c, Icon::Program, orr.x + 34, orr.y + orr.h / 2.f, 26);
-    c.text(orr.x + 66, orr.y + 34, "More than 7 processes (test)", 16, TEXT);
+    c.text(orr.x + 66, orr.y + 34, "超过 7 个进程（测试）", 16, TEXT);
     c.text(orr.x + 66, orr.y + 58, "Windows' services and helpers run outside the PS4's 7, which stay for programs and games. "
                                    "Close WinePS4 with Power > Exit", 13, TEXT3, Weight::Regular, orr.w - 180);
     draw_switch(c, orr, env_get("WINEPS4_OUTSIDE") != "0");
@@ -8238,7 +8238,7 @@ void draw_apps_page(Canvas &c, const Window &w) {
     const Rect dr = dxvk_card(w);
     panel(c, dr.x, dr.y, dr.w, dr.h, 6, hover == id + "dxvk" ? CARD_HOT : CARD, CARD_BORDER);
     draw_icon(c, Icon::Gauge, dr.x + 34, dr.y + dr.h / 2.f, 26);
-    c.text(dr.x + 66, dr.y + 34, "3D games on the PS4's GPU (DXVK)", 16, TEXT);
+    c.text(dr.x + 66, dr.y + 34, "PS4 GPU 上运行的 3D 游戏（DXVK）", 16, TEXT);
     c.text(dr.x + 66, dr.y + 58, "Direct3D 8 to 11 through DXVK and Vulkan; off: Wine's own Direct3D, which has no GPU here", 13,
            TEXT3, Weight::Regular, dr.w - 180);
     draw_switch(c, dr, env_get("WINEPS4_DXVK") != "0");
@@ -8283,7 +8283,7 @@ void draw_apps_page(Canvas &c, const Window &w) {
         c.text(r.x + 66, r.y + 49, detail, 13, TEXT3, Weight::Regular, r.w - 230);
         const Rect b = app_uninstall(w, i);
         panel(c, b.x, b.y, b.w, b.h, 5, hover == id + "uninstall" + std::to_string(i) ? BUTTON_HOT : BUTTON, BUTTON_BORDER);
-        c.text_centered(b.x + b.w / 2, b.y + 24, "Uninstall", 14, TEXT);
+        c.text_centered(b.x + b.w / 2, b.y + 24, "卸载", 14, TEXT);
     }
 }
 
@@ -8330,10 +8330,10 @@ void draw_taskmgr(Canvas &c, Window &w) {
         const bool can_end = std::any_of(process_views.begin(), process_views.end(), [&](const ProcessView &v) { return v.pid == w.chosen_pid; });
         const Rect e = tm_end_button(w);
         panel(c, e.x, e.y, e.w, e.h, 5, can_end && hover == id + "tmend" ? BUTTON_HOT : BUTTON, BUTTON_BORDER);
-        c.text_centered(e.x + e.w / 2, e.y + 25, "End task", 15, can_end ? TEXT : DISABLED);
+        c.text_centered(e.x + e.w / 2, e.y + 25, "结束任务", 15, can_end ? TEXT : DISABLED);
         const int name_x = x0 + 24, pid_x = x0 + cw - 330, cpu_x = x0 + cw - 220, mem_x = x0 + cw - 120;
         const int hy = tm_rows_top(w) - 14;
-        c.text(name_x, hy, "Name", 14, TEXT2);
+        c.text(name_x, hy, "名称", 14, TEXT2);
         c.text(pid_x, hy, "PID", 14, TEXT2);
         c.text(cpu_x, hy, "CPU", 14, TEXT2);
         c.text(mem_x, hy, "Memory", 14, TEXT2);
@@ -8513,7 +8513,7 @@ void draw_start_menu(Canvas &c) {
     // search box
     panel(c, m.x + 32, m.y + 28, m.w - 64, 40, 20, SEARCH_BG, SEARCH_BORDER);
     draw_icon(c, Icon::Search, m.x + 58, m.y + 48, 18);
-    c.text(m.x + 80, m.y + 54, "Search for programs and files", 15, TEXT3);
+    c.text(m.x + 80, m.y + 54, "搜索程序和文件", 15, TEXT3);
     c.text(m.x + 52, m.y + 112, "Pinned", 16, TEXT, Weight::Bold);
     for (int i = 0; i < static_cast<int>(std::size(PINS)); i++) {
         const Rect r = pin_rect(i);
@@ -8522,7 +8522,7 @@ void draw_start_menu(Canvas &c) {
         draw_icon(c, PINS[i].icon, r.x + r.w / 2.f, r.y + 36, 40);
         c.text_centered(r.x + r.w / 2, r.y + 82, PINS[i].label, 14, TEXT);
     }
-    c.text(m.x + 52, m.y + RECENT_TOP - 18, "Recent programs", 16, TEXT, Weight::Bold);
+    c.text(m.x + 52, m.y + RECENT_TOP - 18, "最近使用的程序", 16, TEXT, Weight::Bold);
     const auto recent = recent_programs();
     if (recent.empty())
         c.text(m.x + 52, m.y + RECENT_TOP + 20, "Programs you run show here.", 14, TEXT3);
@@ -8549,7 +8549,7 @@ void draw_start_menu(Canvas &c) {
     if (popup == Popup::Power) {
         const Rect a = power_item(0);
         panel(c, a.x - 4, a.y - 4, a.w + 8, 2 * 52 + 4, 8, POPUP_BG, POPUP_BORDER);
-        const char *labels[] = {"Restart WinePS4", "Exit to the PS4 menu"};
+        const char *labels[] = {"重启 WinePS4", "退出到 PS4 菜单"};
         for (int i = 0; i < 2; i++) {
             const Rect r = power_item(i);
             if (hover == "power:" + std::to_string(i))
@@ -8590,13 +8590,13 @@ void draw_dialog(Canvas &c) {
         const Color fill = danger ? (hot ? rgb(0xe0453a) : CLOSE_RED) : primary ? (hot ? ACCENT_HOT : ACCENT)
                                                                      : (hot ? BUTTON_HOT : BUTTON);
         panel(c, b.x, b.y, b.w, b.h, 5, fill, danger ? rgb(0xa32317) : primary ? ACCENT_BORDER : BUTTON_BORDER);
-        const char *label = i == dialog.buttons() - 1 && i > 0     ? "Cancel"
-                            : dialog.kind == DialogKind::Unsaved   ? (primary ? "Save" : "Don't save")
-                            : dialog.kind == DialogKind::Delete    ? "Delete"
-                            : dialog.kind == DialogKind::EmptyBin  ? "Empty"
-                            : dialog.kind == DialogKind::RemoveAll ? "Remove and close"
-                            : dialog.kind == DialogKind::Wallpaper ? "Set as background"
-                                                                   : "OK";
+        const char *label = i == dialog.buttons() - 1 && i > 0     ? "取消"
+                            : dialog.kind == DialogKind::Unsaved   ? (primary ? "保存" : "不保存")
+                            : dialog.kind == DialogKind::Delete    ? "删除"
+                            : dialog.kind == DialogKind::EmptyBin  ? "清空"
+                            : dialog.kind == DialogKind::RemoveAll ? "移除并关闭"
+                            : dialog.kind == DialogKind::Wallpaper ? "设为背景"
+                                                                   : "确定";
         c.text_centered(b.x + b.w / 2, b.y + 28, label, 15, danger ? rgb(0xffffff) : primary ? ACCENT_TEXT : TEXT);
     }
 }
@@ -9149,24 +9149,24 @@ struct QuickItem {
 std::vector<QuickItem> quick_items() {
     std::vector<QuickItem> items;
     const std::string who = qmenu.title.empty() ? std::string("the program") : qmenu.title;
-    items.push_back({"Resume", qmenu.pid ? "Back to " + who + " (Circle)" : "Close this menu (Circle)", "resume"});
+    items.push_back({"Resume", qmenu.pid ? "Back to " + who + " (Circle)" : "关闭此菜单（Circle）", "resume"});
     if (qmenu.pid)
         items.push_back({qmenu.confirm == "quit" ? "Quit " + who + "? Cross again" : "Quit " + who,
                          "Asked to close as Alt+F4 does; ended if it still runs 6 seconds later", "quit"});
     else
-        items.push_back({"Quit game", "No program is in front", "quit", false});
+        items.push_back({"退出游戏", "No program is in front", "quit", false});
     if (!qmenu.name.empty())
         items.push_back({qmenu.game_on ? "Controller: back to the pointer" : "Controller: give it to " + who,
                          "Remembered for " + qmenu.name + " (L1+L2+R1+R2 does the same)", "pad"});
     else
         items.push_back({"Controller", "No program in front to give it to", "pad", false});
     items.push_back({"Type into " + who, "The PS4's keyboard; what you type goes to it", "keyboard", qmenu.pid != 0});
-    items.push_back({"Library", qmenu.pid ? "Your games; " + who + " keeps running behind it" : "Your games",
+    items.push_back({"资料库", qmenu.pid ? "Your games; " + who + " keeps running behind it" : "你的游戏",
                      "library", !lib.shown});
-    items.push_back({qmenu.confirm == "restart" ? "Restart WinePS4? Cross again" : "Restart WinePS4",
-                     "Ends every program, then starts WinePS4 again", "restart"});
-    items.push_back({qmenu.confirm == "exit" ? "Exit to the PS4 menu? Cross again" : "Exit to the PS4 menu",
-                     "Ends every program and WinePS4", "exit"});
+    items.push_back({qmenu.confirm == "restart" ? "重启 WinePS4？再次按 Cross" : "重启 WinePS4",
+                     "结束所有程序后重启 WinePS4", "restart"});
+    items.push_back({qmenu.confirm == "exit" ? "退出到 PS4 菜单？再次按 Cross" : "退出到 PS4 菜单",
+                     "结束所有程序并退出 WinePS4", "exit"});
     return items;
 }
 
@@ -9242,7 +9242,7 @@ void quick_pick(const QuickItem &it, double t) {
         char text[120];
         std::snprintf(text, sizeof text, "WinePS4 could not restart itself (%08x).", static_cast<unsigned>(r));
         close_quick();
-        show_message("Restart WinePS4", text);
+        show_message("重启 WinePS4", text);
     } else if (a == "exit") {
         ps4_boot_trace("shell: exit to the PS4 menu (the quick menu)");
         ps4_end_programs();
@@ -9385,7 +9385,7 @@ void draw_quick_menu(Canvas &c) {
     std::snprintf(right, sizeof right, "%s   %.1f GB free", clock, free_gib);
     c.text(r.x + r.w - 30 - c.text_width(right, 15), r.y + 46, right, 15, TEXT2);
     const std::string sub = qmenu.pid ? (qmenu.title.empty() ? std::string("A program") : qmenu.title) + " is in front; it keeps running"
-                                      : std::string("No program in front");
+                                      : std::string("前台没有程序");
     c.text(r.x + 30, r.y + 78, sub, 15, TEXT3, Weight::Regular, r.w - 60);
     for (int i = 0; i < static_cast<int>(items.size()); i++) {
         const QuickItem &it = items[i];
@@ -9404,7 +9404,7 @@ void draw_quick_menu(Canvas &c) {
     c.cross_button(r.x + 42, fy - 5, 10);
     int x = r.x + 58 + c.text(r.x + 58, fy, "Choose", 14, TEXT2);
     c.circle_button(x + 26, fy - 5, 10);
-    x += 42 + c.text(x + 42, fy, "Back", 14, TEXT2);
+    x += 42 + c.text(x + 42, fy, "返回", 14, TEXT2);
     c.text(x + 26, fy, input_buttons_name(quick_buttons) + ": open or close it", 14, TEXT3, Weight::Regular, r.x + r.w - x - 56);
 }
 
@@ -9870,7 +9870,7 @@ extern "C" void ps4_shell_run(const char *) {
             if (over_wine && in.scroll != 0)
                 winwin_mouse(in.x, in.y, WHEEL, static_cast<int>(-in.scroll * 120));
             if (over_wine && (in.pressed & BTN_SWITCH) && !keyboard_active()) {
-                if (keyboard_open("Type into the program", "")) {
+                if (keyboard_open("输入到程序", "")) {
                     text_request = TextRequest{};
                     text_request.what = TextFor::Wine;
                 }

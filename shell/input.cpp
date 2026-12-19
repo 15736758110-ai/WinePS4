@@ -410,7 +410,7 @@ const Input &input_poll(float dt) {
     // movement), its buttons held until a report lets them go (they were let go in a frame with no report:
     // a right button held to aim was released while the mouse stood still), a press and release within one
     // frame still a click. Programs that take the mouse get its counts as they are (raw input, DirectInput);
-    // the pointer moves by Windows' speed (Settings, 10: a count a pixel) and its "Enhance pointer precision".
+    // the pointer moves by Windows' speed (Settings, 10: a count a pixel) and its "提高指针精确度".
     // (v00.84) a USB mouse read as it sends (usbmouse.cpp); libSceMouse for one the system keeps
     const UsbMouseTake usb = usbmouse_take();
     state.mouse = mouse_connected || usb.connected;

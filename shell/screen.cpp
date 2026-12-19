@@ -103,7 +103,7 @@ int screen_back_index() { return current; }
 extern "C" volatile uint32_t *ps4_screen_probe_pixel() { return buffers[0]; }
 
 // (v00.89) sceGnmSubmitDone from the desktop, at most every 4 ms: after each flip and each pass of its loop.
-// When a program that used the GPU ends, the PS4 says "Game Close detected" and starts a reset of its compositor
+// When a program that used the GPU ends, the PS4 says "检测到游戏关闭" and starts a reset of its compositor
 // for the app; as OpenNOW found for suspending (its README), the system goes on with such a step only at the
 // app's next sceGnmSubmitDone. The desktop owns the screen but never called it, so the reset waited for the next
 // GPU program's first one and happened under that program's work: Worms' game faulted the kernel after its
