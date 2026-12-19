@@ -456,7 +456,7 @@ std::vector<LibraryItem> library_scan(PathResolver resolve) {
                 continue;
             it.manifest = m;
             it.title = saved.titles.count(it.key) ? saved.titles[it.key] : name;
-            it.detail = saved.start.count(it.key) && saved.start[it.key] == "nosteam" ? "Steam, starts without Steam" : "Steam";
+            it.detail = saved.start.count(it.key) && saved.start[it.key] == "nosteam" ? "Steam，无 Steam 启动" : "Steam";
             const auto mine = saved.played.find(it.key);
             it.played = std::max(std::atoll(vdf_get(acf, "LastPlayed").c_str()), mine == saved.played.end() ? 0ll : mine->second);
             const std::string cache = steam + "/appcache/librarycache";

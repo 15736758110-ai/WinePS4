@@ -1052,7 +1052,7 @@ std::vector<Entry> find_drives() {
     for (int i = 0; i < 8; i++) {
         const std::string usb = "/mnt/usb" + std::to_string(i);
         if (is_dir(usb))
-            list.push_back({"USB drive " + std::to_string(i + 1), usb, true, -1, 0, Icon::Usb});
+            list.push_back({"USB 驱动器 " + std::to_string(i + 1), usb, true, -1, 0, Icon::Usb});
     }
     const struct { const char *name, *path; Icon icon; } own[] = {
         {"数据（/data）", "/data", Icon::Drive},
@@ -1529,7 +1529,7 @@ void program_text_events(double t) {
             return;
         program_click.when = -100;  // (once a click)
         const std::string title = winwin_title(pid);
-        if (keyboard_open(title.empty() ? "输入到程序" : "Type into " + title, "", password)) {
+        if (keyboard_open(title.empty() ? "输入到程序" : "输入 " + title, "", password)) {
             text_request = TextRequest{};
             text_request.what = TextFor::Wine;
         }
@@ -2245,11 +2245,11 @@ void create_desktop_shortcut(const std::string &path) {
         ok = write_lnk(file, windows_path(path), windows_path(is_dir(path) ? path : folder_of(path)));
     }
     if (!ok) {
-        show_message("创建快捷方式", "It could not be written to the desktop: " + std::string(std::strerror(errno)));
+        show_message("创建快捷方式", "无法写入桌面： " + std::string(std::strerror(errno)));
         return;
     }
     refresh_all({desktop});
-    toast = Toast{"A shortcut to " + base_name(path) + " is on the desktop", now_seconds() + 3};
+    toast = Toast{"已在桌面创建 " + base_name(path) + " 的快捷方式", now_seconds() + 3};
 }
 
 // A Chromium browser (Chrome, Edge, Steam's web view, CEF and Electron programs) started from the
@@ -2343,7 +2343,7 @@ void run_program(const std::string &path) {
         // (Windows starts with the app: a few seconds): it starts when that's done
         std::lock_guard lock(launch_lock);
         launch_queue.push_back(args);
-        toast = Toast{base_name(path) + " starts once Windows has started", now_seconds() + 6};
+        toast = Toast{base_name(path) + " 将在 Windows 启动后运行", now_seconds() + 6};
         return;
     }
     const std::string error = launch(args);
@@ -2351,7 +2351,7 @@ void run_program(const std::string &path) {
         show_message(base_name(path), error);
         return;
     }
-    toast = Toast{"Starting " + base_name(path), now_seconds() + 3};
+    toast = Toast{"正在启动 " + base_name(path), now_seconds() + 3};
     if (console)
         open_terminal();
 }
@@ -2375,7 +2375,7 @@ void open_url(const std::string &label, const std::string &url) {
     if (!ps4_wine_ready()) {
         std::lock_guard lock(launch_lock);
         launch_queue.push_back(args);
-        toast = Toast{label + " starts once Windows has started", now_seconds() + 6};
+        toast = Toast{label + " 将在 Windows 启动后运行", now_seconds() + 6};
         return;
     }
     const std::string error = launch(args);
@@ -2383,7 +2383,7 @@ void open_url(const std::string &label, const std::string &url) {
         show_message(label, error);
         return;
     }
-    toast = Toast{"Starting " + label, now_seconds() + 3};
+    toast = Toast{"正在启动 " + label, now_seconds() + 3};
 }
 
 void open_url_shortcut(const std::string &path) {
@@ -2514,7 +2514,7 @@ void start_rename(Window &w, const std::string &path) {
         return;
     }
     text_request = TextRequest{TextFor::Rename, path, w.id};
-    if (!keyboard_open("Rename " + base_name(path), base_name(path))) {
+    if (!keyboard_open("重命名 " + base_name(path), base_name(path))) {
         text_request = TextRequest{};
         show_message("重命名", "系统键盘未能打开。");
     }
@@ -2532,7 +2532,7 @@ void finish_rename(Window *w, const std::string &path, std::string name) {
     const bool windows_drive = path.rfind(std::string(C_DRIVE) + "/", 0) == 0;
     if (name.find('/') != std::string::npos || name == "." || name == ".." ||
         (windows_drive && name.find_first_of("\\:*?\"<>|") != std::string::npos)) {
-        show_message("重命名", windows_drive ? "A file name can't contain any of these characters:  \\ / : * ? \" < > |"
+        show_message("重命名", windows_drive ? "文件名不能包含以下字符： \\ / : * ? \" < > |"
                                              : "名称不能包含 /，也不能是 . 或 ..");
         return;
     }
@@ -2567,7 +2567,7 @@ void cut_copy(const std::vector<std::string> &paths, bool cut) {
         return;
     clipboard = Clipboard{paths, cut};
     const std::string what = paths.size() == 1 ? base_name(paths[0]) : std::to_string(paths.size()) + " items";
-    toast = Toast{std::string(cut ? "Cut " : "Copied ") + what + ": Paste in a folder (Ctrl+V)", now_seconds() + 3};
+    toast = Toast{std::string(cut ? "剪切 " : "复制 ") + what + "：到文件夹粘贴（Ctrl+V）", now_seconds() + 3};
 }
 
 void paste_into(const std::string &folder) {
@@ -2668,9 +2668,9 @@ std::string restore(const std::vector<std::string> &paths) {
 
 void ask_delete(const std::vector<std::string> &paths) {
     const bool one = paths.size() == 1;
-    show_message(one ? "Delete " + base_name(paths[0]) + "?" : "Delete these " + std::to_string(paths.size()) + " items?",
-                 std::string(one && is_dir(paths[0]) ? "The folder and everything in it are" : one ? "It is" : "They are") +
-                     " deleted for good: they do not go to the Recycle Bin.");
+    show_message(one ? "删除 " + base_name(paths[0]) + "？" : "删除这 " + std::to_string(paths.size()) + " 个项？",
+                 std::string(one && is_dir(paths[0]) ? "文件夹及其内全部内容将" : one ? "它将" : "它们将") +
+                     " 被永久删除：不进入回收站。");
     dialog.kind = DialogKind::Delete;
     dialog.paths = paths;
 }
@@ -2696,7 +2696,7 @@ void delete_paths(const std::vector<std::string> &paths, bool forever) {
     if (!error.empty())
         show_message("删除", error);
     else
-        toast = Toast{(paths.size() == 1 ? base_name(paths[0]) : std::to_string(paths.size()) + " items") + " moved to the Recycle Bin",
+        toast = Toast{(paths.size() == 1 ? base_name(paths[0]) : std::to_string(paths.size()) + " 个项") + " 已移入回收站",
                       now_seconds() + 3};
 }
 
@@ -2768,7 +2768,7 @@ void go_to_address(Window &w, const std::string &typed) {
         navigate(w, folder_of(path));
         refresh(w, path);
     } else {
-        show_message("文件", "WinePS4 can't find '" + typed + "'. Check the spelling and try again.");
+        show_message("文件", "WinePS4 找不到 '" + typed + "'。请检查拼写后重试。");
     }
 }
 
@@ -2989,7 +2989,7 @@ void open_file(const Entry &e) {
     } else if (is_program(e.name)) {
         run_program(e.path);
     } else if (is_picture_name(e.name)) {
-        show_message("Use " + e.name + " as the background?", "它将铺满桌面。其余壁纸在「设置 > 个性化」中。");
+        show_message("将 " + e.name + " 设为背景？", "它将铺满桌面。其余壁纸在「设置 > 个性化」中。");
         dialog.kind = DialogKind::Wallpaper;
         dialog.program = e.path;
     } else {
@@ -3239,7 +3239,7 @@ void open_menu(const std::string &target, float px, float py) {
             const bool place = w->path.empty(), bin = w->path == RECYCLE_DIR;
             static const char *const sorts[] = {"名称", "修改日期", "类型", "大小"};
             for (int i = 0; i < 4; i++)
-                items.push_back({std::string(w->sort_by == i ? (w->sort_down ? "\xe2\x86\x93 " : "\xe2\x86\x91 ") : "    ") + "Sort by " + sorts[i],
+                items.push_back({std::string(w->sort_by == i ? (w->sort_down ? "\xe2\x86\x93 " : "\xe2\x86\x91 ") : "    ") + "排序：" + sorts[i],
                                  "sort" + std::to_string(i), !place});
             items.push_back({"刷新", "refresh"});
             if (bin) {
@@ -3330,7 +3330,7 @@ void menu_action(const std::string &action) {
             cut_copy({e.path}, action == "dfile-cut");
         } else if (action == "dfile-rename") {
             text_request = TextRequest{TextFor::Rename, e.path, 0};
-            if (!keyboard_open("Rename " + e.name, e.name))
+            if (!keyboard_open("重命名 " + e.name, e.name))
                 text_request = TextRequest{};
         } else if (action == "dfile-delete") {
             delete_paths({e.path}, false);
@@ -3579,7 +3579,7 @@ std::vector<LibButton> library_buttons() {
     if (lib.steam)
         list.push_back({"Steam", "steam", Icon::Package, 150});
     list.push_back({"添加程序", "add", Icon::Plus, 236});
-    list.push_back({"Desktop", "desktop", Icon::Desktop, 170});
+    list.push_back({"桌面", "desktop", Icon::Desktop, 170});
     return list;
 }
 // the top row's buttons, from the right edge of the grid leftwards
@@ -3681,7 +3681,7 @@ bool library_start_nosteam(const LibraryItem &it) {
         show_message(it.title, error);
         return false;
     }
-    toast = Toast{"Starting " + it.title + " without Steam, as " + s.account, now_seconds() + 4};
+    toast = Toast{"正在启动 " + it.title + "（无 Steam，以 " + s.account + " 身份）", now_seconds() + 4};
     return true;
 }
 
@@ -3783,7 +3783,7 @@ void library_start_add() {
 
 void library_add_file(const std::string &path) {
     if (!library_accepts(path)) {
-        show_message("加入资料库", "Only programs go into the Library (.exe, .lnk, .bat, .cmd).");
+        show_message("加入资料库", "只有程序可加入资料库（.exe、.lnk、.bat、.cmd）。");
         return;
     }
     library_add(path);
@@ -3792,9 +3792,9 @@ void library_add_file(const std::string &path) {
         if (find_window(lib.add_window))
             close_window(lib.add_window);
         show_library(true, path);
-        toast = Toast{"Added " + base_name(path) + " to the Library", now_seconds() + 4};
+        toast = Toast{"已将 " + base_name(path) + " 加入资料库", now_seconds() + 4};
     } else {
-        toast = Toast{"Added " + base_name(path) + " to the Library (Start > Library)", now_seconds() + 4};
+        toast = Toast{"已将 " + base_name(path) + " 加入资料库（开始 > 资料库）", now_seconds() + 4};
     }
 }
 
@@ -3939,8 +3939,8 @@ struct PageChoice {
 };
 const PageChoice PAGE_WINVERS[] = {{"默认", ""},           {"Windows 11", "win11"}, {"Windows 10", "win10"},   {"Windows 8.1", "win81"},
                                    {"Windows 8", "win8"},     {"Windows 7", "win7"},   {"Windows Vista", "vista"}, {"Windows XP", "winxp"}};
-const PageChoice PAGE_HUDS[] = {{"默认", ""}, {"关", ""}, {"Frames per second", "fps"}, {"Frames and frame times", "fps,frametimes"},
-                                {"Frames, times, GPU load", "fps,frametimes,gpuload"}, {"Everything", "full"}};
+const PageChoice PAGE_HUDS[] = {{"默认", ""}, {"关", ""}, {"每秒帧数", "fps"}, {"帧数与帧时间", "fps,frametimes"},
+                                {"帧数、帧时间、GPU 负载", "fps,frametimes,gpuload"}, {"全部", "full"}};
 const char *const PAGE_CAPS[] = {"", "20", "25", "30", "40", "45", "50", "60"};
 const char *const PAGE_ANISO[] = {"", "2", "4", "8", "16"};
 // the dxvk.conf options and variables rows of their own set (the rest are listed as lines)
@@ -4008,9 +4008,9 @@ void diagnostics_off() {
             }
     if (!env_get("WINEPS4_PROGRAM_CORES").empty())  // (v01.16's core mask: no setting since v01.17, still saved)
         env_set("WINEPS4_PROGRAM_CORES", "");
-    toast = Toast{n ? std::to_string(n) + (n == 1 ? " profiler or log turned off" : " profilers and logs turned off") +
-                          ": from the next program started"
-                    : std::string("No profiler or log was on"),
+    toast = Toast{n ? std::to_string(n) + (n == 1 ? " 个剖析或日志已关闭" : " 个剖析或日志已关闭") +
+                          "：自下一个启动的程序起生效"
+                    : std::string("未开启任何剖析或日志"),
                   now_seconds() + 4};
 }
 
@@ -4101,12 +4101,12 @@ std::vector<PageRow> game_page_rows() {
         if (i > 0 && p.has_env("DXVK_HUD") && p.env_value("DXVK_HUD") == PAGE_HUDS[i].value)
             at = static_cast<int>(i);
     }
-    choice("hud", "帧率显示", std::string("DXVK's, in the corner (Settings > Apps has it ") + (env_get("DXVK_HUD").empty() ? "off" : "on") + " for all)",
+    choice("hud", "帧率显示", std::string("DXVK 帧率，显示在角落（设置 > 应用 里对全局 ") + (env_get("DXVK_HUD").empty() ? "关" : "开") + "）",
            names, at);
     names = {"关"};
     at = 0;
     for (size_t i = 1; i < std::size(PAGE_CAPS); i++) {
-        names.push_back(std::string(PAGE_CAPS[i]) + " a second");
+        names.push_back(std::string(PAGE_CAPS[i]) + " 帧/秒");
         if (p.dxvk_value("d3d9.maxFrameRate") == PAGE_CAPS[i] || p.dxvk_value("dxgi.maxFrameRate") == PAGE_CAPS[i])
             at = static_cast<int>(i);
     }
@@ -4158,7 +4158,7 @@ std::vector<PageRow> game_page_rows() {
             continue;
         const std::string v = p.env_value(key);
         const int state = !p.has_env(key) ? 0 : (*t->on_value ? v == t->on_value : v != t->off_value) ? 1 : 2;
-        choice(std::string("t:") + key, t->title, t->detail, {std::string("Default (") + (toggle_on(*t) ? "on)" : "off)"), "开", "关"}, state);
+        choice(std::string("t:") + key, t->title, t->detail, {std::string("默认（") + (toggle_on(*t) ? "开）" : "关）"), "开", "关"}, state);
     }
     heading("环境变量", "对本游戏进程及其启动的程序生效");
     for (size_t i = 0; i < p.env.size(); i++)
@@ -4234,9 +4234,9 @@ void game_page_close() {
 
 void game_page_save() {
     if (!profile_save(gpage.profile))
-        toast = Toast{"Could not save " + profile_file(gpage.program), now_seconds() + 4};
+        toast = Toast{"无法保存 " + profile_file(gpage.program), now_seconds() + 4};
     else
-        toast = Toast{"Saved: from the next time " + base_name(gpage.program) + " starts", now_seconds() + 3};
+        toast = Toast{"已保存：下次 " + base_name(gpage.program) + " 启动时生效", now_seconds() + 3};
 }
 
 // A choice row set to its value v
@@ -4248,7 +4248,7 @@ void game_page_set(const PageRow &row, int v) {
     GameProfile &p = gpage.profile;
     if (row.id == "start") {
         library_choose("start", gpage.key, v == 1 ? "nosteam" : "");
-        toast = Toast{v == 1 ? "Cross starts " + gpage.title + " without Steam" : "Cross starts " + gpage.title + " with Steam", now_seconds() + 3};
+        toast = Toast{v == 1 ? "Cross 启动 " + gpage.title + "（无 Steam）" : "Cross 启动 " + gpage.title + "（有 Steam）", now_seconds() + 3};
         return;
     }
     if (row.id == "exe") {
@@ -4258,7 +4258,7 @@ void game_page_set(const PageRow &row, int v) {
         library_choose("exe", gpage.key, v == 0 ? "" : gpage.program);
         gpage.profile = profile_load(gpage.program);
         gpage.folder_dlls = game_folder_dlls(gpage.program);
-        toast = Toast{"Without Steam: " + base_name(gpage.program), now_seconds() + 3};
+        toast = Toast{"无 Steam：" + base_name(gpage.program), now_seconds() + 3};
         return;
     }
     if (row.id == "winver") {
@@ -4333,8 +4333,8 @@ void game_page_add_dll(std::string text) {
     });
     const bool mode_ok = std::all_of(mode.begin(), mode.end(), [](char ch) { return ch == 'n' || ch == 'b' || ch == 'd' || ch == ','; });
     if (!name_ok || !mode_ok) {
-        show_message("添加 DLL 覆盖", "Write the DLL's name, e.g. dinput8, or name=mode with Wine's letters: n,b (the game's own, "
-                                           "then Wine's), n, b, b,n or d (not loaded).");
+        show_message("添加 DLL 覆盖", "填写 DLL 名称，例如 dinput8；或用 名称=模式，Wine 模式字母：n,b（先用游戏自带，"
+                                           "再用 Wine 自带），n、b、b,n 或 d（不加载）。");
         return;
     }
     gpage.profile.set_dll(name, mode);
@@ -4343,7 +4343,7 @@ void game_page_add_dll(std::string text) {
     for (const PageChoice &m : PAGE_DLL_MODES)
         if (mode == m.value)
             how = m.label;
-    toast = Toast{name + (name.find('.') == std::string::npos ? ".dll" : "") + " for " + gpage.title + ": " + how, now_seconds() + 3};
+    toast = Toast{name + (name.find('.') == std::string::npos ? ".dll" : "") + " 用于 " + gpage.title + "：" + how, now_seconds() + 3};
 }
 
 void game_page_add(bool dxvk, std::string text) {
@@ -4392,13 +4392,13 @@ void game_page_activate(int i) {
             }
     } else if (row.id == "add-dll") {
         text_request = TextRequest{TextFor::GameDll, gpage.key, 0};
-        if (!keyboard_open("DLL for " + gpage.profile.name + " (dinput8, or name=mode: n,b / n / b / b,n / d)", ""))
+        if (!keyboard_open("DLL：" + gpage.profile.name + "（dinput8，或 名称=模式：n,b / n / b / b,n / d）", ""))
             text_request = TextRequest{};
     } else if (row.id == "add-env" || row.id == "add-dxvk") {
         const bool dxvk = row.id == "add-dxvk";
         text_request = TextRequest{dxvk ? TextFor::GameDxvk : TextFor::GameEnv, gpage.key, 0};
-        if (!keyboard_open(dxvk ? "dxvk.conf line for " + gpage.profile.name + " (option = value)"
-                                : "Variable for " + gpage.profile.name + " (NAME=value)", ""))
+        if (!keyboard_open(dxvk ? "dxvk.conf 配置行：" + gpage.profile.name + "（选项 = 值）"
+                                : "变量：" + gpage.profile.name + "（名称=值）", ""))
             text_request = TextRequest{};
     } else if (row.id == "reset") {
         const std::string name = gpage.profile.name;
@@ -4411,7 +4411,7 @@ void game_page_activate(int i) {
             gpage.program = gpage.programs.empty() ? std::string() : gpage.programs[0].exe;
             gpage.profile = profile_load(gpage.program);
         }
-        toast = Toast{gpage.title + "'s settings are back to their defaults", now_seconds() + 3};
+        toast = Toast{gpage.title + " 的设置已恢复默认", now_seconds() + 3};
     }
 }
 
@@ -4575,7 +4575,7 @@ void draw_game_page(Canvas &c) {
                 c.cross_button(vx + GP_VALUE_W - 40.f, static_cast<float>(cy), 13.f);
             } else {
                 c.square_button(vx + GP_VALUE_W - 40.f, static_cast<float>(cy), 13.f);
-                c.text(vx + GP_VALUE_W - 130, cy + 6, "Remove", 16, LIB_TEXT2);
+                c.text(vx + GP_VALUE_W - 130, cy + 6, "移除", 16, LIB_TEXT2);
             }
         }
     }
@@ -4596,7 +4596,7 @@ void draw_game_page(Canvas &c) {
     const bool choice = gpage.sel < static_cast<int>(rows.size()) && rows[gpage.sel].kind == RowKind::Choice;
     hint(&Canvas::cross_button, choice ? "下一步" : "选择");
     if (choice)
-        x += c.text(x, cy + 6, "Left / Right  Choose", 17, LIB_TEXT2) + 34;
+        x += c.text(x, cy + 6, "左右键  选择", 17, LIB_TEXT2) + 34;
     hint(&Canvas::square_button, choice ? "默认" : "Remove");
     hint(&Canvas::circle_button, "返回");
 }
@@ -4608,7 +4608,7 @@ void library_menu(const std::string &target, std::vector<MenuItem> &items) {
         const LibraryItem &it = lib.items[i];
         lib.sel = i, lib.header = -1;
         if (it.appid.empty()) {
-            items.push_back({"Play", "libm-play"});
+            items.push_back({"播放", "libm-play"});
         } else {  // (v01.23) a Steam game: either way, whichever Cross does
             items.push_back({"用 Steam 启动", "libm-steam"});
             items.push_back({"不用 Steam 启动", "libm-nosteam", nosteam_on()});
@@ -4623,9 +4623,9 @@ void library_menu(const std::string &target, std::vector<MenuItem> &items) {
     }
     items.push_back({"添加程序", "libm-add"});
     if (lib.hidden)
-        items.push_back({"Show removed items (" + std::to_string(lib.hidden) + ")", "libm-unhide"});
+        items.push_back({"显示已移除项（" + std::to_string(lib.hidden) + "）", "libm-unhide"});
     items.push_back({"刷新列表", "libm-refresh"});
-    items.push_back({"Desktop", "libm-desktop"});
+    items.push_back({"桌面", "libm-desktop"});
 }
 
 // The chosen tile's menu at its right edge (the controller: the pointer is hidden)
@@ -4665,19 +4665,19 @@ void library_menu_action(const std::string &action, const std::string &target) {
             text_request = TextRequest{};
     } else if (action == "libm-cover" && on_item) {
         const std::string covers = LIBRARY_COVERS;
-        std::string text = "Put a picture (JPEG or PNG; 2:3, like 600 x 900) in\n" + covers + " named\n";
+        std::string text = "将图片（JPEG 或 PNG；2:3，约 600×900）放入\n" + covers + "，文件名：\n";
         text += it.appid.empty() ? "   " + base_name(it.path).substr(0, base_name(it.path).find_last_of('.')) + ".jpg\n"
                                  : "   " + it.appid + ".jpg\n";
-        text += "or cover.jpg in its own folder. It shows next time the Library opens.\n";
-        const std::string now = it.cover.empty() ? std::string("none: its icon on a tile")
-                              : it.cover.rfind(covers, 0) == 0 || base_name(it.cover).rfind("cover.", 0) == 0 ? "yours, " + base_name(it.cover)
-                              : "Steam's own (" + base_name(it.cover) + ")";
-        text += "Its cover now: " + now;
-        show_message("Cover picture for " + it.title, text);
+        text += "或在其自身文件夹内放 cover.jpg。下次打开收藏库时生效。\n";
+        const std::string now = it.cover.empty() ? std::string("无：使用磁贴图标")
+                              : it.cover.rfind(covers, 0) == 0 || base_name(it.cover).rfind("cover.", 0) == 0 ? "你的：" + base_name(it.cover)
+                              : "Steam 自带（" + base_name(it.cover) + "）";
+        text += "当前封面：" + now;
+        show_message("封面图片：" + it.title, text);
     } else if (action == "libm-remove" && on_item) {
         library_remove(it.key);
         library_refresh();
-        toast = Toast{it.title + " is no longer in the Library (its files stay)", now_seconds() + 4};
+        toast = Toast{it.title + " 已移出收藏库（文件仍保留）", now_seconds() + 4};
     } else if (action == "libm-add") {
         library_start_add();
     } else if (action == "libm-unhide") {
@@ -4831,7 +4831,7 @@ void draw_library(Canvas &c) {
     int steam = 0;
     for (const LibraryItem &it : lib.items)
         steam += !it.appid.empty();
-    std::string sub = !ps4_wine_ready() ? std::string("Windows is starting: what you start now waits for it")
+    std::string sub = !ps4_wine_ready() ? std::string("Windows 正在启动：现在启动的程序会等待")
                     : n == 0            ? std::string("暂无内容")
                                         : std::to_string(steam) + (steam == 1 ? " Steam game, " : " Steam games, ") +
                                               std::to_string(n - steam) + (n - steam == 1 ? " program" : " programs");
@@ -5382,9 +5382,9 @@ void note_follow(Window &w) {
 void note_save(Window &w) {
     std::string error;
     if (!w.text || !save_text(w.file, *w.text, error))
-        show_message("Notepad", "Could not save " + base_name(w.file) + ": " + error);
+        show_message("记事本", "无法保存 " + base_name(w.file) + ": " + error);
     else
-        toast = Toast{"Saved " + base_name(w.file), now_seconds() + 2};
+        toast = Toast{"已保存 " + base_name(w.file), now_seconds() + 2};
     note_title(w);
     refresh_all({folder_of(w.file)});
 }
@@ -5538,13 +5538,13 @@ void hex_save(Window &w) {
     if (fd >= 0)
         close(fd);
     if (!error.empty()) {
-        show_message("Hex editor", "Could not save " + base_name(w.file) + ": " + error);
+        show_message("十六进制编辑器", "无法保存 " + base_name(w.file) + ": " + error);
         return;
     }
     h.edits.clear();
     h.pages.clear();
     hex_title(w);
-    toast = Toast{"Saved " + base_name(w.file), now_seconds() + 2};
+    toast = Toast{"已保存 " + base_name(w.file), now_seconds() + 2};
 }
 
 void hex_set(HexDoc &h, long long at, uint8_t value) {
@@ -5644,13 +5644,13 @@ struct EditorButton {
     Icon icon;
     int w;
 };
-const EditorButton NOTE_BUTTONS[] = {{"note-save", "Save", Icon::Save, 96},     {"note-undo", "Undo", Icon::Back, 96},
+const EditorButton NOTE_BUTTONS[] = {{"note-save", "保存", Icon::Save, 96},     {"note-undo", "撤销", Icon::Back, 96},
                                      {"note-cut", nullptr, Icon::Cut, 46},       {"note-copy", nullptr, Icon::Copy, 46},
-                                     {"note-paste", nullptr, Icon::Paste, 46},   {"note-type", "Type text", Icon::Keyboard, 132},
-                                     {"note-find", "Find", Icon::Search, 92},    {"note-hex", "Hex view", Icon::Hex, 122}};
-const EditorButton HEX_BUTTONS[] = {{"hex-save", "Save", Icon::Save, 96},        {"hex-revert", "Undo all", Icon::Back, 120},
-                                    {"hex-goto", "Go to offset", Icon::Forward, 150}, {"hex-bytes", "Write bytes", Icon::Keyboard, 150},
-                                    {"hex-text", "Text column", Icon::Rename, 150},   {"hex-note", "Notepad view", Icon::Notepad, 160}};
+                                     {"note-paste", nullptr, Icon::Paste, 46},   {"note-type", "输入文字", Icon::Keyboard, 132},
+                                     {"note-find", "查找", Icon::Search, 92},    {"note-hex", "十六进制视图", Icon::Hex, 122}};
+const EditorButton HEX_BUTTONS[] = {{"hex-save", "保存", Icon::Save, 96},        {"hex-revert", "全部撤销", Icon::Back, 120},
+                                    {"hex-goto", "跳转偏移", Icon::Forward, 150}, {"hex-bytes", "写入字节", Icon::Keyboard, 150},
+                                    {"hex-text", "文本列", Icon::Rename, 150},   {"hex-note", "记事本视图", Icon::Notepad, 160}};
 
 const EditorButton *editor_buttons(const Window &w, int &count) {
     count = w.kind == Kind::Notepad ? static_cast<int>(std::size(NOTE_BUTTONS)) : static_cast<int>(std::size(HEX_BUTTONS));
@@ -5674,7 +5674,7 @@ void open_editor(Kind kind, const std::string &path) {
         auto doc = std::make_shared<TextDoc>();
         std::string error;
         if (!load_text(path, *doc, error)) {
-            show_message("Notepad", "Could not open " + base_name(path) + ": " + error);
+            show_message("记事本", "无法打开 " + base_name(path) + ": " + error);
             return;
         }
         Window *w = open_window(Kind::Notepad, path);
@@ -5685,7 +5685,7 @@ void open_editor(Kind kind, const std::string &path) {
         doc->fd = open(path.c_str(), O_RDONLY);
         struct stat st{};
         if (doc->fd < 0 || fstat(doc->fd, &st) != 0) {
-            show_message("Hex editor", "Could not open " + base_name(path) + ": " + std::strerror(errno));
+            show_message("十六进制编辑器", "无法打开 " + base_name(path) + ": " + std::strerror(errno));
             return;
         }
         doc->size = st.st_size;
@@ -5704,7 +5704,7 @@ void open_terminal() {
 void request_close(int id) {
     Window *w = find_window(id);
     if (w && ((w->text && w->text->modified) || (w->hex && !w->hex->edits.empty()))) {
-        show_message("Save changes to " + base_name(w->file) + "?", "Your changes are lost if you don't save them.");
+        show_message("保存对 " + base_name(w->file) + " 的修改？", "不保存的话，所做修改将丢失。");
         dialog.kind = DialogKind::Unsaved;
         dialog.window = id;
         return;
@@ -5734,7 +5734,7 @@ void editor_command(Window &w, const std::string &cmd) {
         } else if (cmd == "note-type" || cmd == "note-find") {
             const bool find = cmd == "note-find";
             text_request = TextRequest{find ? TextFor::NoteFind : TextFor::NoteText, w.file, w.id};
-            if (!keyboard_open(find ? "Find" : "Type into " + base_name(w.file), find ? note_selected(d) : ""))
+            if (!keyboard_open(find ? "查找" : "输入 " + base_name(w.file), find ? note_selected(d) : ""))
                 text_request = TextRequest{};
         } else if (cmd == "note-hex") {
             open_editor(Kind::HexEditor, w.file);
@@ -5752,7 +5752,7 @@ void editor_command(Window &w, const std::string &cmd) {
             std::snprintf(at, sizeof at, "0x%llX", h.cursor);
             const bool go = cmd == "hex-goto";
             text_request = TextRequest{go ? TextFor::HexGoto : TextFor::HexBytes, w.file, w.id};
-            if (!keyboard_open(go ? "Go to offset (0x1F40 hex, 8000 decimal)" : std::string("Bytes to write at ") + at + " (hex: 4D 5A 90)",
+            if (!keyboard_open(go ? "转到偏移（0x1F40 十六进制，8000 十进制）" : std::string("在 ") + at + " 处写入字节（十六进制：4D 5A 90）",
                                go ? at : ""))
                 text_request = TextRequest{};
         } else if (cmd == "hex-text") {
@@ -5761,7 +5761,7 @@ void editor_command(Window &w, const std::string &cmd) {
             if (h.size < (16 << 20))
                 open_editor(Kind::Notepad, w.file);
             else
-                show_message("Notepad", "It opens files up to 16 MB.");
+                show_message("记事本", "可打开最大 16 MB 的文件。");
         }
         hex_title(w);
     }
@@ -5786,7 +5786,7 @@ void note_find(Window &w, const std::string &what) {
             return;
         }
     }
-    toast = Toast{"Can't find \"" + what + "\"", now_seconds() + 3};
+    toast = Toast{"找不到 \"" + what + "\"", now_seconds() + 3};
 }
 
 std::string editor_hit(const Window &w, float px, float py) {
@@ -5932,7 +5932,7 @@ void draw_notepad(Canvas &c, Window &w) {
         chars += l.size();
     const std::string where = "Ln " + std::to_string(d.line + 1) + ", Col " + std::to_string(d.col + 1);
     c.text(w.x + 16, sy + 19, where, 13, TEXT2);
-    c.text(w.x + 200, sy + 19, std::to_string(chars) + " characters", 13, TEXT2);
+    c.text(w.x + 200, sy + 19, std::to_string(chars) + " 字符", 13, TEXT2);
     const std::string kind = std::string(d.crlf ? "Windows（CRLF 换行）" : "Unix（LF 换行）") + "    UTF-8";
     c.text(w.x + w.w - 16 - c.text_width(kind, 13), sy + 19, kind, 13, TEXT2);
 }
@@ -5946,13 +5946,13 @@ void draw_hex(Canvas &c, Window &w) {
     c.fill_rect(w.x + 1, top, w.w - 2, bottom - top, CONTENT_BG);
     // the header: the offsets across
     const int hy = top + 24;
-    c.text(hex_offset_x(w), hy, "Offset", 13, TEXT3);
+    c.text(hex_offset_x(w), hy, "偏移", 13, TEXT3);
     char digit[8];
     for (int i = 0; i < 16; i++) {
         std::snprintf(digit, sizeof digit, "%02X", i);
         c.text(hex_cell_x(w, i) + 2, hy, digit, 13, TEXT3);
     }
-    c.text(hex_text_x(w), hy, "Text", 13, TEXT3);
+    c.text(hex_text_x(w), hy, "文本", 13, TEXT3);
     c.fill_rect(w.x + 12, top + 32, w.w - 24, 1, BORDER);
     const int rows = hex_rows(w);
     const long long total_rows = (h.size + 15) / 16;
@@ -5996,7 +5996,7 @@ void draw_hex(Canvas &c, Window &w) {
     const int b = h.byte(h.cursor);
     char status[160];
     std::snprintf(status, sizeof status, "Offset 0x%llX (%lld)    Byte 0x%02X = %d%s", h.cursor, h.cursor, std::max(0, b), std::max(0, b),
-                  h.ascii ? "    Typing: text" : "    Typing: hex digits");
+                  h.ascii ? "    输入：文本" : "    输入：十六进制数字");
     c.text(w.x + 16, bottom + 19, status, 13, TEXT2);
     const std::string right = size_text(h.size) + (h.edits.empty() ? std::string() : "    " + std::to_string(h.edits.size()) + " bytes changed");
     c.text(w.x + w.w - 16 - c.text_width(right, 13), bottom + 19, right, 13, TEXT2);
@@ -6143,7 +6143,7 @@ void start_search(Window &w) {
         return;
     }
     text_request = TextRequest{TextFor::Search, std::string(), w.id};
-    if (!keyboard_open("Search " + place_title(w.path), w.filter))
+    if (!keyboard_open("搜索 " + place_title(w.path), w.filter))
         text_request = TextRequest{};
 }
 
@@ -6367,17 +6367,17 @@ std::string key_target() {
     if (menu.open)
         return "menu";
     if (popup != Popup::None)
-        return "Start or flyout";
+        return "开始菜单或弹出层";
     const Window *w = focused();
     if (!w)
-        return "desktop (no window open)";
+        return "桌面（未打开窗口）";
     switch (w->kind) {
     case Kind::Files: return "文件";
     case Kind::Terminal: return "终端";
     case Kind::Settings: return "设置";
     case Kind::TaskManager: return "任务管理器";
-    case Kind::Notepad: return w->text ? "记事本" : "Notepad (no document)";
-    case Kind::HexEditor: return "hex editor";
+    case Kind::Notepad: return w->text ? "记事本" : "记事本（无文档）";
+    case Kind::HexEditor: return "十六进制编辑器";
     }
     return "window";
 }
@@ -6992,7 +6992,7 @@ void settings_click(Window &w, const std::string &part) {
             quick_buttons = i == 1 ? input_quick_combo_default() : 0u;
             input_set_quick_combo(quick_buttons);
             save_desktop();
-            toast = Toast{quick_buttons ? "Quick menu: " + input_buttons_name(quick_buttons) : std::string("无按钮可打开快捷菜单"),
+            toast = Toast{quick_buttons ? "快捷菜单：" + input_buttons_name(quick_buttons) : std::string("无按钮可打开快捷菜单"),
                           now_seconds() + 3};
         }
     } else if (part.rfind("startscreen", 0) == 0) {
@@ -7019,7 +7019,7 @@ void settings_click(Window &w, const std::string &part) {
                       "（不要经 FTP 删除：其中 Z: 盘链接到整台 PS4。）";
     } else if (part == "nosteam") {
         if (!nosteam_available()) {
-            toast = Toast{"This package has no gbe_fork: built without scripts/build-gbe.ps1", now_seconds() + 4};
+            toast = Toast{"此包未内置 gbe_fork：未用 scripts/build-gbe.ps1 构建", now_seconds() + 4};
         } else {
             const bool on = env_get("WINEPS4_NOSTEAM") == "0";
             env_set("WINEPS4_NOSTEAM", on ? "" : "0");
@@ -7056,9 +7056,9 @@ void settings_click(Window &w, const std::string &part) {
         std::vector<std::string> args = split_command_line(apps[i].uninstall);
         const std::string error = args.empty() ? "没有卸载程序。" : launch(args);
         if (!error.empty())
-            show_message("Uninstall " + apps[i].name, error);
+            show_message("卸载 " + apps[i].name, error);
         else
-            toast = Toast{"Starting " + apps[i].name + "'s uninstaller", now_seconds() + 4};
+            toast = Toast{"正在启动 " + apps[i].name + " 的卸载程序", now_seconds() + 4};
     }
 }
 
@@ -7086,7 +7086,7 @@ std::vector<TmRow> tm_rows() {
             n += v.windows_own == own;
         if (!n)
             continue;
-        rows.push_back({std::string(own ? "Windows 进程" : "Apps") + " (" + std::to_string(n) + ")"});
+        rows.push_back({std::string(own ? "Windows 进程" : "应用") + " (" + std::to_string(n) + ")"});
         for (const ProcessView &v : process_views)
             if (v.windows_own == own)
                 rows.push_back({std::string(), &v});
@@ -7120,7 +7120,7 @@ void taskmgr_click(Window &w, const std::string &part) {
         for (const ProcessView &v : process_views)
             if (v.pid == w.chosen_pid) {
                 ps4_local_kill(v.pid);
-                toast = Toast{"Ended " + v.name, now_seconds() + 3};
+                toast = Toast{"已结束 " + v.name, now_seconds() + 3};
                 w.chosen_pid = 0;
                 refresh_processes(true);
                 break;
@@ -7180,7 +7180,7 @@ void click(const std::string &key, bool twice, float px, float py) {
                 if (i == 0 && ed->text) {
                     std::string error;
                     if (!save_text(ed->file, *ed->text, error)) {
-                        show_message("记事本", "Could not save " + base_name(ed->file) + ": " + error);
+                        show_message("记事本", "无法保存 " + base_name(ed->file) + ": " + error);
                         return;
                     }
                 } else if (i == 0 && ed->hex) {
@@ -7618,7 +7618,7 @@ void draw_files(Canvas &c, Window &w) {
     if (w.search.active)
         draw_edit(c, Rect{sr.x + 26, sr.y, sr.w - 26, sr.h}, w.search, 14);
     else
-        c.text(sr.x + 36, sr.y + sr.h / 2 + 5, w.filter.empty() ? "Search " + place_title(w.path) : w.filter, 14,
+        c.text(sr.x + 36, sr.y + sr.h / 2 + 5, w.filter.empty() ? "搜索 " + place_title(w.path) : w.filter, 14,
                w.filter.empty() ? TEXT3 : TEXT, Weight::Regular, sr.w - 46);
 
     // the navigation pane: the place holding the folder marked (the longest path that matches)
@@ -8050,7 +8050,7 @@ void draw_system_page(Canvas &c, const Window &w) {
     r = display_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, CARD, CARD_BORDER);
     c.text(r.x + 22, r.y + 32, "屏幕区域", 16, TEXT);
-    c.text(r.x + 22, r.y + 56, "1920 x 1080, 60 Hz, made smaller when the TV cuts its edges (PS4's: Settings > Sound and Screen)", 14,
+    c.text(r.x + 22, r.y + 56, "1920×1080，60 Hz；电视裁切边缘时缩小（PS4：设置 > 声音与屏幕）", 14,
            TEXT3, Weight::Regular, r.w - 540);
     const char *const areas[] = {"PS4's", "100%", "95%", "90%", "85%"};
     const int area_choice = display_area_auto ? 0 : display_area >= 100 ? 1 : display_area >= 95 ? 2 : display_area >= 90 ? 3 : 4;
@@ -8094,10 +8094,10 @@ void draw_system_page(Canvas &c, const Window &w) {
     }
     int y = a.y + 772;
     const char *const lines[] = {
-        "WinePS4 " WINEPS4_VERSION ": Windows programs on the PS4. Wine 11.0 (64-bit and 32-bit), wineserver in the app,",
-        "each program a process of its own, Windows' memory in the PS4's direct memory.",
+        "WinePS4 " WINEPS4_VERSION "：在 PS4 上运行 Windows 程序。Wine 11.0（64 位与 32 位），wineserver 内置在应用中，",
+        "每个程序各自独立进程，Windows 内存放在 PS4 直接内存中。",
         "Wine (LGPL 2.1), FFmpeg (LGPL 2.1), stb (public domain), Roboto (SIL OFL), Mozilla's root certificates (MPL 2.0).",
-        "Data: /data/WinePS4 (the Windows C: drive is /data/WinePS4/prefix/drive_c).",
+        "数据目录：/data/WinePS4（Windows C: 盘为 /data/WinePS4/prefix/drive_c）。",
     };
     for (const char *line : lines) {
         c.text(a.x, y, line, 14, TEXT3, Weight::Regular, a.w);
@@ -8152,15 +8152,15 @@ void draw_devices_page(Canvas &c, const Window &w) {
     draw_icon(c, Icon::Keyboard, r.x + 34, r.y + 38, 30);
     c.text(r.x + 64, r.y + 34, hwkeyboard_connected() ? "已连接键盘" : "键盘", 16, TEXT);
     c.text_wrapped(r.x + 64, r.y + 62,
-                   "A USB keyboard plugged into the PS4 types straight into the program in front, as on a PC (ENG on the "
-                   "taskbar); Alt+Tab switches programs. Without one, Triangle over a program opens the PS4's keyboard.",
+                   "插入 PS4 的 USB 键盘可直接输入到前台程序，如同电脑（任务栏显示 ENG）；"
+                   "Alt+Tab 切换程序。未接键盘时，在程序上按三角键可打开 PS4 键盘。",
                    14, TEXT3, r.w - 88, 20);
 
     r = autokb_card(w);
     panel(c, r.x, r.y, r.w, r.h, 6, hover == id + "autokb" ? CARD_HOT : CARD, CARD_BORDER);
     c.text(r.x + 22, r.y + 30, "点击文本框时弹出 PS4 键盘", 16, TEXT);
     c.text(r.x + 22, r.y + 54,
-           "In programs (Steam's sign-in, Windows' text boxes) and Notepad; not while a USB keyboard is connected.",
+           "在程序内（Steam 登录、Windows 文本框）和记事本中生效；已连接 USB 键盘时不弹出。",
            14, TEXT3, Weight::Regular, r.w - 140);
     draw_switch(c, r, auto_keyboard);
 
@@ -8173,7 +8173,7 @@ void draw_devices_page(Canvas &c, const Window &w) {
         pads += p.connected ? 1 : 0;
     const std::string who = pads == 0 ? "未连接控制器"
                           : pads == 1 ? "已连接控制器"
-                                      : std::to_string(pads) + " controllers connected (one for each signed-in user)";
+                                      : std::to_string(pads) + " 个控制器已连接（每个登录用户一个）";
     c.text(r.x + 64, r.y + 34, who, 16, TEXT, Weight::Regular, r.w - 520);
     c.text(r.x + 64, r.y + 58, game.on ? (game.keys ? "现在交给程序，作为按键和鼠标" : "现在交给程序，作为 Xbox 手柄")
                                        : "现在用于指针",
@@ -8181,12 +8181,12 @@ void draw_devices_page(Canvas &c, const Window &w) {
     const char *const modes[] = {"自动", "指针", "程序"};
     draw_segments(c, r, modes, 3, 130, pad_mode == PadMode::Pointer ? 1 : pad_mode == PadMode::Programs ? 2 : 0, id + "padmode");
     const char *const lines[] = {
-        "Automatic: a game that reads controllers (XInput, DirectInput) gets them as Xbox controllers while it is in",
-        "front; the desktop's windows, Start and Steam keep the pointer. Programs: whichever program is in front.",
-        "Hold L1+L2+R1+R2: the controller to the program in front or back (remembered); OPTIONS+touch pad: close it.",
-        "A game without controller support gets it as keys: left stick WASD, right stick mouse, R2/L2 clicks,",
-        "R1/L1 wheel, Cross Space, Square E, Circle Ctrl, Triangle R, OPTIONS Esc, touch pad Tab, L3 Shift, D-pad 1-4.",
-        "Pointer: left stick or touch pad moves it, Cross clicks, Square right-clicks, Triangle keyboard, OPTIONS Start.",
+        "自动：读取控制器的游戏（XInput、DirectInput）在前台时作为 Xbox 控制器，",
+        "桌面窗口、开始菜单和 Steam 保留指针。程序模式：交给前台程序。",
+        "按住 L1+L2+R1+R2：在前台/后台程序间交接手柄（记忆设置）；OPTIONS+触控板：关闭程序。",
+        "无控制器支持的游戏映射为按键：左摇杆 WASD，右摇杆鼠标，R2/L2 点击，",
+        "R1/L1 滚轮，叉键空格，方块 E，圆圈 Ctrl，三角 R，OPTIONS Esc，触控板 Tab，L3 Shift，方向键 1-4。",
+        "指针模式：左摇杆或触控板移动，叉键点击，方块右键，三角键键盘，OPTIONS 开始。",
     };
     int y = r.y + 100;
     for (const char *line : lines) {
@@ -8197,7 +8197,7 @@ void draw_devices_page(Canvas &c, const Window &w) {
     for (int i = 0; i < static_cast<int>(programs.size()); i++) {
         const Rect row = pad_program_row(w, i);
         c.fill_round_rect(row.x, row.y, row.w, row.h, 4, TRACK);
-        c.text(row.x + 12, row.y + 24, programs[i].first + (programs[i].second ? ": gets the controller" : ": keeps the pointer"), 14,
+        c.text(row.x + 12, row.y + 24, programs[i].first + (programs[i].second ? "：交给控制器" : "：保留指针"), 14,
                TEXT, Weight::Regular, row.w - 140);
         const Rect b = pad_program_forget(w, i);
         panel(c, b.x, b.y, b.w, b.h, 5, hover == id + "padforget" + std::to_string(i) ? BUTTON_HOT : BUTTON, BUTTON_BORDER);
@@ -8231,7 +8231,7 @@ void draw_apps_page(Canvas &c, const Window &w) {
     panel(c, orr.x, orr.y, orr.w, orr.h, 6, hover == id + "outside" ? CARD_HOT : CARD, CARD_BORDER);
     draw_icon(c, Icon::Program, orr.x + 34, orr.y + orr.h / 2.f, 26);
     c.text(orr.x + 66, orr.y + 34, "超过 7 个进程（测试）", 16, TEXT);
-    c.text(orr.x + 66, orr.y + 58, "Windows' services and helpers run outside the PS4's 7, which stay for programs and games. "
+    c.text(orr.x + 66, orr.y + 58, "Windows 的服务与辅助程序运行在 PS4 的 7 核之外，7 核留给程序和游戏。 "
                                    "通过「电源 > 退出」关闭 WinePS4", 13, TEXT3, Weight::Regular, orr.w - 180);
     draw_switch(c, orr, env_get("WINEPS4_OUTSIDE") != "0");
     // Direct3D 8-11 through DXVK on the PS4's GPU (Vulkan, RADV), else Wine's own (which has no GPU here)
@@ -8264,8 +8264,8 @@ void draw_apps_page(Canvas &c, const Window &w) {
     c.text(pr.x + 66, pr.y + 34, "单游戏设置", 16, TEXT);
     c.text(pr.x + 66, pr.y + 58, "收藏库 > 三角键 > 游戏设置；关闭：不读取任何游戏自身设置", 13, TEXT3, Weight::Regular, pr.w - 170);
     draw_switch(c, pr, env_get("WINEPS4_PROFILES") != "0");
-    c.text(a.x, a.y + 642, apps.empty() ? "No Windows programs are installed yet: run an installer (.exe or .msi) from Files."
-                                        : "Installed apps (" + std::to_string(apps.size()) + ")",
+    c.text(a.x, a.y + 642, apps.empty() ? "尚未安装任何 Windows 程序：在文件中运行安装程序（.exe 或 .msi）。"
+                                        : "已安装应用（" + std::to_string(apps.size()) + "）",
            15, TEXT2);
     for (int i = 0; i < static_cast<int>(apps.size()); i++) {
         const Rect r = app_row(w, i);
@@ -8336,7 +8336,7 @@ void draw_taskmgr(Canvas &c, Window &w) {
         c.text(name_x, hy, "名称", 14, TEXT2);
         c.text(pid_x, hy, "PID", 14, TEXT2);
         c.text(cpu_x, hy, "CPU", 14, TEXT2);
-        c.text(mem_x, hy, "Memory", 14, TEXT2);
+        c.text(mem_x, hy, "内存", 14, TEXT2);
         c.fill_rect(x0 + 12, hy + 8, cw - 24, 1, BORDER);
         const auto rows = tm_rows();
         for (int i = 0; i < static_cast<int>(rows.size()); i++) {
@@ -8359,7 +8359,7 @@ void draw_taskmgr(Canvas &c, Window &w) {
             else
                 draw_icon(c, row.desktop ? Icon::Logo : row.view->windows_own ? Icon::Settings : Icon::Program, name_x + 12, ry + TM_ROW_H / 2.f, 18);
             const std::string name = row.desktop ? "桌面与 Windows 服务器"
-                                     : row.view->outside ? row.view->name + "  (outside the 7)" : row.view->name;
+                                     : row.view->outside ? row.view->name + "（在 7 核之外）" : row.view->name;
             const float cpu = row.desktop ? desktop_cpu_percent : row.view->cpu_percent;
             const unsigned long long memory = row.desktop ? ps4_vm_backed_bytes() : row.view->memory;
             char cpu_text[16];
@@ -8377,7 +8377,7 @@ void draw_taskmgr(Canvas &c, Window &w) {
         c.text(x0 + 24, gy - 14, now, 16, TEXT, Weight::Bold);
         draw_graph(c, Rect{x0 + 24, gy, gw, gh}, cpu_history, 60, ACCENT);
         const double used = memory_total - std::min(memory_free, memory_total);
-        c.text(x0 + 48 + gw, gy - 14, "Memory  " + gib_text(used) + " of " + gib_text(memory_total), 16, TEXT, Weight::Bold);
+        c.text(x0 + 48 + gw, gy - 14, "内存  " + gib_text(used) + " / " + gib_text(memory_total), 16, TEXT, Weight::Bold);
         draw_graph(c, Rect{x0 + 48 + gw, gy, gw, gh}, memory_history, 60, rgb(0xb36ae2));
         c.text(x0 + 24, gy + gh + 22, "60 秒", 13, TEXT3);
         const long up = static_cast<long>(now_seconds() - desktop_started);
@@ -8389,10 +8389,10 @@ void draw_taskmgr(Canvas &c, Window &w) {
             outside += v.outside;
         const int local = static_cast<int>(process_views.size()) - outside;
         const std::string lines[][2] = {
-            {"Windows 进程", std::to_string(local) + " of the PS4's 7" +
-                                      (outside ? ", " + std::to_string(outside) + " outside them" : std::string())},
-            {"Cores", std::to_string(APP_CORES) + " for apps (AMD Jaguar)"},
-            {"CPU 速度", pro ? "2.13 GHz (PS4 Pro, NEO mode)" : "1.6 GHz"},
+            {"Windows 进程", std::to_string(local) + " / PS4 的 7 核" +
+                                      (outside ? "，" + std::to_string(outside) + " 个在其外" : std::string())},
+            {"核心数", std::to_string(APP_CORES) + " 用于应用（AMD Jaguar）"},
+            {"CPU 速度", pro ? "2.13 GHz（PS4 Pro，NEO 模式）" : "1.6 GHz"},
             {"运行时长", up_text},
         };
         int y = gy + gh + 64;
@@ -8514,7 +8514,7 @@ void draw_start_menu(Canvas &c) {
     panel(c, m.x + 32, m.y + 28, m.w - 64, 40, 20, SEARCH_BG, SEARCH_BORDER);
     draw_icon(c, Icon::Search, m.x + 58, m.y + 48, 18);
     c.text(m.x + 80, m.y + 54, "搜索程序和文件", 15, TEXT3);
-    c.text(m.x + 52, m.y + 112, "Pinned", 16, TEXT, Weight::Bold);
+    c.text(m.x + 52, m.y + 112, "已固定", 16, TEXT, Weight::Bold);
     for (int i = 0; i < static_cast<int>(std::size(PINS)); i++) {
         const Rect r = pin_rect(i);
         if (hover == "pin:" + std::to_string(i))
@@ -9039,11 +9039,11 @@ bool update_game_mode(const Input &in, double t) {
         const std::string title = pid ? winwin_title(pid) : std::string();
         const std::string who = !title.empty() ? title : p ? p->name : std::string("The program");
         if (on && keys)
-            told = "Controller: " + who + " as keys and mouse (hold L1+L2+R1+R2 for the pointer)";
+            told = "控制器：" + who + " 兼作键盘与鼠标（按住 L1+L2+R1+R2 调出指针）";
         else if (on)
-            told = "Controller: " + who + " (hold L1+L2+R1+R2 for the pointer)";
+            told = "控制器：" + who + "（按住 L1+L2+R1+R2 调出指针）";
         else if (game.on)
-            told = "手柄：指针" + std::string(pid ? " (hold L1+L2+R1+R2 to give it to " + who + ")" : "");
+            told = "手柄：指针" + std::string(pid ? "（按住 L1+L2+R1+R2 把它交给 " + who + "）" : "");
     }
     const bool shown = !told.empty() && in.pad;
     if (shown)
@@ -9148,20 +9148,20 @@ struct QuickItem {
 
 std::vector<QuickItem> quick_items() {
     std::vector<QuickItem> items;
-    const std::string who = qmenu.title.empty() ? std::string("the program") : qmenu.title;
-    items.push_back({"Resume", qmenu.pid ? "Back to " + who + " (Circle)" : "关闭此菜单（Circle）", "resume"});
+    const std::string who = qmenu.title.empty() ? std::string("该程序") : qmenu.title;
+    items.push_back({"继续", qmenu.pid ? "返回 " + who + "（Circle）" : "关闭此菜单（Circle）", "resume"});
     if (qmenu.pid)
-        items.push_back({qmenu.confirm == "quit" ? "Quit " + who + "? Cross again" : "Quit " + who,
-                         "Asked to close as Alt+F4 does; ended if it still runs 6 seconds later", "quit"});
+        items.push_back({qmenu.confirm == "quit" ? "退出 " + who + "？再按 Cross 确认" : "退出 " + who,
+                         "已按 Alt+F4 方式请求关闭；6 秒后仍在运行则结束", "quit"});
     else
         items.push_back({"退出游戏", "前台没有程序", "quit", false});
     if (!qmenu.name.empty())
-        items.push_back({qmenu.game_on ? "手柄：切回指针" : "Controller: give it to " + who,
-                         "Remembered for " + qmenu.name + " (L1+L2+R1+R2 does the same)", "pad"});
+        items.push_back({qmenu.game_on ? "手柄：切回指针" : "控制器：交给 " + who,
+                         "已记住 " + qmenu.name + "（L1+L2+R1+R2 同样操作）", "pad"});
     else
-        items.push_back({"Controller", "前台没有可交接的对象", "pad", false});
-    items.push_back({"Type into " + who, "PS4 键盘；您输入的内容将进入其中", "keyboard", qmenu.pid != 0});
-    items.push_back({"资料库", qmenu.pid ? "Your games; " + who + " keeps running behind it" : "你的游戏",
+        items.push_back({"控制器", "前台没有可交接的对象", "pad", false});
+    items.push_back({"输入到 " + who, "PS4 键盘；您输入的内容将进入其中", "keyboard", qmenu.pid != 0});
+    items.push_back({"资料库", qmenu.pid ? "你的游戏；" + who + " 在后台继续运行" : "你的游戏",
                      "library", !lib.shown});
     items.push_back({qmenu.confirm == "restart" ? "重启 WinePS4？再次按 Cross" : "重启 WinePS4",
                      "结束所有程序后重启 WinePS4", "restart"});
@@ -9218,7 +9218,7 @@ void quick_pick(const QuickItem &it, double t) {
     } else if (a == "quit") {
         winwin_command(qmenu.hwnd, 0xf060);  // SC_CLOSE
         quit_wait = QuitWait{qmenu.pid, t + 6, who};
-        toast = Toast{"Quitting " + who, t + 4};
+        toast = Toast{"退出 " + who, t + 4};
         close_quick();
     } else if (a == "pad") {
         if (qmenu.game_on)
@@ -9229,7 +9229,7 @@ void quick_pick(const QuickItem &it, double t) {
         close_quick();  // (game mode tells the new owner in a toast)
     } else if (a == "keyboard") {
         close_quick();
-        if (keyboard_open("Type into " + who, "")) {
+        if (keyboard_open("输入到 " + who, "")) {
             text_request = TextRequest{};
             text_request.what = TextFor::Wine;
         }
@@ -9261,7 +9261,7 @@ bool quick_input(Input &in, double t) {
             quit_wait = QuitWait{};
         } else if (t >= quit_wait.at) {
             ps4_local_kill(quit_wait.pid);
-            toast = Toast{"Ended " + quit_wait.title + " (it did not close within 6 seconds)", t + 4};
+            toast = Toast{"已结束：" + quit_wait.title + "（6 秒内未关闭）", t + 4};
             quit_wait = QuitWait{};
             changed = true;
         }
@@ -9287,7 +9287,7 @@ bool quick_input(Input &in, double t) {
             std::string why;
             if (__builtin_popcount(b) == 1) {  // (one button alone: not now after all)
                 quick_set = QuickCapture{};
-                toast = Toast{"Quick menu: still " + (quick_buttons ? input_buttons_name(quick_buttons) : std::string("off")), t + 3};
+                toast = Toast{"快捷菜单：仍 " + (quick_buttons ? input_buttons_name(quick_buttons) : std::string("关")), t + 3};
                 input_held_back = true;
             } else if (input_combo_taken(b, why)) {
                 quick_set.note = why + ": hold others";
@@ -9297,7 +9297,7 @@ bool quick_input(Input &in, double t) {
                 input_set_quick_combo(b);
                 save_desktop();
                 quick_set = QuickCapture{};
-                toast = Toast{"Quick menu: " + input_buttons_name(b), t + 4};
+                toast = Toast{"快捷菜单：" + input_buttons_name(b), t + 4};
                 input_held_back = true;
             }
             changed = true;
@@ -9402,10 +9402,10 @@ void draw_quick_menu(Canvas &c) {
     }
     const int fy = r.y + r.h - QUICK_FOOT + 32;
     c.cross_button(r.x + 42, fy - 5, 10);
-    int x = r.x + 58 + c.text(r.x + 58, fy, "Choose", 14, TEXT2);
+    int x = r.x + 58 + c.text(r.x + 58, fy, "选择", 14, TEXT2);
     c.circle_button(x + 26, fy - 5, 10);
     x += 42 + c.text(x + 42, fy, "返回", 14, TEXT2);
-    c.text(x + 26, fy, input_buttons_name(quick_buttons) + ": open or close it", 14, TEXT3, Weight::Regular, r.x + r.w - x - 56);
+    c.text(x + 26, fy, input_buttons_name(quick_buttons) + "：打开或关闭它", 14, TEXT3, Weight::Regular, r.x + r.w - x - 56);
 }
 
 void block_wine_signals() {
@@ -9586,7 +9586,7 @@ extern "C" void ps4_shell_run(const char *) {
                 }
                 const std::string error = launch(a);
                 if (!error.empty())
-                    show_message("Run " + base_name(a.back()), error);
+                    show_message("运行 " + base_name(a.back()), error);
                 dirty = true;
             }
         }
@@ -9601,9 +9601,9 @@ extern "C" void ps4_shell_run(const char *) {
             job_acknowledge();
             refresh_all(job.touched);
             if (!job.error.empty())
-                show_message(job.title + " stopped", job.error);
+                show_message(job.title + " 已停止", job.error);
             else
-                toast = Toast{job.title + ": done", t + 3};
+                toast = Toast{job.title + "：完成", t + 3};
             dirty = true;
         }
 
@@ -9644,11 +9644,11 @@ extern "C" void ps4_shell_run(const char *) {
                 toast = Toast{"前台没有可关闭的程序", t + 3};
             } else if (pid == asked_pid && t - asked_at < 10) {
                 ps4_local_kill(pid);
-                toast = Toast{"Ended " + winwin_title(pid), t + 3};
+                toast = Toast{"已结束 " + winwin_title(pid), t + 3};
                 asked_pid = 0;
             } else {
                 winwin_command(front, 0xf060);  // SC_CLOSE
-                toast = Toast{"Closing " + winwin_title(pid) + " (hold OPTIONS + touch pad again to end it)", t + 4};
+                toast = Toast{"正在关闭：" + winwin_title(pid) + "（再次按住 OPTIONS + 触控板结束它）", t + 4};
                 asked_pid = pid, asked_at = t;
             }
             dirty = true;

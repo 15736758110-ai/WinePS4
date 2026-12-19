@@ -739,7 +739,7 @@ std::vector<WinTask> winwin_tasks() {
     std::vector<WinTask> tasks;
     for (const auto &[hwnd, w] : windows)
         if ((w.flags & PS4_WINDOW_VISIBLE) && !(w.flags & PS4_WINDOW_POPUP) && w.w > 0 && w.h > 0)
-            tasks.push_back(WinTask{hwnd, w.pid, w.title.empty() ? std::string("Window") : w.title, hwnd == active,
+            tasks.push_back(WinTask{hwnd, w.pid, w.title.empty() ? std::string("窗口") : w.title, hwnd == active,
                                     (w.flags & PS4_WINDOW_MINIMIZED) != 0});
     return tasks;  // (a map: oldest window first, as handles grow)
 }

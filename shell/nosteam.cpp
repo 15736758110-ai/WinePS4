@@ -441,7 +441,7 @@ std::vector<SteamProgram> steam_programs(NoSteamResolver resolve, const std::str
     std::sort(found.begin(), found.end(), [](const auto &a, const auto &b) { return a.first > b.first; });
     for (const auto &[size, exe] : found)
         if (!known(exe) && list.size() < 12)
-            list.push_back(SteamProgram{exe, "", "", "in its folder"});
+            list.push_back(SteamProgram{exe, "", "", "在其文件夹内"});
     return list;
 }
 
