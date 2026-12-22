@@ -1151,7 +1151,7 @@ std::string size_text(long long size) {
         return "";
     char s[32];
     if (size < 1024)
-        std::snprintf(s, sizeof s, "%lld bytes", size);
+        std::snprintf(s, sizeof s, "%lld 字节", size);
     else if (size < 1024 * 1024)
         std::snprintf(s, sizeof s, "%lld KB", (size + 1023) / 1024);
     else if (size < 1024ll * 1024 * 1024)
