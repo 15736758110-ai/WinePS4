@@ -354,10 +354,10 @@ struct Style {
     float glow1[3], glow2[3], ribbon[3], halo[3];
 };
 const Style STYLES[] = {
-    {"Ribbon", {0.02f, 0.05f, 0.16f}, 1.f, {0.06f, 0.28f, 0.70f}, {0.30f, 0.10f, 0.55f}, {0.55f, 0.78f, 1.00f}, {0.10f, 0.30f, 0.60f}},
-    {"Aurora", {0.01f, 0.05f, 0.06f}, 1.f, {0.04f, 0.40f, 0.34f}, {0.10f, 0.18f, 0.45f}, {0.40f, 1.00f, 0.72f}, {0.08f, 0.40f, 0.32f}},
-    {"Graphite", {0.05f, 0.05f, 0.06f}, 0.5f, {0.10f, 0.10f, 0.12f}, {0.09f, 0.09f, 0.11f}, {0.40f, 0.42f, 0.48f}, {0.08f, 0.08f, 0.09f}},
-    {"Daylight", {0.50f, 0.62f, 0.80f}, 2.f, {0.30f, 0.40f, 0.50f}, {0.40f, 0.35f, 0.50f}, {0.60f, 0.60f, 0.62f}, {0.20f, 0.24f, 0.28f}},
+    {"缎带", {0.02f, 0.05f, 0.16f}, 1.f, {0.06f, 0.28f, 0.70f}, {0.30f, 0.10f, 0.55f}, {0.55f, 0.78f, 1.00f}, {0.10f, 0.30f, 0.60f}},
+    {"极光", {0.01f, 0.05f, 0.06f}, 1.f, {0.04f, 0.40f, 0.34f}, {0.10f, 0.18f, 0.45f}, {0.40f, 1.00f, 0.72f}, {0.08f, 0.40f, 0.32f}},
+    {"石墨", {0.05f, 0.05f, 0.06f}, 0.5f, {0.10f, 0.10f, 0.12f}, {0.09f, 0.09f, 0.11f}, {0.40f, 0.42f, 0.48f}, {0.08f, 0.08f, 0.09f}},
+    {"白昼", {0.50f, 0.62f, 0.80f}, 2.f, {0.30f, 0.40f, 0.50f}, {0.40f, 0.35f, 0.50f}, {0.60f, 0.60f, 0.62f}, {0.20f, 0.24f, 0.28f}},
 };
 
 uint32_t style_pixel(const Style &st, float u, float v) {
@@ -2365,7 +2365,7 @@ void open_url(const std::string &label, const std::string &url) {
     if (lower(url).rfind("steam:", 0) == 0) {
         const std::string steam = existing_path(std::string(C_DRIVE) + "/Program Files (x86)/Steam/steam.exe");
         if (!is_file(steam)) {
-            show_message(label, "Steam is not installed (C:\\Program Files (x86)\\Steam\\steam.exe).");
+            show_message(label, "未安装 Steam（C:\\Program Files (x86)\\Steam\\steam.exe）。");
             return;
         }
         args = {steam, url};

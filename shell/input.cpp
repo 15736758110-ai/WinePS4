@@ -264,7 +264,7 @@ std::string input_buttons_name(uint32_t buttons) {
     for (const auto &[bit, name] : NAMES)
         if (buttons & bit)
             s += (s.empty() ? "" : " + ") + std::string(name);
-    return s.empty() ? std::string("none") : s;
+    return s.empty() ? std::string("无") : s;
 }
 
 bool input_combo_taken(uint32_t buttons, std::string &reason) {
