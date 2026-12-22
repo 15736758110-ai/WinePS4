@@ -5995,7 +5995,7 @@ void draw_hex(Canvas &c, Window &w) {
     c.fill_rect(w.x + 1, bottom, w.w - 2, 1, BORDER);
     const int b = h.byte(h.cursor);
     char status[160];
-    std::snprintf(status, sizeof status, "Offset 0x%llX (%lld)    Byte 0x%02X = %d%s", h.cursor, h.cursor, std::max(0, b), std::max(0, b),
+    std::snprintf(status, sizeof status, "偏移 0x%llX（%lld）    字节 0x%02X = %d%s", h.cursor, h.cursor, std::max(0, b), std::max(0, b),
                   h.ascii ? "    输入：文本" : "    输入：十六进制数字");
     c.text(w.x + 16, bottom + 19, status, 13, TEXT2);
     const std::string right = size_text(h.size) + (h.edits.empty() ? std::string() : "    " + std::to_string(h.edits.size()) + " 字节已改");
@@ -6130,7 +6130,7 @@ void start_address(Window &w) {
         return;
     }
     text_request = TextRequest{TextFor::Address, std::string(), w.id};
-    if (!keyboard_open("Go to (C:\\users\\ps4, /data, ...)", w.path.empty() ? std::string() : shown_path(w.path)))
+    if (!keyboard_open("转到（C:\\users\\ps4、/data …）", w.path.empty() ? std::string() : shown_path(w.path)))
         text_request = TextRequest{};
 }
 
@@ -7224,7 +7224,7 @@ void click(const std::string &key, bool twice, float px, float py) {
             ps4_end_programs();
             const int r = sceSystemServiceLoadExec("/app0/eboot.bin", nullptr);
             char text[120];
-            std::snprintf(text, sizeof text, "WinePS4 could not restart itself (%08x).", static_cast<unsigned>(r));
+            std::snprintf(text, sizeof text, "WinePS4 无法重启自身（%08x）。", static_cast<unsigned>(r));
             show_message("重启 WinePS4", text);
         } else {
             ps4_boot_trace("shell：退出到 PS4 菜单");
@@ -7933,7 +7933,7 @@ void draw_settings(Canvas &c, Window &w) {
             c.text_centered(cr.x + cr.w / 2, cr.y + 26, "自定义颜色…", 15, TEXT);
             if (background.kind == BgKind::Color) {
                 char hex[24];
-                std::snprintf(hex, sizeof hex, "Now: #%06X", background.color & 0xffffff);
+                std::snprintf(hex, sizeof hex, "当前：#%06X", background.color & 0xffffff);
                 c.fill_round_rect(cr.x + cr.w + 24, cr.y + 4, 32, 32, 6, rgb(background.color & 0xffffff));
                 c.text(cr.x + cr.w + 68, cr.y + 26, hex, 15, TEXT2);
             }
@@ -8096,7 +8096,7 @@ void draw_system_page(Canvas &c, const Window &w) {
     const char *const lines[] = {
         "WinePS4 " WINEPS4_VERSION "：在 PS4 上运行 Windows 程序。Wine 11.0（64 位与 32 位），wineserver 内置在应用中，",
         "每个程序各自独立进程，Windows 内存放在 PS4 直接内存中。",
-        "Wine (LGPL 2.1), FFmpeg (LGPL 2.1), stb (public domain), Roboto (SIL OFL), Mozilla's root certificates (MPL 2.0).",
+        "使用的开源组件：Wine（LGPL 2.1）、FFmpeg（LGPL 2.1）、stb（公有领域）、Roboto 字体（SIL OFL）、Mozilla 根证书（MPL 2.0）。",
         "数据目录：/data/WinePS4（Windows C: 盘为 /data/WinePS4/prefix/drive_c）。",
     };
     for (const char *line : lines) {
@@ -9240,7 +9240,7 @@ void quick_pick(const QuickItem &it, double t) {
         ps4_end_programs();
         const int r = sceSystemServiceLoadExec("/app0/eboot.bin", nullptr);
         char text[120];
-        std::snprintf(text, sizeof text, "WinePS4 could not restart itself (%08x).", static_cast<unsigned>(r));
+        std::snprintf(text, sizeof text, "WinePS4 无法重启自身（%08x）。", static_cast<unsigned>(r));
         close_quick();
         show_message("重启 WinePS4", text);
     } else if (a == "exit") {
