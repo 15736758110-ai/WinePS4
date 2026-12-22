@@ -425,7 +425,7 @@ std::vector<SteamProgram> steam_programs(NoSteamResolver resolve, const std::str
         p.exe = in_folder(resolve, folder, exe);
         p.args = o["arguments"];
         p.workdir = o["workingdir"].empty() ? std::string() : in_folder(resolve, folder, o["workingdir"]);
-        p.label = o["description"].empty() ? "Steam's launch option" : "Steam's launch option: " + o["description"];
+        p.label = o["description"].empty() ? "Steam 启动项" : "Steam 启动项：" + o["description"];
         if (!is_file(p.exe))
             continue;
         const int rank = (type == "default" || type.empty() || type == "none") ? 0 : 1;
@@ -449,7 +449,7 @@ NoSteamStart nosteam_prepare(NoSteamResolver resolve, const std::string &appid, 
                              const std::string &manifest, const std::string &exe) {
     NoSteamStart s;
     if (!nosteam_available()) {
-        s.error = "This WinePS4 package has no gbe_fork (/app0/wine/gbe): it was built without scripts/build-gbe.ps1.";
+        s.error = "此 WinePS4 包不含 gbe_fork（/app0/wine/gbe）：构建时未使用 scripts/build-gbe.ps1。";
         return s;
     }
     // the program: the one chosen on its settings page, else Steam's own launch option
@@ -472,8 +472,8 @@ NoSteamStart nosteam_prepare(NoSteamResolver resolve, const std::string &appid, 
     }
     s.program = program.exe;
     if (exe_needs_steam_client(program.exe)) {
-        s.error = base_name(program.exe) + " is wrapped by Steam's own DRM, which asks the Steam client for itself: "
-                  "start this game with Steam.";
+        s.error = base_name(program.exe) + " 带有 Steam 自身的 DRM，需要访问 Steam 客户端才能启动："
+                  "请用 Steam 启动此游戏。";
         return s;
     }
     // the account: the last one signed in on this console's Steam
@@ -494,7 +494,7 @@ NoSteamStart nosteam_prepare(NoSteamResolver resolve, const std::string &appid, 
             }
     }
     if (name.empty())
-        name = "Player";
+        name = "玩家";
     s.account = name;
     // from the game's app manifest: its language, its DLC installed through Steam
     std::string language = "english";
@@ -511,16 +511,16 @@ NoSteamStart nosteam_prepare(NoSteamResolver resolve, const std::string &appid, 
     make_dirs(settings);
     if (!copy_if_changed(std::string(GBE_DIR) + "/x32/steam_api.dll", dir + "/steam_api.dll") ||
         !copy_if_changed(std::string(GBE_DIR) + "/x64/steam_api64.dll", dir + "/steam_api64.dll")) {
-        s.error = "gbe_fork's steam_api could not be copied to " + windows_c_path(dir) + ".";
+        s.error = "无法把 gbe_fork 的 steam_api 复制到 " + windows_c_path(dir) + ".";
         return s;
     }
-    std::string user = "# WinePS4's Library writes this before each start without Steam (Steam's own account)\n[user::general]\n";
+    std::string user = "# 每次无 Steam 启动前由 WinePS4 的资料库写入（使用 Steam 自己的账号）\n[user::general]\n";
     user += ini_line("account_name", name);
     if (!steamid.empty())
         user += ini_line("account_steamid", steamid);
     user += ini_line("language", language);
-    std::string app = "# WinePS4's Library writes this before each start without Steam\n"
-                      "# DLC: only the ones installed through Steam (the app manifest's depots)\n[app::dlcs]\nunlock_all=0\n";
+    std::string app = "# 每次无 Steam 启动前由 WinePS4 的资料库写入\n"
+                      "# DLC：仅包含通过 Steam 安装的部分（应用清单里的 depot）\n[app::dlcs]\nunlock_all=0\n";
     for (const std::string &d : dlcs)
         app += ini_line(d, "DLC " + d);
     // (where the game is: gbe_fork answers GetAppInstallDir with a path relative to its DLL's folder)
@@ -529,7 +529,7 @@ NoSteamStart nosteam_prepare(NoSteamResolver resolve, const std::string &appid, 
         app += "[app::paths]\n" + ini_line(appid, "..\\..\\..\\..\\" + game_w.substr(3));
     if (!write_text(settings + "/steam_appid.txt", appid + "\n") || !write_text(settings + "/configs.user.ini", user) ||
         !write_text(settings + "/configs.app.ini", app)) {
-        s.error = "gbe_fork's settings could not be written in " + windows_c_path(settings) + ".";
+        s.error = "无法把 gbe_fork 的设置写入 " + windows_c_path(settings) + ".";
         return s;
     }
     // what the game's process gets

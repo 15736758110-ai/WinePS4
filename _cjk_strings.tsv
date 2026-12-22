@@ -1,0 +1,2956 @@
+desktop.cpp	8	shell.h
+desktop.cpp	37	../port/include/ps4_display.h
+desktop.cpp	38	exeicon.h
+desktop.cpp	39	fileops.h
+desktop.cpp	40	hwkeyboard.h
+desktop.cpp	41	usbmouse.h
+desktop.cpp	42	input.h
+desktop.cpp	43	keyboard.h
+desktop.cpp	44	gameprofile.h
+desktop.cpp	45	library.h
+desktop.cpp	46	nosteam.h
+desktop.cpp	47	picture.h
+desktop.cpp	48	ps4_canvas.h
+desktop.cpp	49	screen.h
+desktop.cpp	50	winwindows.h
+desktop.cpp	53	00.00
+desktop.cpp	56	C
+desktop.cpp	112	quit
+desktop.cpp	112	restart
+desktop.cpp	112	exit
+desktop.cpp	234	/data/WinePS4
+desktop.cpp	235	/data/WinePS4/env.txt
+desktop.cpp	236	/data/WinePS4/recent.txt
+desktop.cpp	237	/data/WinePS4/prefix/drive_c
+desktop.cpp	278	<name> ended (exit code N)
+desktop.cpp	300	shell: 
+desktop.cpp	357	Ribbon
+desktop.cpp	358	Aurora
+desktop.cpp	359	Graphite
+desktop.cpp	360	Daylight
+desktop.cpp	384	Mountain lake
+desktop.cpp	384	/app0/wallpapers/mountain-lake.jpg
+desktop.cpp	384	Dunes
+desktop.cpp	384	/app0/wallpapers/dunes.jpg
+desktop.cpp	385	Starry night
+desktop.cpp	385	/app0/wallpapers/starry-night.jpg
+desktop.cpp	385	Ocean sunset
+desktop.cpp	385	/app0/wallpapers/ocean-sunset.jpg
+desktop.cpp	386	Forest mist
+desktop.cpp	386	/app0/wallpapers/forest-mist.jpg
+desktop.cpp	401	/data/WinePS4/desktop.ini
+desktop.cpp	444	%06x
+desktop.cpp	445	style:
+desktop.cpp	445	photo:
+desktop.cpp	445	color:
+desktop.cpp	449	w
+desktop.cpp	450	theme=%s\n
+desktop.cpp	450	light
+desktop.cpp	450	dark
+desktop.cpp	451	background=%s\n
+desktop.cpp	452	pointer=%d\n
+desktop.cpp	453	keyboard_by_itself=%d\n
+desktop.cpp	454	stick=%d\n
+desktop.cpp	455	pointer_size=%d\n
+desktop.cpp	456	controller=%s\n
+desktop.cpp	456	pointer
+desktop.cpp	456	programs
+desktop.cpp	456	automatic
+desktop.cpp	460	|
+desktop.cpp	463	controller_declined=%s\n
+desktop.cpp	464	controller_given=%s\n
+desktop.cpp	465	display_area=%s\n
+desktop.cpp	465	auto
+desktop.cpp	466	start_screen=%s\n
+desktop.cpp	466	library
+desktop.cpp	466	desktop
+desktop.cpp	468	quick_menu=0x%x\n
+desktop.cpp	470	quick_menu=off\n
+desktop.cpp	508	r
+desktop.cpp	514	theme=light
+desktop.cpp	516	background=style:
+desktop.cpp	518	background=photo:
+desktop.cpp	520	background=color:
+desktop.cpp	522	pointer=
+desktop.cpp	524	keyboard_by_itself=0
+desktop.cpp	526	stick=
+desktop.cpp	528	pointer_size=
+desktop.cpp	530	controller=pointer
+desktop.cpp	532	controller=programs
+desktop.cpp	534	controller_declined=
+desktop.cpp	534	controller_given=
+desktop.cpp	544	quick_menu=
+desktop.cpp	546	quick_menu=off
+desktop.cpp	549	start=library
+desktop.cpp	549	start_screen=library
+desktop.cpp	551	start_screen=desktop
+desktop.cpp	554	display_area=
+desktop.cpp	555	display_area=auto
+desktop.cpp	984	the Recycle Bin
+desktop.cpp	985	/data/WinePS4/Recycle Bin
+desktop.cpp	989	USER
+desktop.cpp	990	/users/
+desktop.cpp	990	ps4
+desktop.cpp	990	/
+desktop.cpp	994	.txt
+desktop.cpp	994	.ini
+desktop.cpp	994	.cfg
+desktop.cpp	994	.conf
+desktop.cpp	994	.log
+desktop.cpp	994	.xml
+desktop.cpp	994	.json
+desktop.cpp	994	.md
+desktop.cpp	994	.bat
+desktop.cpp	994	.cmd
+desktop.cpp	994	.reg
+desktop.cpp	995	.csv
+desktop.cpp	995	.yml
+desktop.cpp	995	.yaml
+desktop.cpp	995	.lua
+desktop.cpp	995	.py
+desktop.cpp	995	.js
+desktop.cpp	995	.c
+desktop.cpp	995	.h
+desktop.cpp	995	.cpp
+desktop.cpp	995	.hpp
+desktop.cpp	995	.sh
+desktop.cpp	995	.inf
+desktop.cpp	996	.vdf
+desktop.cpp	996	.nfo
+desktop.cpp	996	.htm
+desktop.cpp	996	.html
+desktop.cpp	996	.css
+desktop.cpp	996	.toml
+desktop.cpp	996	.properties
+desktop.cpp	996	.sfo.txt
+desktop.cpp	996	.gitignore
+desktop.cpp	1005	.exe
+desktop.cpp	1005	.msi
+desktop.cpp	1005	.bat
+desktop.cpp	1005	.cmd
+desktop.cpp	1005	.lnk
+desktop.cpp	1009	.mp3
+desktop.cpp	1009	.wav
+desktop.cpp	1009	.ogg
+desktop.cpp	1009	.flac
+desktop.cpp	1009	.at9
+desktop.cpp	1011	.mp4
+desktop.cpp	1011	.mkv
+desktop.cpp	1011	.avi
+desktop.cpp	1011	.webm
+desktop.cpp	1013	.pkg
+desktop.cpp	1013	.zip
+desktop.cpp	1013	.7z
+desktop.cpp	1013	.rar
+desktop.cpp	1022	%.1f TB
+desktop.cpp	1022	%.1f GB
+desktop.cpp	1026	12.3 GB free of 100 GB
+desktop.cpp	1032	 free of 
+desktop.cpp	1038	Desktop
+desktop.cpp	1038	Downloads
+desktop.cpp	1039	Documents
+desktop.cpp	1039	Pictures
+desktop.cpp	1040	Music
+desktop.cpp	1040	Videos
+desktop.cpp	1050	Local Disk (C:)
+desktop.cpp	1051	PS4 (/)
+desktop.cpp	1051	/
+desktop.cpp	1053	/mnt/usb
+desktop.cpp	1055	USB drive 
+desktop.cpp	1058	Data (/data)
+desktop.cpp	1058	/data
+desktop.cpp	1059	Games and apps (/user/app)
+desktop.cpp	1059	/user/app
+desktop.cpp	1060	Saved data (/user/home)
+desktop.cpp	1060	/user/home
+desktop.cpp	1061	Captures (/user/av_contents)
+desktop.cpp	1061	/user/av_contents
+desktop.cpp	1062	System (/system)
+desktop.cpp	1062	/system
+desktop.cpp	1063	WinePS4 (/app0)
+desktop.cpp	1063	/app0
+desktop.cpp	1099	This PS4
+desktop.cpp	1102	Recycle Bin
+desktop.cpp	1108	name in the bin
+desktop.cpp	1108	where it was
+desktop.cpp	1127	.
+desktop.cpp	1127	..
+desktop.cpp	1127	.index
+desktop.cpp	1131	/
+desktop.cpp	1131	/
+desktop.cpp	1131	/
+desktop.cpp	1154	%lld bytes
+desktop.cpp	1156	%lld KB
+desktop.cpp	1158	%.1f MB
+desktop.cpp	1160	%.2f GB
+desktop.cpp	1166	Drive
+desktop.cpp	1167	File folder
+desktop.cpp	1167	System folder
+desktop.cpp	1169	.exe
+desktop.cpp	1170	Application
+desktop.cpp	1171	.msi
+desktop.cpp	1172	Windows Installer
+desktop.cpp	1173	.lnk
+desktop.cpp	1174	Shortcut
+desktop.cpp	1175	.dll
+desktop.cpp	1176	Application extension
+desktop.cpp	1177	.txt
+desktop.cpp	1178	Text Document
+desktop.cpp	1181	File
+desktop.cpp	1185	 File
+desktop.cpp	1194	%d/%m/%Y %H:%M
+desktop.cpp	1221	r
+desktop.cpp	1236	w
+desktop.cpp	1238	%s\n
+desktop.cpp	1244	=
+desktop.cpp	1252	=
+desktop.cpp	1272	on when the key is absent
+desktop.cpp	1277	Hang report
+desktop.cpp	1277	Writes where Wine is stuck to hang.log when a program runs for 20 s and more
+desktop.cpp	1277	WINEPS4_HANG_DUMP
+desktop.cpp	1277	20
+desktop.cpp	1278	Wine debug messages
+desktop.cpp	1278	Exceptions, DLL loading and every stub's message in wine.log (WINEDEBUG=+seh,+loaddll)
+desktop.cpp	1278	WINEDEBUG
+desktop.cpp	1278	+seh,+loaddll
+desktop.cpp	1279	Memory log
+desktop.cpp	1279	Every mapping of WinePS4's memory layer in wine.log (slow)
+desktop.cpp	1279	WINEPS4_VM_LOG
+desktop.cpp	1279	1
+desktop.cpp	1280	File read log
+desktop.cpp	1280	Every 10 s, the files each program asks Wine for most and its reads on them (bytes asked and got, reads at the end of the file) in wine.log; applies to programs started after
+desktop.cpp	1280	WINEPS4_FILE_READ_LOG
+desktop.cpp	1280	1
+desktop.cpp	1281	Budget log
+desktop.cpp	1281	The PS4's budget for the app (open files, threads, memory) in wine.log, what holds files when they run out
+desktop.cpp	1281	WINEPS4_FILES_LOG
+desktop.cpp	1281	0
+desktop.cpp	1282	Keyboard log
+desktop.cpp	1282	How the USB keyboard's presses arrive and where they go, in wine.log (never which keys)
+desktop.cpp	1282	WINEPS4_KEY_LOG
+desktop.cpp	1282	0
+desktop.cpp	1283	Socket option log
+desktop.cpp	1283	The socket options the PS4's kernel refuses a program, each once, in wine.log
+desktop.cpp	1283	WINEPS4_SOCKET_LOG
+desktop.cpp	1283	0
+desktop.cpp	1284	Vulkan log
+desktop.cpp	1284	Programs' swapchains and frames a second (Vulkan, Direct3D through DXVK) in wine.log
+desktop.cpp	1284	WINEPS4_VULKAN_LOG
+desktop.cpp	1284	0
+desktop.cpp	1285	Mouse log
+desktop.cpp	1285	Every second the mouse moved, in wine.log: where it came from, its counts, the largest in one frame
+desktop.cpp	1285	WINEPS4_MOUSE_LOG
+desktop.cpp	1285	1
+desktop.cpp	1286	Audio log
+desktop.cpp	1286	Programs' sound streams in wine.log: their formats, and when one ran dry (the program wrote it late)
+desktop.cpp	1286	WINEPS4_AUDIO_LOG
+desktop.cpp	1286	0
+desktop.cpp	1287	Thread profile
+desktop.cpp	1287	Every 10 s in wine.log: each program's busiest threads, their CPU time and how often they ran, waited for a core, or slept and on what (the kernel's view, no signals); applies when WinePS4 starts again
+desktop.cpp	1287	WINEPS4_THREAD_PROFILE
+desktop.cpp	1287	1
+desktop.cpp	1288	Code profile
+desktop.cpp	1288	Every 10 s in wine.log: where each program's busiest threads run (the code they spend their time in: the program's, a DLL's, Wine's), from the kernel's profiling timer; applies to programs started after
+desktop.cpp	1288	WINEPS4_CODE_PROFILE
+desktop.cpp	1288	1
+desktop.cpp	1289	Syscall profile
+desktop.cpp	1289	Every 10 s in wine.log: the Windows calls each program crossed into Wine's Unix side for most, and how often (each crossing costs a 32-bit program two system calls on the PS4; what the 32-bit fast paths meet themselves isn't counted): what to make faster next; applies to programs started after
+desktop.cpp	1289	WINEPS4_SYSCALL_PROFILE
+desktop.cpp	1289	1
+desktop.cpp	1290	Full-quality sound resampling
+desktop.cpp	1290	Wine's own filter when DirectSound changes a sound's rate (GTA San Andreas' engines): smoother highs, but it took a whole PS4 core; off: straight interpolation; applies to programs started after
+desktop.cpp	1290	WINEPS4_SOUND_FIR
+desktop.cpp	1290	1
+desktop.cpp	1291	Performance log
+desktop.cpp	1291	Every 10 s in wine.log: each process's share of the CPU, the desktop's drawing time, free memory and who holds it
+desktop.cpp	1291	WINEPS4_PERF_LOG
+desktop.cpp	1291	0
+desktop.cpp	1292	Freeze report
+desktop.cpp	1292	When the desktop stands still for 6 s: where each thread of the app is (the kernel's view too), in hang.log
+desktop.cpp	1292	WINEPS4_FREEZE_REPORT
+desktop.cpp	1292	0
+desktop.cpp	1293	Memory guard
+desktop.cpp	1293	When the memory programs share is nearly gone, restarts a launcher's web window (Steam's) instead of the app standing still
+desktop.cpp	1293	WINEPS4_MEMORY_GUARD
+desktop.cpp	1293	0
+desktop.cpp	1294	Crash trace
+desktop.cpp	1294	A program that crashes ends at once with where (its module and calls) in wine.log; off: Wine's debugger comes up, two more of the PS4's 7 processes
+desktop.cpp	1294	WINEPS4_CRASH_TRACE
+desktop.cpp	1294	0
+desktop.cpp	1295	Direct shared memory
+desktop.cpp	1295	Tries programs' shared memory in the PS4's direct memory, not the 1 GiB all programs share (the PS4 refused it in v00.69); applies when WinePS4 starts again
+desktop.cpp	1295	WINEPS4_SECTIONS_DIRECT
+desktop.cpp	1295	1
+desktop.cpp	1296	Threads take turns
+desktop.cpp	1296	Programs' threads get Windows-like time slices (round robin): games' busy waits don't hold a core
+desktop.cpp	1296	WINEPS4_THREADS_RR
+desktop.cpp	1296	0
+desktop.cpp	1297	GPU handover wait
+desktop.cpp	1297	A GPU program started after another one ended waits 5 s and lets the PS4 finish resetting its compositor before it draws (Worms' game and GTA started twice broke the PS4's GPU)
+desktop.cpp	1297	WINEPS4_GPU_WAIT
+desktop.cpp	1297	0
+desktop.cpp	1298	Frames in shared memory
+desktop.cpp	1298	A game's frames go to the desktop through memory both map: copied once, not through the socket (five copies of each 8 MiB frame before v01.10); off: through the socket; applies to programs started after
+desktop.cpp	1298	WINEPS4_FRAMES_SHM
+desktop.cpp	1298	0
+desktop.cpp	1299	Full-screen games shown directly
+desktop.cpp	1299	A full-screen game's frame goes from its memory straight onto the screen (one copy, not three) while nothing of the desktop is over it; off: through its window and the desktop's scene, as before v01.12
+desktop.cpp	1299	WINEPS4_FRAMES_DIRECT
+desktop.cpp	1299	0
+desktop.cpp	1300	Frames sent apart
+desktop.cpp	1300	A game's frames go to the desktop from a thread of their own and it doesn't wait for the desktop (off: in its present, as before v00.85)
+desktop.cpp	1300	WINEPS4_FRAMES_ASYNC
+desktop.cpp	1300	0
+desktop.cpp	1301	USB mouse read directly
+desktop.cpp	1301	The USB mouse's own reports (libSceUsbd) instead of the PS4's mouse library; applies when WinePS4 starts again. Closed other than by Power > Exit: plug the mouse in again for the PS4's menus
+desktop.cpp	1301	WINEPS4_USB_MOUSE
+desktop.cpp	1301	0
+desktop.cpp	1302	Shared code test
+desktop.cpp	1302	Tests whether programs' processes could share one copy of Windows' DLLs: each program, as it starts, maps the same 8 MiB of code from a file and from shared memory, runs it and says in wine.log what it cost its memory; applies when WinePS4 starts again
+desktop.cpp	1302	WINEPS4_CODESHARE_PROBE
+desktop.cpp	1302	1
+desktop.cpp	1303	Fast waits
+desktop.cpp	1303	Windows' events, mutexes and semaphores are kept in shared memory and every program changes and waits on them itself, not through Wine's server (as Proton's ntsync); off: every wait goes through wineserver, as before v01.09; applies when WinePS4 starts again
+desktop.cpp	1303	WINEPS4_FAST_SYNC
+desktop.cpp	1303	0
+desktop.cpp	1304	Fast waits for 32-bit programs
+desktop.cpp	1304	A 32-bit program's (GTA IV's) waits, SetEvent and ReleaseMutex that need no sleeping are done in wow64.dll itself, with no crossing into Wine's Unix side (two kernel calls each); off: every one crosses, as before v01.14; applies to programs started after
+desktop.cpp	1304	WINEPS4_FAST_SYNC_32
+desktop.cpp	1304	0
+desktop.cpp	1305	Fast timer for 32-bit programs
+desktop.cpp	1305	A 32-bit program's QueryPerformanceCounter is read from the CPU's clock in wow64.dll, with no crossing into Wine's Unix side (GTA IV reads it thousands of times a second); off: every read crosses, as before v01.17; needs Fast waits for 32-bit programs; applies to programs started after
+desktop.cpp	1305	WINEPS4_FAST_QPC
+desktop.cpp	1305	0
+desktop.cpp	1306	Fast yields for 32-bit programs
+desktop.cpp	1306	A 32-bit program's Sleep(0) and SwitchToThread go straight to the kernel from wow64.dll, with no crossing; off: as before v01.17; needs Fast waits for 32-bit programs; applies to programs started after
+desktop.cpp	1306	WINEPS4_FAST_YIELD
+desktop.cpp	1306	0
+desktop.cpp	1307	Fast waits: block signals
+desktop.cpp	1307	The older, slower way for fast waits' lock: every lock and unlock blocks the thread's signals (two system calls more each), as v01.09-v01.12; off: Wine's signals that come meanwhile wait until the unlock; applies when WinePS4 starts again
+desktop.cpp	1307	WINEPS4_SYNC_SIGMASK
+desktop.cpp	1307	1
+desktop.cpp	1308	Vulkan call batching
+desktop.cpp	1308	A 32-bit program's drawing calls (DXVK's Direct3D 9-11) go to the GPU's driver in batches, not one crossing each: each crossing costs a 32-bit program two system calls on the PS4; off: one by one, as before v01.06; applies to programs started after
+desktop.cpp	1308	WINEPS4_VK_BATCH
+desktop.cpp	1308	0
+desktop.cpp	1309	Vulkan batch log
+desktop.cpp	1309	Every 10 s in wine.log: how many of a 32-bit program's Vulkan calls went in batches, how many batches, and which calls sent them
+desktop.cpp	1309	WINEPS4_VK_BATCH_LOG
+desktop.cpp	1309	1
+desktop.cpp	1310	Server request profile
+desktop.cpp	1310	Every 10 s in wine.log: how many requests Wine's server (wineserver) handled, how much of a core they took, which requests took the most, how many waits had to wait, and which processes asked; applies when WinePS4 starts again
+desktop.cpp	1310	WINEPS4_SERVER_PROFILE
+desktop.cpp	1310	1
+desktop.cpp	1311	32-bit call test
+desktop.cpp	1311	Measures what a 32-bit program's call into Wine costs (DXVK makes thousands a frame) and whether the PS4 allows the cheaper way Linux uses (an LDT selector), in wine.log as each program starts
+desktop.cpp	1311	WINEPS4_CALL_PROBE
+desktop.cpp	1311	1
+desktop.cpp	1312	Starvation guard
+desktop.cpp	1312	A thread left without a core for a second is raised for a moment; applies when WinePS4 starts again
+desktop.cpp	1312	WINEPS4_GUARD
+desktop.cpp	1312	0
+desktop.cpp	1313	C: drive check
+desktop.cpp	1313	At every start, the C: drive is checked for the Windows files every start needs; when some are missing (deleted over FTP, or lost when the console was switched off), the missing ones are put back from WinePS4's package and nothing you changed is replaced; off: as before v01.32; applies when WinePS4 starts again
+desktop.cpp	1313	WINEPS4_PREFIX_REPAIR
+desktop.cpp	1313	0
+desktop.cpp	1314	GTA IV video memory
+desktop.cpp	1314	GTA IV gets 2048 MB of video memory, not 512 MB: in its process Wine's Windows graphics say 128 MB of video memory, so the game reads the shared memory (as DXVK's own GTA IV rule), and the machine is said to have 4096 MB, half of which that is; off: 512 MB, as before v01.34; applies when GTA IV starts again
+desktop.cpp	1314	WINEPS4_GTA4_VRAM
+desktop.cpp	1314	0
+desktop.cpp	1315	Programs see the PS4's memory
+desktop.cpp	1315	Windows programs are told the machine has the app's memory (about 5 GB), not the 636 MB the PS4's system gives (less than they were told is free: games checking for 1-2 GB of RAM took it); Chromium programs (Steam's web helper) keep 636 MB; off: 636 MB for all, as before v01.36; applies to programs started after
+desktop.cpp	1315	WINEPS4_REAL_RAM
+desktop.cpp	1315	0
+desktop.cpp	1316	Server waits with kqueue
+desktop.cpp	1316	Wine's server (wineserver) is woken with only the descriptors that are ready (the kernel's kqueue), not by checking every open one each time; off: poll() over all of them, as before v01.20; applies when WinePS4 starts again
+desktop.cpp	1316	WINEPS4_SERVER_KQUEUE
+desktop.cpp	1316	0
+desktop.cpp	1317	Folder change watching
+desktop.cpp	1317	A program that waits for changes in a folder (launchers, Java's watch service, editors) is told of them: the PS4 has no inotify, so watched folders are listed again every 25 ms to 2 s and compared; off: such a wait never ends, as before v01.20; applies when WinePS4 starts again
+desktop.cpp	1317	WINEPS4_DIR_POLL
+desktop.cpp	1317	0
+desktop.cpp	1318	Heap: delay frees
+desktop.cpp	1318	For a game that crashes using memory it has just freed: each freed heap block is held back for a while before it can be handed out again (Proton's WINE_HEAP_DELAY_FREE); costs some memory; best set for one game on its own settings page; applies to programs started after
+desktop.cpp	1318	WINE_HEAP_DELAY_FREE
+desktop.cpp	1318	1
+desktop.cpp	1319	Heap: zero new memory
+desktop.cpp	1319	For a game that crashes or glitches reading memory it never set: every heap block it gets is zeroed, as Windows' fresh pages often are (Proton's WINE_HEAP_ZERO_MEMORY); a little slower; best set for one game; applies to programs started after
+desktop.cpp	1319	WINE_HEAP_ZERO_MEMORY
+desktop.cpp	1319	1
+desktop.cpp	1320	Heap: high addresses first
+desktop.cpp	1320	For a game that crashes when its heap sits low in memory: the heap takes address space from the top down (Proton's WINE_HEAP_TOP_DOWN); best set for one game; applies to programs started after
+desktop.cpp	1320	WINE_HEAP_TOP_DOWN
+desktop.cpp	1320	1
+desktop.cpp	1321	Hot files kept open
+desktop.cpp	1321	A file a program reads again and again (a game's archive read a little at a time) stays open in the program, up to 32 such files, so it no longer asks Wine's server for the file before every read; they count in the PS4's open-file budget like any other; off: every read asks, as before v01.25; applies when WinePS4 starts again
+desktop.cpp	1321	WINEPS4_HOT_FILES
+desktop.cpp	1321	0
+desktop.cpp	1322	TLS log
+desktop.cpp	1322	Each HTTPS connection a program makes through Windows' own TLS (WinHTTP, WinINet, Schannel) in wine.log: the program, the server, the protocol and cipher, or why it failed; applies to programs started after
+desktop.cpp	1322	WINEPS4_TLS_LOG
+desktop.cpp	1322	0
+desktop.cpp	1323	Video playback
+desktop.cpp	1323	Games' videos and cutscenes (Media Foundation, DirectShow, Windows Media: MP4, WMV, AVI, MPEG) decoded with FFmpeg; off: no picture or sound in them, as before v01.24; applies to programs started after
+desktop.cpp	1323	WINEPS4_MEDIA
+desktop.cpp	1323	0
+desktop.cpp	1324	Video log
+desktop.cpp	1324	Each video a program opens in wine.log: its streams and formats, the decoders it uses and the frames they gave, and why one failed; applies to programs started after
+desktop.cpp	1324	WINEPS4_MEDIA_LOG
+desktop.cpp	1324	1
+desktop.cpp	1325	Launchers' windows wait during games
+desktop.cpp	1325	A launcher's web window (Steam's, Epic's) that starts again while a game runs waits until the game ends, before it loads anything: it no longer reloads Steam's whole window every 30 s under a game (the memory guard ended it, Steam started it again; the game stuttered each time); Steam's window comes back when the game ends; off: it starts at once, as before v01.27
+desktop.cpp	1325	WINEPS4_WEB_HELPER_WAIT
+desktop.cpp	1325	0
+desktop.cpp	1326	Sound: 80 ms ahead
+desktop.cpp	1326	Every program's sound stream holds at least 80 ms, so a sound thread late by a few milliseconds isn't heard (XAudio2 and XACT games asked for 30 ms: Bully's sound broke up about once a second); off: the buffer each program asks for, as before v01.27; applies to programs started after
+desktop.cpp	1326	WINEPS4_AUDIO_BUFFER_MS
+desktop.cpp	1326	0
+desktop.cpp	1327	Sound: XACT streams read ahead
+desktop.cpp	1327	An XACT game's streamed music and voices (Bully's) have their next second read from the disk ahead by a thread of its own; before, the sound mixer read it itself when it was due and all of the game's sound stopped while the disk was slow (50-70 ms each time); off: as before v01.28; applies to programs started after
+desktop.cpp	1327	WINEPS4_XACT_READ_AHEAD
+desktop.cpp	1327	0
+desktop.cpp	1328	Sound: XACT banks read where they start
+desktop.cpp	1328	An XACT game's streamed sound banks that sit inside a bigger file (Bully keeps its music, speech and ambience that way) have their sound read from where each bank starts; before, it was read from the file's start and other data played as noise (a bug in Wine's XACT); off: as before v01.29; applies to programs started after
+desktop.cpp	1328	WINEPS4_XACT_BANK_OFFSET
+desktop.cpp	1328	0
+desktop.cpp	1532	Type into the program
+desktop.cpp	1532	Type into 
+desktop.cpp	1628	This PS4
+desktop.cpp	1630	Local Disk (C:)
+desktop.cpp	1632	Recycle Bin
+desktop.cpp	1633	/
+desktop.cpp	1634	PS4 (/)
+desktop.cpp	1683	Terminal
+desktop.cpp	1688	Settings
+desktop.cpp	1692	Task Manager
+desktop.cpp	1740	/prefix/dosdevices/
+desktop.cpp	1740	:
+desktop.cpp	1744	Steam.exe
+desktop.cpp	1753	/
+desktop.cpp	1765	/
+desktop.cpp	1776	size:path
+desktop.cpp	1795	:
+desktop.cpp	1809	:
+desktop.cpp	1822	.exe
+desktop.cpp	1822	.dll
+desktop.cpp	1822	.ico
+desktop.cpp	1822	.scr
+desktop.cpp	1823	.cpl
+desktop.cpp	1867	\\/
+desktop.cpp	1876	c:\\windows\\
+desktop.cpp	1904	heavy and slow
+desktop.cpp	1919	WINEPS4_PERF_LOG
+desktop.cpp	1920	0
+desktop.cpp	1934	wineps4: performance: the desktop and wineserver %.0f%%
+desktop.cpp	1937	, %s %.0f%%
+desktop.cpp	1940	 of the app's 7 cores; the desktop drew %d frames (%d quick), %.1f ms each, the longest 
+desktop.cpp	1941	%.0f ms; direct memory %llu MiB free
+desktop.cpp	1945	 (the largest run %llu MiB)
+desktop.cpp	1949	; sections in it %llu MiB (%llu)
+desktop.cpp	1954	, the pool outside the 7 %llu MiB
+desktop.cpp	1961	%s%s %llu+%llu
+desktop.cpp	1961	 (
+desktop.cpp	1961	, 
+desktop.cpp	1965	: their own flexible+shared)
+desktop.cpp	1973	; flexible memory %llu MiB free (the desktop %llu+%llu MiB
+desktop.cpp	1983	, %s %llu+%llu
+desktop.cpp	1986	: flexible+shared)
+desktop.cpp	1990	; the desktop's 
+desktop.cpp	1991	\n
+desktop.cpp	2016	/
+desktop.cpp	2021	.exe
+desktop.cpp	2021	.msi
+desktop.cpp	2021	.bat
+desktop.cpp	2021	.cmd
+desktop.cpp	2021	.lnk
+desktop.cpp	2022	.com
+desktop.cpp	2030	rb
+desktop.cpp	2072	%SystemRoot%\...
+desktop.cpp	2081	C:
+desktop.cpp	2081	Z:
+desktop.cpp	2140	wb
+desktop.cpp	2157	 \t\xef\xbb\xbf
+desktop.cpp	2162	[internetshortcut]
+desktop.cpp	2173	url
+desktop.cpp	2175	iconfile
+desktop.cpp	2188	.lnk
+desktop.cpp	2188	.url
+desktop.cpp	2197	.lnk
+desktop.cpp	2213	Create shortcut on the desktop
+desktop.cpp	2214	(2)
+desktop.cpp	2217	Desktop
+desktop.cpp	2218	.lnk
+desktop.cpp	2220	.lnk
+desktop.cpp	2220	.url
+desktop.cpp	2224	.exe
+desktop.cpp	2224	.msi
+desktop.cpp	2224	.bat
+desktop.cpp	2224	.cmd
+desktop.cpp	2225	.com
+desktop.cpp	2228	/
+desktop.cpp	2230	/
+desktop.cpp	2230	 (
+desktop.cpp	2230	)
+desktop.cpp	2234	rb
+desktop.cpp	2240	wb
+desktop.cpp	2248	Create shortcut
+desktop.cpp	2248	It could not be written to the desktop: 
+desktop.cpp	2252	A shortcut to 
+desktop.cpp	2252	 is on the desktop
+desktop.cpp	2260	WINEPS4_CHROMIUM_ONE_PROCESS
+desktop.cpp	2260	0
+desktop.cpp	2264	chrome.exe
+desktop.cpp	2264	msedge.exe
+desktop.cpp	2264	brave.exe
+desktop.cpp	2264	vivaldi.exe
+desktop.cpp	2264	opera.exe
+desktop.cpp	2264	steamwebhelper.exe
+desktop.cpp	2264	msedgewebview2.exe
+desktop.cpp	2266	libcef.dll
+desktop.cpp	2266	v8_context_snapshot.bin
+desktop.cpp	2266	chrome_100_percent.pak
+desktop.cpp	2267	/
+desktop.cpp	2269	--type=
+desktop.cpp	2269	--single-process
+desktop.cpp	2272	--single-process
+desktop.cpp	2272	--no-sandbox
+desktop.cpp	2272	--in-process-gpu
+desktop.cpp	2272	--disable-gpu
+desktop.cpp	2272	--disable-breakpad
+desktop.cpp	2273	--disable-gpu-shader-disk-cache
+desktop.cpp	2273	--enable-low-end-device-mode
+desktop.cpp	2289	Windows is still being set up: try again in a moment.
+desktop.cpp	2289	It could not start: 
+desktop.cpp	2293	msiexec
+desktop.cpp	2293	cmd.exe
+desktop.cpp	2294	start.exe
+desktop.cpp	2314	.msi
+desktop.cpp	2315	C:\\windows\\system32\\msiexec.exe
+desktop.cpp	2315	/i
+desktop.cpp	2316	.bat
+desktop.cpp	2316	.cmd
+desktop.cpp	2317	C:\\windows\\system32\\cmd.exe
+desktop.cpp	2317	/c
+desktop.cpp	2319	.lnk
+desktop.cpp	2323	.exe
+desktop.cpp	2331	C:\\windows\\system32\\start.exe
+desktop.cpp	2331	/unix
+desktop.cpp	2346	 starts once Windows has started
+desktop.cpp	2354	Starting 
+desktop.cpp	2365	steam:
+desktop.cpp	2366	/Program Files (x86)/Steam/steam.exe
+desktop.cpp	2368	Steam is not installed (C:\\Program Files (x86)\\Steam\\steam.exe).
+desktop.cpp	2373	C:\\windows\\system32\\start.exe
+desktop.cpp	2378	 starts once Windows has started
+desktop.cpp	2386	Starting 
+desktop.cpp	2394	This shortcut names no address.
+desktop.cpp	2495	This PS4
+desktop.cpp	2497	/
+desktop.cpp	2500	C:
+desktop.cpp	2500	\\
+desktop.cpp	2517	Rename 
+desktop.cpp	2519	Rename
+desktop.cpp	2519	The system keyboard did not open.
+desktop.cpp	2532	/
+desktop.cpp	2533	.
+desktop.cpp	2533	..
+desktop.cpp	2534	\\:*?\"<>|
+desktop.cpp	2535	Rename
+desktop.cpp	2535	A file name can't contain any of these characters:  \\ / : * ? \" < > |
+desktop.cpp	2536	A name can't contain / or be . or ..
+desktop.cpp	2539	/
+desktop.cpp	2542	Rename
+desktop.cpp	2554	New folder
+desktop.cpp	2554	New Text Document
+desktop.cpp	2554	.txt
+desktop.cpp	2555	/
+desktop.cpp	2558	New folder
+desktop.cpp	2558	New text document
+desktop.cpp	2569	 items
+desktop.cpp	2570	Cut 
+desktop.cpp	2570	Copied 
+desktop.cpp	2570	: Paste in a folder (Ctrl+V)
+desktop.cpp	2577	Paste
+desktop.cpp	2577	Wait for the copy that is running to finish.
+desktop.cpp	2586	<its name in the bin>\t<where it was>
+desktop.cpp	2590	/.index
+desktop.cpp	2602	/
+desktop.cpp	2609	report
+desktop.cpp	2609	.txt
+desktop.cpp	2626	/
+desktop.cpp	2627	Could not move 
+desktop.cpp	2627	 to the Recycle Bin: 
+desktop.cpp	2630	\t
+desktop.cpp	2644	Where 
+desktop.cpp	2644	 was is not known: drag it to a folder.
+desktop.cpp	2653	/
+desktop.cpp	2656	Could not restore 
+desktop.cpp	2656	: 
+desktop.cpp	2671	Delete 
+desktop.cpp	2671	?
+desktop.cpp	2671	Delete these 
+desktop.cpp	2671	 items?
+desktop.cpp	2672	The folder and everything in it are
+desktop.cpp	2672	It is
+desktop.cpp	2672	They are
+desktop.cpp	2673	 deleted for good: they do not go to the Recycle Bin.
+desktop.cpp	2697	Delete
+desktop.cpp	2699	 items
+desktop.cpp	2699	 moved to the Recycle Bin
+desktop.cpp	2710	Empty Recycle Bin
+desktop.cpp	2710	Wait for the copy that is running to finish.
+desktop.cpp	2723	This PS4
+desktop.cpp	2728	/
+desktop.cpp	2729	Recycle Bin
+desktop.cpp	2732	/
+desktop.cpp	2733	Local Disk (C:)
+desktop.cpp	2737	PS4 (/)
+desktop.cpp	2737	/
+desktop.cpp	2738	/
+desktop.cpp	2744	/
+desktop.cpp	2758	this ps4
+desktop.cpp	2771	Files
+desktop.cpp	2771	WinePS4 can't find '
+desktop.cpp	2771	'. Check the spelling and try again.
+desktop.cpp	2783	/
+desktop.cpp	2825	desktop
+desktop.cpp	2826	Desktop
+desktop.cpp	2827	icon:
+desktop.cpp	2828	icon:
+desktop.cpp	2829	win:
+desktop.cpp	2831	win:
+desktop.cpp	2835	row
+desktop.cpp	2835	check
+desktop.cpp	2836	row
+desktop.cpp	2836	check
+desktop.cpp	2840	nav
+desktop.cpp	2842	nav
+desktop.cpp	2845	crumb
+desktop.cpp	2847	crumb
+desktop.cpp	2859	/
+desktop.cpp	2879	Move
+desktop.cpp	2879	Copy
+desktop.cpp	2879	Wait for the copy that is running to finish.
+desktop.cpp	2889	Move to 
+desktop.cpp	2889	+ Copy to 
+desktop.cpp	2890	Move to the Recycle Bin
+desktop.cpp	2906	d
+desktop.cpp	2906	-
+desktop.cpp	2907	rwxrwxrwx
+desktop.cpp	2920	 items
+desktop.cpp	2921	Location: 
+desktop.cpp	2921	\nSize: 
+desktop.cpp	2921	 (
+desktop.cpp	2922	 bytes)\nContains: 
+desktop.cpp	2922	 items in all
+desktop.cpp	2928	Properties
+desktop.cpp	2928	It can't be read: 
+desktop.cpp	2935	Type: 
+desktop.cpp	2935	\nLocation: 
+desktop.cpp	2939	\nSize: 
+desktop.cpp	2939	 (
+desktop.cpp	2939	 bytes)\nContains: 
+desktop.cpp	2940	 items
+desktop.cpp	2943	\nDrive: 
+desktop.cpp	2945	\nSize: 
+desktop.cpp	2945	 (
+desktop.cpp	2945	 bytes)
+desktop.cpp	2947	\nModified: 
+desktop.cpp	2947	\nAccessed: 
+desktop.cpp	2949	\nPermissions: %s (%o), owner %u, group %u
+desktop.cpp	2952	 properties
+desktop.cpp	2961	rb
+desktop.cpp	2984	Restore it first (right-click it: Restore)
+desktop.cpp	2987	.url
+desktop.cpp	2992	Use 
+desktop.cpp	2992	 as the background?
+desktop.cpp	2992	It fills the desktop. Settings > Personalization has the others.
+desktop.cpp	3007	lib-add
+desktop.cpp	3012	open
+desktop.cpp	3012	open-new
+desktop.cpp	3012	notepad
+desktop.cpp	3012	hex
+desktop.cpp	3012	wallpaper
+desktop.cpp	3012	shortcut
+desktop.cpp	3018	open
+desktop.cpp	3020	shortcut
+desktop.cpp	3022	open-new
+desktop.cpp	3024	notepad
+desktop.cpp	3026	hex
+desktop.cpp	3028	wallpaper
+desktop.cpp	3034	cut
+desktop.cpp	3034	copy
+desktop.cpp	3035	cut
+desktop.cpp	3036	copy-path
+desktop.cpp	3039	\n
+desktop.cpp	3043	Copied its path: paste it into a program (Ctrl+V)
+desktop.cpp	3044	paste
+desktop.cpp	3046	paste-into
+desktop.cpp	3048	rename
+desktop.cpp	3052	delete
+desktop.cpp	3052	delete-now
+desktop.cpp	3053	delete-now
+desktop.cpp	3054	restore
+desktop.cpp	3058	Restore
+desktop.cpp	3059	empty-bin
+desktop.cpp	3061	Empty the Recycle Bin?
+desktop.cpp	3061	Everything in it is deleted for good.
+desktop.cpp	3064	properties
+desktop.cpp	3071	new-folder
+desktop.cpp	3073	new-file
+desktop.cpp	3075	sort
+desktop.cpp	3080	refresh
+desktop.cpp	3082	select-all
+desktop.cpp	3084	select-none
+desktop.cpp	3086	up
+desktop.cpp	3088	back
+desktop.cpp	3090	forward
+desktop.cpp	3108	dfile:
+desktop.cpp	3109	dfile:
+desktop.cpp	3114	Run
+desktop.cpp	3114	Open
+desktop.cpp	3114	dfile-open
+desktop.cpp	3116	Edit in Notepad
+desktop.cpp	3116	dfile-notepad
+desktop.cpp	3117	Open file location
+desktop.cpp	3117	dfile-location
+desktop.cpp	3119	Add to Library
+desktop.cpp	3119	dfile-library
+desktop.cpp	3121	Cut
+desktop.cpp	3121	dfile-cut
+desktop.cpp	3122	Copy
+desktop.cpp	3122	dfile-copy
+desktop.cpp	3123	Rename
+desktop.cpp	3123	dfile-rename
+desktop.cpp	3124	Delete
+desktop.cpp	3124	dfile-delete
+desktop.cpp	3126	Properties
+desktop.cpp	3126	dfile-properties
+desktop.cpp	3127	desktop
+desktop.cpp	3127	icon:
+desktop.cpp	3128	desktop
+desktop.cpp	3129	Open
+desktop.cpp	3129	icon-open
+desktop.cpp	3130	Open Files
+desktop.cpp	3130	files
+desktop.cpp	3131	Open Terminal
+desktop.cpp	3131	terminal
+desktop.cpp	3132	Settings
+desktop.cpp	3132	settings
+desktop.cpp	3134	Paste
+desktop.cpp	3134	paste-desktop
+desktop.cpp	3135	Refresh
+desktop.cpp	3135	refresh-all
+desktop.cpp	3136	taskbar:
+desktop.cpp	3137	taskbar:
+desktop.cpp	3139	Files
+desktop.cpp	3139	files
+desktop.cpp	3140	Terminal
+desktop.cpp	3140	terminal
+desktop.cpp	3141	Settings
+desktop.cpp	3141	settings
+desktop.cpp	3142	Task Manager
+desktop.cpp	3142	taskmgr
+desktop.cpp	3144	Restart WinePS4
+desktop.cpp	3144	restart
+desktop.cpp	3145	Exit to the PS4 menu
+desktop.cpp	3145	exit
+desktop.cpp	3147	files
+desktop.cpp	3147	terminal
+desktop.cpp	3147	settings
+desktop.cpp	3148	New Files window
+desktop.cpp	3148	Terminal
+desktop.cpp	3148	Settings
+desktop.cpp	3151	Close window
+desktop.cpp	3151	close-kind
+desktop.cpp	3153	edtask:
+desktop.cpp	3154	Close window
+desktop.cpp	3154	edtask-close
+desktop.cpp	3155	wtask:
+desktop.cpp	3156	Close window
+desktop.cpp	3156	wtask-close
+desktop.cpp	3157	Paste text
+desktop.cpp	3157	wtask-paste
+desktop.cpp	3158	Create shortcut on the desktop
+desktop.cpp	3158	wtask-shortcut
+desktop.cpp	3160	End task
+desktop.cpp	3160	wtask-end
+desktop.cpp	3161	Task Manager
+desktop.cpp	3161	taskmgr
+desktop.cpp	3162	lib
+desktop.cpp	3164	tests
+desktop.cpp	3165	Wine test (64-bit)
+desktop.cpp	3165	test:4
+desktop.cpp	3166	32-bit test
+desktop.cpp	3166	test:6
+desktop.cpp	3167	Window test
+desktop.cpp	3167	test:7
+desktop.cpp	3168	HTTPS test
+desktop.cpp	3168	test:12
+desktop.cpp	3169	Video test
+desktop.cpp	3169	test:13
+desktop.cpp	3170	taskbar
+desktop.cpp	3171	Task Manager
+desktop.cpp	3171	taskmgr
+desktop.cpp	3172	Settings
+desktop.cpp	3172	settings
+desktop.cpp	3173	win:
+desktop.cpp	3174	win:
+desktop.cpp	3179	row
+desktop.cpp	3179	check
+desktop.cpp	3180	title
+desktop.cpp	3180	cap
+desktop.cpp	3180	edge
+desktop.cpp	3181	Restore
+desktop.cpp	3181	restore
+desktop.cpp	3182	Minimize
+desktop.cpp	3182	minimize
+desktop.cpp	3183	Maximize
+desktop.cpp	3183	maximize
+desktop.cpp	3185	Close
+desktop.cpp	3185	close
+desktop.cpp	3186	menunew
+desktop.cpp	3187	Folder
+desktop.cpp	3187	new-folder
+desktop.cpp	3188	Text document
+desktop.cpp	3188	new-file
+desktop.cpp	3189	menusort
+desktop.cpp	3190	Name
+desktop.cpp	3190	Date modified
+desktop.cpp	3190	Type
+desktop.cpp	3190	Size
+desktop.cpp	3192	\xe2\x86\x93 
+desktop.cpp	3192	\xe2\x86\x91 
+desktop.cpp	3192	    
+desktop.cpp	3193	sort
+desktop.cpp	3195	row
+desktop.cpp	3195	check
+desktop.cpp	3202	Restore
+desktop.cpp	3202	restore
+desktop.cpp	3204	Cut
+desktop.cpp	3204	cut
+desktop.cpp	3206	Delete for good
+desktop.cpp	3206	delete-now
+desktop.cpp	3209	Run
+desktop.cpp	3209	Open
+desktop.cpp	3209	open
+desktop.cpp	3211	Open in new window
+desktop.cpp	3211	open-new
+desktop.cpp	3213	Edit in Notepad
+desktop.cpp	3213	notepad
+desktop.cpp	3214	Open in Hex editor
+desktop.cpp	3214	hex
+desktop.cpp	3217	Set as desktop background
+desktop.cpp	3217	wallpaper
+desktop.cpp	3218	Desktop
+desktop.cpp	3219	Create shortcut on the desktop
+desktop.cpp	3219	shortcut
+desktop.cpp	3221	Add to Library
+desktop.cpp	3221	lib-add
+desktop.cpp	3225	Cut
+desktop.cpp	3225	cut
+desktop.cpp	3226	Copy
+desktop.cpp	3226	copy
+desktop.cpp	3228	Paste into folder
+desktop.cpp	3228	paste-into
+desktop.cpp	3229	Copy as path
+desktop.cpp	3229	copy-path
+desktop.cpp	3231	Rename
+desktop.cpp	3231	rename
+desktop.cpp	3232	Delete
+desktop.cpp	3232	delete
+desktop.cpp	3233	Delete for good
+desktop.cpp	3233	delete-now
+desktop.cpp	3237	Properties
+desktop.cpp	3237	properties
+desktop.cpp	3240	Name
+desktop.cpp	3240	Date modified
+desktop.cpp	3240	Type
+desktop.cpp	3240	Size
+desktop.cpp	3242	\xe2\x86\x93 
+desktop.cpp	3242	\xe2\x86\x91 
+desktop.cpp	3242	    
+desktop.cpp	3242	Sort by 
+desktop.cpp	3243	sort
+desktop.cpp	3244	Refresh
+desktop.cpp	3244	refresh
+desktop.cpp	3247	Empty Recycle Bin
+desktop.cpp	3247	empty-bin
+desktop.cpp	3250	Paste
+desktop.cpp	3250	paste
+desktop.cpp	3252	New folder
+desktop.cpp	3252	new-folder
+desktop.cpp	3253	New text document
+desktop.cpp	3253	new-file
+desktop.cpp	3255	Select all
+desktop.cpp	3255	select-all
+desktop.cpp	3256	Copy as path
+desktop.cpp	3256	copy-path
+desktop.cpp	3257	Properties
+desktop.cpp	3257	properties
+desktop.cpp	3260	Scroll to the end
+desktop.cpp	3260	terminal-end
+desktop.cpp	3262	Close
+desktop.cpp	3262	close
+desktop.cpp	3264	Undo
+desktop.cpp	3264	note-undo
+desktop.cpp	3266	Cut
+desktop.cpp	3266	note-cut
+desktop.cpp	3267	Copy
+desktop.cpp	3267	note-copy
+desktop.cpp	3268	Paste
+desktop.cpp	3268	note-paste
+desktop.cpp	3269	Type text here
+desktop.cpp	3269	note-type
+desktop.cpp	3271	Select all
+desktop.cpp	3271	note-all
+desktop.cpp	3272	Save
+desktop.cpp	3272	note-save
+desktop.cpp	3274	Go to offset
+desktop.cpp	3274	hex-goto
+desktop.cpp	3275	Write bytes here
+desktop.cpp	3275	hex-bytes
+desktop.cpp	3277	Save
+desktop.cpp	3277	hex-save
+desktop.cpp	3278	Undo all changes
+desktop.cpp	3278	hex-revert
+desktop.cpp	3280	Close
+desktop.cpp	3280	close
+desktop.cpp	3304	win:
+desktop.cpp	3305	win:
+desktop.cpp	3308	test:
+desktop.cpp	3308	test:
+desktop.cpp	3309	files
+desktop.cpp	3310	terminal
+desktop.cpp	3311	settings
+desktop.cpp	3312	refresh-all
+desktop.cpp	3313	paste-desktop
+desktop.cpp	3313	Desktop
+desktop.cpp	3314	dfile-
+desktop.cpp	3315	dfile:
+desktop.cpp	3319	dfile-open
+desktop.cpp	3324	dfile-notepad
+desktop.cpp	3326	dfile-location
+desktop.cpp	3329	dfile-cut
+desktop.cpp	3329	dfile-copy
+desktop.cpp	3330	dfile-cut
+desktop.cpp	3331	dfile-rename
+desktop.cpp	3333	Rename 
+desktop.cpp	3335	dfile-delete
+desktop.cpp	3337	dfile-properties
+desktop.cpp	3339	dfile-library
+desktop.cpp	3343	libm-
+desktop.cpp	3344	restart
+desktop.cpp	3344	/app0/eboot.bin
+desktop.cpp	3345	exit
+desktop.cpp	3345	shell: exit to the PS4 menu
+desktop.cpp	3346	icon-open
+desktop.cpp	3346	icon:
+desktop.cpp	3347	taskmgr
+desktop.cpp	3348	close-kind
+desktop.cpp	3349	taskbar:
+desktop.cpp	3352	edtask-close
+desktop.cpp	3353	edtask:
+desktop.cpp	3354	wtask-close
+desktop.cpp	3354	wtask-end
+desktop.cpp	3354	wtask-paste
+desktop.cpp	3354	wtask-shortcut
+desktop.cpp	3358	wtask-shortcut
+desktop.cpp	3365	Create shortcut
+desktop.cpp	3365	Its program's file was not found.
+desktop.cpp	3368	wtask-close
+desktop.cpp	3370	wtask-paste
+desktop.cpp	3381	restore
+desktop.cpp	3381	row
+desktop.cpp	3381	check
+desktop.cpp	3384	maximize
+desktop.cpp	3385	minimize
+desktop.cpp	3386	close
+desktop.cpp	3387	terminal-end
+desktop.cpp	3388	note-
+desktop.cpp	3388	hex-
+desktop.cpp	3390	row
+desktop.cpp	3390	check
+desktop.cpp	3391	row
+desktop.cpp	3391	check
+desktop.cpp	3432	Files
+desktop.cpp	3432	Terminal
+desktop.cpp	3432	Settings
+desktop.cpp	3433	Task Manager
+desktop.cpp	3433	C: drive
+desktop.cpp	3433	Steam
+desktop.cpp	3434	Library
+desktop.cpp	3434	Wine config
+desktop.cpp	3434	Registry
+desktop.cpp	3435	Tests
+desktop.cpp	3437	Recent programs
+desktop.cpp	3463	This PS4
+desktop.cpp	3463	Recycle Bin
+desktop.cpp	3463	C: drive
+desktop.cpp	3464	Terminal
+desktop.cpp	3464	Library
+desktop.cpp	3480	Desktop
+desktop.cpp	3495	Desktop
+desktop.cpp	3501	/Program Files (x86)/Steam/
+desktop.cpp	3502	steam.exe
+desktop.cpp	3502	Steam.exe
+desktop.cpp	3507	/SteamSetup.exe
+desktop.cpp	3508	/SteamSetup.exe
+desktop.cpp	3510	Steam
+desktop.cpp	3510	Put SteamSetup.exe (from store.steampowered.com) in /data/WinePS4 to install Steam.
+desktop.cpp	3520	/app0/wine/hello.exe
+desktop.cpp	3522	/app0/wine/hello32.exe
+desktop.cpp	3523	/app0/wine/window.exe
+desktop.cpp	3528	/app0/wine/https-test.exe
+desktop.cpp	3529	/app0/wine/mediatest.exe
+desktop.cpp	3532	/windows/system32/winecfg.exe
+desktop.cpp	3533	/windows/regedit.exe
+desktop.cpp	3538	tests
+desktop.cpp	3561	steam.exe
+desktop.cpp	3561	steamwebhelper.exe
+desktop.cpp	3561	epicgameslauncher.exe
+desktop.cpp	3561	galaxyclient.exe
+desktop.cpp	3562	eadesktop.exe
+desktop.cpp	3562	upc.exe
+desktop.cpp	3562	battle.net.exe
+desktop.cpp	3562	explorer.exe
+desktop.cpp	3562	ubisoftconnect.exe
+desktop.cpp	3580	Steam
+desktop.cpp	3580	steam
+desktop.cpp	3581	Add a program
+desktop.cpp	3581	add
+desktop.cpp	3582	Desktop
+desktop.cpp	3582	desktop
+desktop.cpp	3596	add
+desktop.cpp	3631	C:\\Program Files (x86)\\Steam\\steam.exe
+desktop.cpp	3660	WINEPS4_NOSTEAM
+desktop.cpp	3660	0
+desktop.cpp	3666	Start without Steam
+desktop.cpp	3666	Start without Steam is off: Settings > Apps > Steam games without Steam.
+desktop.cpp	3667	This WinePS4 package has no gbe_fork (/app0/wine/gbe).
+desktop.cpp	3671	Windows is still starting: try again in a moment.
+desktop.cpp	3674	exe
+desktop.cpp	3676	Start without Steam: 
+desktop.cpp	3684	Starting 
+desktop.cpp	3684	 without Steam, as 
+desktop.cpp	3708	start
+desktop.cpp	3708	nosteam
+desktop.cpp	3712	steam://rungameid/
+desktop.cpp	3718	.bat
+desktop.cpp	3718	.cmd
+desktop.cpp	3718	.exe
+desktop.cpp	3781	Choose a program, then Square (right-click) on it: Add to Library
+desktop.cpp	3786	Add to Library
+desktop.cpp	3786	Only programs go into the Library (.exe, .lnk, .bat, .cmd).
+desktop.cpp	3795	Added 
+desktop.cpp	3795	 to the Library
+desktop.cpp	3797	Added 
+desktop.cpp	3797	 to the Library (Start > Library)
+desktop.cpp	3806	desktop
+desktop.cpp	3808	add
+desktop.cpp	3810	steam
+desktop.cpp	3858	lib:btn:
+desktop.cpp	3861	lib:tile:
+desktop.cpp	3862	lib
+desktop.cpp	3866	lib:row:
+desktop.cpp	3868	lib:row:
+desktop.cpp	3871	lib:btn:
+desktop.cpp	3872	lib:btn:
+desktop.cpp	3874	lib:tile:
+desktop.cpp	3875	lib:tile:
+desktop.cpp	3883	lib:row:
+desktop.cpp	3884	lib:row:
+desktop.cpp	3890	lib:tile:
+desktop.cpp	3891	lib:tile:
+desktop.cpp	3897	lib:btn:
+desktop.cpp	3898	lib:btn:
+desktop.cpp	3927	WINEPS4_REAL_RAM
+desktop.cpp	3927	WINEPS4_SYSCALL_PROFILE
+desktop.cpp	3927	WINEPS4_HANG_DUMP
+desktop.cpp	3927	WINEDEBUG
+desktop.cpp	3927	WINEPS4_VM_LOG
+desktop.cpp	3927	WINEPS4_FILE_READ_LOG
+desktop.cpp	3927	WINEPS4_SOCKET_LOG
+desktop.cpp	3928	WINEPS4_VULKAN_LOG
+desktop.cpp	3928	WINEPS4_AUDIO_LOG
+desktop.cpp	3928	WINEPS4_CODE_PROFILE
+desktop.cpp	3928	WINEPS4_SOUND_FIR
+desktop.cpp	3929	WINEPS4_CRASH_TRACE
+desktop.cpp	3929	WINEPS4_THREADS_RR
+desktop.cpp	3929	WINEPS4_GPU_WAIT
+desktop.cpp	3929	WINEPS4_FRAMES_SHM
+desktop.cpp	3930	WINEPS4_FRAMES_DIRECT
+desktop.cpp	3930	WINEPS4_FRAMES_ASYNC
+desktop.cpp	3930	WINEPS4_FAST_SYNC_32
+desktop.cpp	3930	WINEPS4_FAST_QPC
+desktop.cpp	3931	WINEPS4_FAST_YIELD
+desktop.cpp	3931	WINEPS4_VK_BATCH
+desktop.cpp	3931	WINEPS4_VK_BATCH_LOG
+desktop.cpp	3931	WINEPS4_CALL_PROBE
+desktop.cpp	3932	WINEPS4_MEDIA
+desktop.cpp	3932	WINEPS4_MEDIA_LOG
+desktop.cpp	3932	WINEPS4_AUDIO_BUFFER_MS
+desktop.cpp	3932	WINEPS4_XACT_READ_AHEAD
+desktop.cpp	3932	WINEPS4_XACT_BANK_OFFSET
+desktop.cpp	3933	WINE_HEAP_DELAY_FREE
+desktop.cpp	3933	WINE_HEAP_ZERO_MEMORY
+desktop.cpp	3934	WINE_HEAP_TOP_DOWN
+desktop.cpp	3936	fixme-manipulation,fixme-dwmapi,fixme-appbar,fixme-media,fixme-bcrypt
+desktop.cpp	3940	Default
+desktop.cpp	3940	Windows 11
+desktop.cpp	3940	win11
+desktop.cpp	3940	Windows 10
+desktop.cpp	3940	win10
+desktop.cpp	3940	Windows 8.1
+desktop.cpp	3940	win81
+desktop.cpp	3941	Windows 8
+desktop.cpp	3941	win8
+desktop.cpp	3941	Windows 7
+desktop.cpp	3941	win7
+desktop.cpp	3941	Windows Vista
+desktop.cpp	3941	vista
+desktop.cpp	3941	Windows XP
+desktop.cpp	3941	winxp
+desktop.cpp	3942	Default
+desktop.cpp	3942	Off
+desktop.cpp	3942	Frames per second
+desktop.cpp	3942	fps
+desktop.cpp	3942	Frames and frame times
+desktop.cpp	3942	fps,frametimes
+desktop.cpp	3943	Frames, times, GPU load
+desktop.cpp	3943	fps,frametimes,gpuload
+desktop.cpp	3943	Everything
+desktop.cpp	3943	full
+desktop.cpp	3944	20
+desktop.cpp	3944	25
+desktop.cpp	3944	30
+desktop.cpp	3944	40
+desktop.cpp	3944	45
+desktop.cpp	3944	50
+desktop.cpp	3944	60
+desktop.cpp	3945	2
+desktop.cpp	3945	4
+desktop.cpp	3945	8
+desktop.cpp	3945	16
+desktop.cpp	3947	d3d9.maxFrameRate
+desktop.cpp	3947	dxgi.maxFrameRate
+desktop.cpp	3947	d3d9.presentInterval
+desktop.cpp	3947	dxgi.syncInterval
+desktop.cpp	3948	d3d9.samplerAnisotropy
+desktop.cpp	3948	d3d11.samplerAnisotropy
+desktop.cpp	3949	WINEPS4_WINVER
+desktop.cpp	3949	WINEPS4_CPU_COUNT
+desktop.cpp	3949	WINEPS4_DXVK
+desktop.cpp	3949	DXVK_HUD
+desktop.cpp	3952	Default
+desktop.cpp	3953	The game's own, then Wine's
+desktop.cpp	3953	n,b
+desktop.cpp	3954	The game's own only
+desktop.cpp	3954	n
+desktop.cpp	3955	Wine's own
+desktop.cpp	3955	b
+desktop.cpp	3956	Wine's, then the game's
+desktop.cpp	3956	b,n
+desktop.cpp	3957	Off (not loaded)
+desktop.cpp	3957	d
+desktop.cpp	3958	/app0/wine/lib/wine/i386-windows
+desktop.cpp	3958	/app0/wine/lib/wine/x86_64-windows
+desktop.cpp	3972	.dll
+desktop.cpp	3975	/
+desktop.cpp	3993	Profilers and logs off
+desktop.cpp	3996	WINEDEBUG
+desktop.cpp	3996	WINEPS4_VM_LOG
+desktop.cpp	3996	WINEPS4_FILE_READ_LOG
+desktop.cpp	3996	WINEPS4_MOUSE_LOG
+desktop.cpp	3997	WINEPS4_THREAD_PROFILE
+desktop.cpp	3997	WINEPS4_CODE_PROFILE
+desktop.cpp	3997	WINEPS4_SYSCALL_PROFILE
+desktop.cpp	3998	WINEPS4_SERVER_PROFILE
+desktop.cpp	3998	WINEPS4_VK_BATCH_LOG
+desktop.cpp	3998	WINEPS4_CODESHARE_PROBE
+desktop.cpp	3999	WINEPS4_CALL_PROBE
+desktop.cpp	4009	WINEPS4_PROGRAM_CORES
+desktop.cpp	4010	WINEPS4_PROGRAM_CORES
+desktop.cpp	4011	 profiler or log turned off
+desktop.cpp	4011	 profilers and logs turned off
+desktop.cpp	4012	: from the next program started
+desktop.cpp	4013	No profiler or log was on
+desktop.cpp	4058	Steam
+desktop.cpp	4059	Without Steam needs gbe_fork in the package
+desktop.cpp	4060	WINEPS4_NOSTEAM
+desktop.cpp	4060	0
+desktop.cpp	4060	Without Steam is off: Settings > Apps
+desktop.cpp	4061	Without Steam: no Steam client running (less memory, two of the PS4's 7 processes free)
+desktop.cpp	4062	start
+desktop.cpp	4062	Cross starts it
+desktop.cpp	4062	With Steam
+desktop.cpp	4062	Without Steam
+desktop.cpp	4062	start
+desktop.cpp	4062	nosteam
+desktop.cpp	4066	 
+desktop.cpp	4071	None found
+desktop.cpp	4072	exe
+desktop.cpp	4072	Program without Steam
+desktop.cpp	4073	No program was found in its folder
+desktop.cpp	4073	; the settings below go by its name
+desktop.cpp	4075	go
+desktop.cpp	4075	Start without Steam now
+desktop.cpp	4076	As the account last signed in to Steam here; Steam Cloud's files stay in Steam's folder
+desktop.cpp	4080	Windows
+desktop.cpp	4080	Settings file: 
+desktop.cpp	4080	, read when it starts
+desktop.cpp	4085	WINEPS4_WINVER
+desktop.cpp	4088	winver
+desktop.cpp	4088	Windows version
+desktop.cpp	4088	What Windows' functions tell it (Wine's own default: Windows 10)
+desktop.cpp	4089	Default (the app's)
+desktop.cpp	4091	 core
+desktop.cpp	4091	 cores
+desktop.cpp	4092	cpus
+desktop.cpp	4092	Processor cores it sees
+desktop.cpp	4092	For old games that break with many cores or start a thread for each
+desktop.cpp	4093	WINEPS4_CPU_COUNT
+desktop.cpp	4093	WINEPS4_CPU_COUNT
+desktop.cpp	4094	Direct3D
+desktop.cpp	4094	DXVK's options: given to it as dxvk.conf lines
+desktop.cpp	4095	d3d
+desktop.cpp	4095	Direct3D 8 to 11
+desktop.cpp	4095	DXVK on the PS4's GPU, or Wine's own (no GPU here: for games that draw little)
+desktop.cpp	4096	Default
+desktop.cpp	4096	DXVK
+desktop.cpp	4096	Wine's own
+desktop.cpp	4096	WINEPS4_DXVK
+desktop.cpp	4096	WINEPS4_DXVK
+desktop.cpp	4096	0
+desktop.cpp	4101	DXVK_HUD
+desktop.cpp	4101	DXVK_HUD
+desktop.cpp	4104	hud
+desktop.cpp	4104	Frame counter
+desktop.cpp	4104	DXVK's, in the corner (Settings > Apps has it 
+desktop.cpp	4104	DXVK_HUD
+desktop.cpp	4104	off
+desktop.cpp	4104	on
+desktop.cpp	4104	 for all)
+desktop.cpp	4106	Off
+desktop.cpp	4109	 a second
+desktop.cpp	4110	d3d9.maxFrameRate
+desktop.cpp	4110	dxgi.maxFrameRate
+desktop.cpp	4113	cap
+desktop.cpp	4113	Frame rate cap
+desktop.cpp	4113	Frames drawn a second at most: a steadier game, a cooler PS4
+desktop.cpp	4114	d3d9.presentInterval
+desktop.cpp	4114	dxgi.syncInterval
+desktop.cpp	4114	d3d9.presentInterval
+desktop.cpp	4115	vsync
+desktop.cpp	4115	Vertical sync
+desktop.cpp	4115	Each frame waits for the screen's refresh (no tearing)
+desktop.cpp	4115	Default
+desktop.cpp	4115	On
+desktop.cpp	4115	Off
+desktop.cpp	4116	0
+desktop.cpp	4117	Default
+desktop.cpp	4120	x
+desktop.cpp	4121	d3d9.samplerAnisotropy
+desktop.cpp	4121	d3d11.samplerAnisotropy
+desktop.cpp	4124	aniso
+desktop.cpp	4124	Anisotropic filtering
+desktop.cpp	4124	Sharper textures at an angle (a little more GPU work)
+desktop.cpp	4127	dxvk:
+desktop.cpp	4127	A dxvk.conf line of yours (Square: take it away)
+desktop.cpp	4128	add-dxvk
+desktop.cpp	4128	Add a dxvk.conf line
+desktop.cpp	4128	Any of DXVK's options, written as in dxvk.conf: d3d9.deferSurfaceCreation = True
+desktop.cpp	4130	DLL overrides
+desktop.cpp	4130	Its own copy of a DLL (native) or Wine's (builtin), as Wine config's Libraries tab; for every program: Start > Wine config
+desktop.cpp	4150	dll:
+desktop.cpp	4150	.dll
+desktop.cpp	4151	Next to the game, and Wine has its own: Default loads Wine's
+desktop.cpp	4151	Added by you (Default takes it away)
+desktop.cpp	4153	add-dll
+desktop.cpp	4153	Add a DLL override
+desktop.cpp	4153	Its name, e.g. dinput8 or xinput1_3 (the game's own, then Wine's), or name=mode, e.g. d3d9=b
+desktop.cpp	4154	Switches
+desktop.cpp	4154	Settings > Diagnostics' switches, for this game's process only
+desktop.cpp	4161	t:
+desktop.cpp	4161	Default (
+desktop.cpp	4161	on)
+desktop.cpp	4161	off)
+desktop.cpp	4161	On
+desktop.cpp	4161	Off
+desktop.cpp	4163	Environment variables
+desktop.cpp	4163	For this game's process and the programs it starts
+desktop.cpp	4166	env:
+desktop.cpp	4166	=
+desktop.cpp	4167	Taken away for it (Square: take this line away)
+desktop.cpp	4167	A variable of yours (Square: take it away)
+desktop.cpp	4168	add-env
+desktop.cpp	4168	Add a variable
+desktop.cpp	4168	NAME=value, e.g. DXVK_ASYNC=1 or WINEDLLOVERRIDES=dinput8=n,b
+desktop.cpp	4169	reset
+desktop.cpp	4169	Remove this game's settings
+desktop.cpp	4169	Everything on this page back to its default (its settings file deleted)
+desktop.cpp	4214	exe
+desktop.cpp	4218	.lnk
+desktop.cpp	4237	Could not save 
+desktop.cpp	4239	Saved: from the next time 
+desktop.cpp	4239	 starts
+desktop.cpp	4249	start
+desktop.cpp	4250	start
+desktop.cpp	4250	nosteam
+desktop.cpp	4251	Cross starts 
+desktop.cpp	4251	 without Steam
+desktop.cpp	4251	Cross starts 
+desktop.cpp	4251	 with Steam
+desktop.cpp	4254	exe
+desktop.cpp	4258	exe
+desktop.cpp	4261	Without Steam: 
+desktop.cpp	4264	winver
+desktop.cpp	4266	WINEPS4_WINVER
+desktop.cpp	4268	WINEPS4_WINVER
+desktop.cpp	4269	cpus
+desktop.cpp	4271	WINEPS4_CPU_COUNT
+desktop.cpp	4273	WINEPS4_CPU_COUNT
+desktop.cpp	4274	d3d
+desktop.cpp	4276	WINEPS4_DXVK
+desktop.cpp	4278	WINEPS4_DXVK
+desktop.cpp	4278	0
+desktop.cpp	4279	hud
+desktop.cpp	4281	DXVK_HUD
+desktop.cpp	4283	DXVK_HUD
+desktop.cpp	4284	cap
+desktop.cpp	4285	d3d9.maxFrameRate
+desktop.cpp	4286	dxgi.maxFrameRate
+desktop.cpp	4287	vsync
+desktop.cpp	4288	1
+desktop.cpp	4288	0
+desktop.cpp	4289	d3d9.presentInterval
+desktop.cpp	4290	dxgi.syncInterval
+desktop.cpp	4291	aniso
+desktop.cpp	4292	d3d9.samplerAnisotropy
+desktop.cpp	4293	d3d11.samplerAnisotropy
+desktop.cpp	4294	t:
+desktop.cpp	4304	WINEDEBUG
+desktop.cpp	4305	dll:
+desktop.cpp	4318	Add a DLL override
+desktop.cpp	4328	n,b
+desktop.cpp	4330	d
+desktop.cpp	4330	name=
+desktop.cpp	4336	Add a DLL override
+desktop.cpp	4336	Write the DLL's name, e.g. dinput8, or name=mode with Wine's letters: n,b (the game's own, 
+desktop.cpp	4337	then Wine's), n, b, b,n or d (not loaded).
+desktop.cpp	4346	.dll
+desktop.cpp	4346	 for 
+desktop.cpp	4346	: 
+desktop.cpp	4364	Add a dxvk.conf line
+desktop.cpp	4364	Add a variable
+desktop.cpp	4365	Write it as option = value, e.g. d3d9.deferSurfaceCreation = True.
+desktop.cpp	4365	Write it as NAME=value, e.g. DXVK_ASYNC=1.
+desktop.cpp	4387	go
+desktop.cpp	4393	add-dll
+desktop.cpp	4395	DLL for 
+desktop.cpp	4395	 (dinput8, or name=mode: n,b / n / b / b,n / d)
+desktop.cpp	4397	add-env
+desktop.cpp	4397	add-dxvk
+desktop.cpp	4398	add-dxvk
+desktop.cpp	4400	dxvk.conf line for 
+desktop.cpp	4400	 (option = value)
+desktop.cpp	4401	Variable for 
+desktop.cpp	4401	 (NAME=value)
+desktop.cpp	4403	reset
+desktop.cpp	4409	start
+desktop.cpp	4410	exe
+desktop.cpp	4414	's settings are back to their defaults
+desktop.cpp	4459	lib
+desktop.cpp	4466	lib:row:
+desktop.cpp	4468	lib
+desktop.cpp	4525	Game settings
+desktop.cpp	4526	   |   
+desktop.cpp	4532	Nothing to set for it.
+desktop.cpp	4578	Remove
+desktop.cpp	4597	Next
+desktop.cpp	4597	Select
+desktop.cpp	4599	Left / Right  Choose
+desktop.cpp	4600	Default
+desktop.cpp	4600	Remove
+desktop.cpp	4601	Back
+desktop.cpp	4606	lib:tile:
+desktop.cpp	4606	lib:tile:
+desktop.cpp	4611	Play
+desktop.cpp	4611	libm-play
+desktop.cpp	4613	Start with Steam
+desktop.cpp	4613	libm-steam
+desktop.cpp	4614	Start without Steam
+desktop.cpp	4614	libm-nosteam
+desktop.cpp	4617	Game settings
+desktop.cpp	4617	libm-settings
+desktop.cpp	4617	.bat
+desktop.cpp	4617	.cmd
+desktop.cpp	4618	Open file location
+desktop.cpp	4618	libm-folder
+desktop.cpp	4619	Rename
+desktop.cpp	4619	libm-rename
+desktop.cpp	4620	Cover picture
+desktop.cpp	4620	libm-cover
+desktop.cpp	4621	Remove from Library
+desktop.cpp	4621	libm-remove
+desktop.cpp	4624	Add a program
+desktop.cpp	4624	libm-add
+desktop.cpp	4626	Show removed items (
+desktop.cpp	4626	)
+desktop.cpp	4626	libm-unhide
+desktop.cpp	4627	Read the list again
+desktop.cpp	4627	libm-refresh
+desktop.cpp	4628	Desktop
+desktop.cpp	4628	libm-desktop
+desktop.cpp	4637	lib
+desktop.cpp	4640	lib:tile:
+desktop.cpp	4649	lib:tile:
+desktop.cpp	4649	lib:tile:
+desktop.cpp	4652	libm-play
+desktop.cpp	4654	libm-steam
+desktop.cpp	4654	libm-nosteam
+desktop.cpp	4655	libm-steam
+desktop.cpp	4656	libm-settings
+desktop.cpp	4658	libm-folder
+desktop.cpp	4662	libm-rename
+desktop.cpp	4664	Name in the Library (empty: its own)
+desktop.cpp	4666	libm-cover
+desktop.cpp	4668	Put a picture (JPEG or PNG; 2:3, like 600 x 900) in\n
+desktop.cpp	4668	 named\n
+desktop.cpp	4669	   
+desktop.cpp	4669	.jpg\n
+desktop.cpp	4670	   
+desktop.cpp	4670	.jpg\n
+desktop.cpp	4671	or cover.jpg in its own folder. It shows next time the Library opens.\n
+desktop.cpp	4672	none: its icon on a tile
+desktop.cpp	4673	cover.
+desktop.cpp	4673	yours, 
+desktop.cpp	4674	Steam's own (
+desktop.cpp	4674	)
+desktop.cpp	4675	Its cover now: 
+desktop.cpp	4676	Cover picture for 
+desktop.cpp	4677	libm-remove
+desktop.cpp	4680	 is no longer in the Library (its files stay)
+desktop.cpp	4681	libm-add
+desktop.cpp	4683	libm-unhide
+desktop.cpp	4686	The removed items are back in the Library
+desktop.cpp	4687	libm-refresh
+desktop.cpp	4689	libm-desktop
+desktop.cpp	4830	Library
+desktop.cpp	4834	Windows is starting: what you start now waits for it
+desktop.cpp	4835	Nothing here yet
+desktop.cpp	4836	 Steam game, 
+desktop.cpp	4836	 Steam games, 
+desktop.cpp	4837	 program
+desktop.cpp	4837	 programs
+desktop.cpp	4843	%H:%M
+desktop.cpp	4858	No games or programs here yet
+desktop.cpp	4860	Steam's games show up once installed, programs once you have run them.
+desktop.cpp	4861	To add one: Add a program (above), or in Files: Square on a program > Add to Library.
+desktop.cpp	4884	Select
+desktop.cpp	4884	Play
+desktop.cpp	4885	Options
+desktop.cpp	4886	Desktop
+desktop.cpp	4888	L1 / R1  Page
+desktop.cpp	4907	new
+desktop.cpp	4907	New
+desktop.cpp	4907	cut
+desktop.cpp	4908	copy
+desktop.cpp	4908	paste
+desktop.cpp	4908	rename
+desktop.cpp	4909	delete
+desktop.cpp	4909	sort
+desktop.cpp	4909	Sort
+desktop.cpp	4910	properties
+desktop.cpp	4910	Properties
+desktop.cpp	4911	empty-bin
+desktop.cpp	4911	Empty Recycle Bin
+desktop.cpp	4912	restore
+desktop.cpp	4912	Restore
+desktop.cpp	4912	delete-now
+desktop.cpp	4912	Delete
+desktop.cpp	4913	properties
+desktop.cpp	4913	Properties
+desktop.cpp	4958	System
+desktop.cpp	4958	Bluetooth & devices
+desktop.cpp	4958	Personalization
+desktop.cpp	4958	Apps
+desktop.cpp	4958	Diagnostics
+desktop.cpp	5059	)!@#$%^&*(
+desktop.cpp	5193	    
+desktop.cpp	5227	rb
+desktop.cpp	5240	\xef\xbb\xbf
+desktop.cpp	5242	\r\n
+desktop.cpp	5264	.wineps4-save
+desktop.cpp	5265	wb
+desktop.cpp	5270	\r\n
+desktop.cpp	5270	\n
+desktop.cpp	5287	*
+desktop.cpp	5287	 - Notepad
+desktop.cpp	5306	\n
+desktop.cpp	5307	\n
+desktop.cpp	5385	Notepad
+desktop.cpp	5385	Could not save 
+desktop.cpp	5385	: 
+desktop.cpp	5387	Saved 
+desktop.cpp	5471	\n
+desktop.cpp	5472	\t
+desktop.cpp	5518	*
+desktop.cpp	5518	 - Hex editor
+desktop.cpp	5541	Hex editor
+desktop.cpp	5541	Could not save 
+desktop.cpp	5541	: 
+desktop.cpp	5547	Saved 
+desktop.cpp	5577	0x
+desktop.cpp	5577	0X
+desktop.cpp	5577	abcdefABCDEF
+desktop.cpp	5598	hex-goto
+desktop.cpp	5647	note-save
+desktop.cpp	5647	Save
+desktop.cpp	5647	note-undo
+desktop.cpp	5647	Undo
+desktop.cpp	5648	note-cut
+desktop.cpp	5648	note-copy
+desktop.cpp	5649	note-paste
+desktop.cpp	5649	note-type
+desktop.cpp	5649	Type text
+desktop.cpp	5650	note-find
+desktop.cpp	5650	Find
+desktop.cpp	5650	note-hex
+desktop.cpp	5650	Hex view
+desktop.cpp	5651	hex-save
+desktop.cpp	5651	Save
+desktop.cpp	5651	hex-revert
+desktop.cpp	5651	Undo all
+desktop.cpp	5652	hex-goto
+desktop.cpp	5652	Go to offset
+desktop.cpp	5652	hex-bytes
+desktop.cpp	5652	Write bytes
+desktop.cpp	5653	hex-text
+desktop.cpp	5653	Text column
+desktop.cpp	5653	hex-note
+desktop.cpp	5653	Notepad view
+desktop.cpp	5677	Notepad
+desktop.cpp	5677	Could not open 
+desktop.cpp	5677	: 
+desktop.cpp	5688	Hex editor
+desktop.cpp	5688	Could not open 
+desktop.cpp	5688	: 
+desktop.cpp	5707	Save changes to 
+desktop.cpp	5707	?
+desktop.cpp	5707	Your changes are lost if you don't save them.
+desktop.cpp	5718	note-save
+desktop.cpp	5720	note-undo
+desktop.cpp	5726	note-cut
+desktop.cpp	5726	note-copy
+desktop.cpp	5728	note-cut
+desktop.cpp	5730	note-paste
+desktop.cpp	5732	note-all
+desktop.cpp	5734	note-type
+desktop.cpp	5734	note-find
+desktop.cpp	5735	note-find
+desktop.cpp	5737	Find
+desktop.cpp	5737	Type into 
+desktop.cpp	5739	note-hex
+desktop.cpp	5746	hex-save
+desktop.cpp	5748	hex-revert
+desktop.cpp	5750	hex-goto
+desktop.cpp	5750	hex-bytes
+desktop.cpp	5752	0x%llX
+desktop.cpp	5753	hex-goto
+desktop.cpp	5755	Go to offset (0x1F40 hex, 8000 decimal)
+desktop.cpp	5755	Bytes to write at 
+desktop.cpp	5755	 (hex: 4D 5A 90)
+desktop.cpp	5758	hex-text
+desktop.cpp	5760	hex-note
+desktop.cpp	5764	Notepad
+desktop.cpp	5764	It opens files up to 16 MB.
+desktop.cpp	5789	Can't find \"
+desktop.cpp	5789	\"
+desktop.cpp	5797	ed:
+desktop.cpp	5799	text
+desktop.cpp	5801	bytes
+desktop.cpp	5822	ed:
+desktop.cpp	5824	text
+desktop.cpp	5839	bytes
+desktop.cpp	5854	hex-bytes
+desktop.cpp	5864	win:
+desktop.cpp	5864	:ed:
+desktop.cpp	5867	hex-text
+desktop.cpp	5933	Ln 
+desktop.cpp	5933	, Col 
+desktop.cpp	5935	 characters
+desktop.cpp	5936	Windows (CRLF)
+desktop.cpp	5936	Unix (LF)
+desktop.cpp	5936	    UTF-8
+desktop.cpp	5949	Offset
+desktop.cpp	5952	%02X
+desktop.cpp	5955	Text
+desktop.cpp	5967	%010llX
+desktop.cpp	5967	%08llX
+desktop.cpp	5980	%02X
+desktop.cpp	5998	Offset 0x%llX (%lld)    Byte 0x%02X = %d%s
+desktop.cpp	5999	    Typing: text
+desktop.cpp	5999	    Typing: hex digits
+desktop.cpp	6001	    
+desktop.cpp	6001	 bytes changed
+desktop.cpp	6020	Background color
+desktop.cpp	6020	A color is six hex digits, like 1E64C8 (red, green, blue).
+desktop.cpp	6081	cmd:
+desktop.cpp	6082	back
+desktop.cpp	6082	forward
+desktop.cpp	6082	up
+desktop.cpp	6082	refresh
+desktop.cpp	6091	crumb
+desktop.cpp	6092	addr
+desktop.cpp	6095	search
+desktop.cpp	6099	nav
+desktop.cpp	6103	col
+desktop.cpp	6104	col0
+desktop.cpp	6110	check
+desktop.cpp	6110	row
+desktop.cpp	6111	list
+desktop.cpp	6133	Go to (C:\\users\\ps4, /data, ...)
+desktop.cpp	6146	Search 
+desktop.cpp	6152	row
+desktop.cpp	6154	addr
+desktop.cpp	6156	search
+desktop.cpp	6158	cmd:
+desktop.cpp	6160	new
+desktop.cpp	6160	sort
+desktop.cpp	6166	win:
+desktop.cpp	6166	:menu
+desktop.cpp	6171	back
+desktop.cpp	6171	forward
+desktop.cpp	6171	up
+desktop.cpp	6171	refresh
+desktop.cpp	6173	crumb
+desktop.cpp	6175	crumb
+desktop.cpp	6178	addr
+desktop.cpp	6181	search
+desktop.cpp	6184	nav
+desktop.cpp	6186	nav
+desktop.cpp	6189	col
+desktop.cpp	6191	sort
+desktop.cpp	6191	col
+desktop.cpp	6192	check
+desktop.cpp	6193	check
+desktop.cpp	6194	row
+desktop.cpp	6195	row
+desktop.cpp	6217	 items
+desktop.cpp	6221	list
+desktop.cpp	6294	properties
+desktop.cpp	6301	copy
+desktop.cpp	6302	cut
+desktop.cpp	6303	paste
+desktop.cpp	6327	delete-now
+desktop.cpp	6327	delete
+desktop.cpp	6328	rename
+desktop.cpp	6336	win:
+desktop.cpp	6336	:row
+desktop.cpp	6336	:list
+desktop.cpp	6366	dialog
+desktop.cpp	6368	menu
+desktop.cpp	6370	Start or flyout
+desktop.cpp	6373	desktop (no window open)
+desktop.cpp	6375	Files
+desktop.cpp	6376	Terminal
+desktop.cpp	6377	Settings
+desktop.cpp	6378	Task Manager
+desktop.cpp	6379	Notepad
+desktop.cpp	6379	Notepad (no document)
+desktop.cpp	6380	hex editor
+desktop.cpp	6382	window
+desktop.cpp	6387	WINEPS4_KEY_LOG
+desktop.cpp	6387	0
+desktop.cpp	6392	none
+desktop.cpp	6395	untitled
+desktop.cpp	6397	shell: keyboard: %d presses to the desktop's %s, %d to programs (the top one: %s), %d held back 
+desktop.cpp	6398	(the PS4's keyboard up), %d windows switched (Alt+Tab)\n
+desktop.cpp	6399	-
+desktop.cpp	6450	libm-rename
+desktop.cpp	6450	lib:tile:
+desktop.cpp	6454	libm-remove
+desktop.cpp	6454	lib:tile:
+desktop.cpp	6469	dialog:0
+desktop.cpp	6477	menu:
+desktop.cpp	6522	name
+desktop.cpp	6522	text
+desktop.cpp	6522	name
+desktop.cpp	6522	text
+desktop.cpp	6524	\"
+desktop.cpp	6524	\"=
+desktop.cpp	6528	str(2):
+desktop.cpp	6545	/prefix/system.reg
+desktop.cpp	6545	/prefix/user.reg
+desktop.cpp	6546	r
+desktop.cpp	6564	Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall\\\\
+desktop.cpp	6569	\"DisplayName\"=
+desktop.cpp	6569	DisplayName
+desktop.cpp	6570	\"Publisher\"=
+desktop.cpp	6570	Publisher
+desktop.cpp	6571	\"DisplayVersion\"=
+desktop.cpp	6571	DisplayVersion
+desktop.cpp	6572	\"UninstallString\"=
+desktop.cpp	6572	UninstallString
+desktop.cpp	6573	\"DisplayIcon\"=
+desktop.cpp	6573	DisplayIcon
+desktop.cpp	6574	\"SystemComponent\"=dword:00000001
+desktop.cpp	6617	path,index
+desktop.cpp	6625	-0123456789
+desktop.cpp	6637	photo:<path>
+desktop.cpp	6637	style:<n>
+desktop.cpp	6637	browse
+desktop.cpp	6643	photo:
+desktop.cpp	6645	style:
+desktop.cpp	6648	photo:
+desktop.cpp	6648	Your photo
+desktop.cpp	6649	browse
+desktop.cpp	6649	Browse photos
+desktop.cpp	6663	style:
+desktop.cpp	6668	photo:
+desktop.cpp	6684	photo:
+desktop.cpp	6685	style:
+desktop.cpp	6692	page
+desktop.cpp	6696	speed
+desktop.cpp	6698	stick
+desktop.cpp	6702	psize
+desktop.cpp	6705	padmode
+desktop.cpp	6709	padforget
+desktop.cpp	6711	autokb
+desktop.cpp	6715	area
+desktop.cpp	6718	startscreen
+desktop.cpp	6720	removeall
+desktop.cpp	6723	quickbtn
+desktop.cpp	6726	fps
+desktop.cpp	6728	nosteam
+desktop.cpp	6730	profiles
+desktop.cpp	6732	chromium
+desktop.cpp	6734	rules
+desktop.cpp	6736	outside
+desktop.cpp	6738	dxvk
+desktop.cpp	6741	uninstall
+desktop.cpp	6745	theme
+desktop.cpp	6747	bgtab
+desktop.cpp	6753	tile
+desktop.cpp	6757	swatch
+desktop.cpp	6759	customcolor
+desktop.cpp	6763	diagoff
+desktop.cpp	6766	toggle
+desktop.cpp	6821	dialog:
+desktop.cpp	6822	dialog
+desktop.cpp	6828	menu:
+desktop.cpp	6829	menu
+desktop.cpp	6831	outside-menu
+desktop.cpp	6838	power:
+desktop.cpp	6844	pin:
+desktop.cpp	6848	recent:
+desktop.cpp	6850	powerbutton
+desktop.cpp	6851	start
+desktop.cpp	6859	taskbar:
+desktop.cpp	6860	edtask:
+desktop.cpp	6861	wtask:
+desktop.cpp	6862	taskbar
+desktop.cpp	6866	win:
+desktop.cpp	6866	:
+desktop.cpp	6868	edge
+desktop.cpp	6873	cap
+desktop.cpp	6875	title
+desktop.cpp	6896	body
+desktop.cpp	6900	icon:
+desktop.cpp	6903	dfile:
+desktop.cpp	6904	desktop
+desktop.cpp	6912	Background
+desktop.cpp	6912	That picture could not be used: 
+desktop.cpp	6912	.
+desktop.cpp	6916	Background changed
+desktop.cpp	6920	page
+desktop.cpp	6921	page
+desktop.cpp	6923	theme
+desktop.cpp	6924	theme
+desktop.cpp	6926	bgtab
+desktop.cpp	6927	bgtab
+desktop.cpp	6928	tile
+desktop.cpp	6930	tile
+desktop.cpp	6935	browse
+desktop.cpp	6937	Double-click a picture, or right-click it: Set as desktop background
+desktop.cpp	6940	style:
+desktop.cpp	6945	swatch
+desktop.cpp	6948	swatch
+desktop.cpp	6950	customcolor
+desktop.cpp	6952	%06X
+desktop.cpp	6954	Background color (RRGGBB)
+desktop.cpp	6956	diagoff
+desktop.cpp	6958	toggle
+desktop.cpp	6959	toggle
+desktop.cpp	6960	Applies the next time a program starts
+desktop.cpp	6961	speed
+desktop.cpp	6962	speed
+desktop.cpp	6965	stick
+desktop.cpp	6966	stick
+desktop.cpp	6969	psize
+desktop.cpp	6970	psize
+desktop.cpp	6972	padmode
+desktop.cpp	6973	padmode
+desktop.cpp	6976	padforget
+desktop.cpp	6978	padforget
+desktop.cpp	6984	quickbtn
+desktop.cpp	6985	quickbtn
+desktop.cpp	6995	Quick menu: 
+desktop.cpp	6995	No buttons open the quick menu
+desktop.cpp	6998	startscreen
+desktop.cpp	6999	startscreen
+desktop.cpp	7001	WinePS4 starts in the Library (Start > Library, the desktop's Library icon open it too)
+desktop.cpp	7002	WinePS4 starts on the desktop
+desktop.cpp	7003	area
+desktop.cpp	7005	area
+desktop.cpp	7011	removeall
+desktop.cpp	7015	Remove WinePS4's files?
+desktop.cpp	7016	All of /data/WinePS4 is deleted for good: the C: drive,\n
+desktop.cpp	7017	installed programs and games, Steam, settings and logs.\n
+desktop.cpp	7018	WinePS4 closes; its next start sets Windows up again.\n
+desktop.cpp	7019	(Not over FTP: the Z: drive in it links to the whole PS4.)
+desktop.cpp	7020	nosteam
+desktop.cpp	7022	This package has no gbe_fork: built without scripts/build-gbe.ps1
+desktop.cpp	7024	WINEPS4_NOSTEAM
+desktop.cpp	7024	0
+desktop.cpp	7025	WINEPS4_NOSTEAM
+desktop.cpp	7025	0
+desktop.cpp	7026	Steam games can start without Steam: Triangle on a game in the Library
+desktop.cpp	7027	Steam games start with Steam only
+desktop.cpp	7029	profiles
+desktop.cpp	7030	WINEPS4_PROFILES
+desktop.cpp	7030	0
+desktop.cpp	7031	WINEPS4_PROFILES
+desktop.cpp	7031	0
+desktop.cpp	7032	Games read their own settings (Library > Triangle > Game settings): from the next game started
+desktop.cpp	7033	Games' own settings are left unread: from the next game started
+desktop.cpp	7034	fps
+desktop.cpp	7035	DXVK_HUD
+desktop.cpp	7036	DXVK_HUD
+desktop.cpp	7036	fps
+desktop.cpp	7037	Games through DXVK show their frames per second: from the next game started
+desktop.cpp	7038	No frame counter from the next game started
+desktop.cpp	7039	autokb
+desktop.cpp	7042	chromium
+desktop.cpp	7042	rules
+desktop.cpp	7042	outside
+desktop.cpp	7043	chromium
+desktop.cpp	7043	WINEPS4_CHROMIUM_ONE_PROCESS
+desktop.cpp	7044	rules
+desktop.cpp	7044	WINEPS4_PROCESS_RULES
+desktop.cpp	7045	WINEPS4_OUTSIDE
+desktop.cpp	7046	0
+desktop.cpp	7046	0
+desktop.cpp	7047	Applies the next time WinePS4 starts
+desktop.cpp	7048	dxvk
+desktop.cpp	7049	WINEPS4_DXVK
+desktop.cpp	7049	WINEPS4_DXVK
+desktop.cpp	7049	0
+desktop.cpp	7049	0
+desktop.cpp	7050	Applies the next time a program starts
+desktop.cpp	7051	uninstall
+desktop.cpp	7053	uninstall
+desktop.cpp	7057	It has no uninstaller.
+desktop.cpp	7059	Uninstall 
+desktop.cpp	7061	Starting 
+desktop.cpp	7061	's uninstaller
+desktop.cpp	7068	Processes
+desktop.cpp	7068	Performance
+desktop.cpp	7089	Windows processes
+desktop.cpp	7089	Apps
+desktop.cpp	7089	 (
+desktop.cpp	7089	)
+desktop.cpp	7094	WinePS4 (1)
+desktop.cpp	7102	tmtab
+desktop.cpp	7106	tmend
+desktop.cpp	7110	tmrow
+desktop.cpp	7115	tmtab
+desktop.cpp	7116	tmtab
+desktop.cpp	7117	tmrow
+desktop.cpp	7118	tmrow
+desktop.cpp	7119	tmend
+desktop.cpp	7123	Ended 
+desktop.cpp	7143	.
+desktop.cpp	7143	..
+desktop.cpp	7147	/
+desktop.cpp	7161	shell: removing /data/WinePS4, then exit
+desktop.cpp	7163	/data/WinePS4
+desktop.cpp	7168	dialog:
+desktop.cpp	7169	dialog:
+desktop.cpp	7173	Delete
+desktop.cpp	7173	Wait for the copy that is running to finish.
+desktop.cpp	7183	Notepad
+desktop.cpp	7183	Could not save 
+desktop.cpp	7183	: 
+desktop.cpp	7202	dialog
+desktop.cpp	7204	menu:
+desktop.cpp	7205	menu:
+desktop.cpp	7210	menu
+desktop.cpp	7212	outside-menu
+desktop.cpp	7216	lib
+desktop.cpp	7220	power:
+desktop.cpp	7221	power:
+desktop.cpp	7225	/app0/eboot.bin
+desktop.cpp	7227	WinePS4 could not restart itself (%08x).
+desktop.cpp	7228	Restart WinePS4
+desktop.cpp	7230	shell: exit to the PS4 menu
+desktop.cpp	7236	powerbutton
+desktop.cpp	7240	pin:
+desktop.cpp	7241	pin:
+desktop.cpp	7244	recent:
+desktop.cpp	7246	recent:
+desktop.cpp	7252	start
+desktop.cpp	7260	taskbar:
+desktop.cpp	7261	taskbar:
+desktop.cpp	7286	edtask:
+desktop.cpp	7287	edtask:
+desktop.cpp	7295	wtask:
+desktop.cpp	7305	icon:
+desktop.cpp	7307	icon:
+desktop.cpp	7312	dfile:
+desktop.cpp	7313	dfile:
+desktop.cpp	7330	win:
+desktop.cpp	7332	win:
+desktop.cpp	7338	edge
+desktop.cpp	7340	edge
+desktop.cpp	7343	cap0
+desktop.cpp	7345	cap1
+desktop.cpp	7347	cap2
+desktop.cpp	7349	title
+desktop.cpp	7373	icon:
+desktop.cpp	7389	dfile:
+desktop.cpp	7395	.lnk
+desktop.cpp	7395	.url
+desktop.cpp	7410	...
+desktop.cpp	7504	win:
+desktop.cpp	7504	:cap
+desktop.cpp	7531	win:
+desktop.cpp	7531	:
+desktop.cpp	7549	new
+desktop.cpp	7550	cut
+desktop.cpp	7550	copy
+desktop.cpp	7550	delete
+desktop.cpp	7550	delete-now
+desktop.cpp	7550	restore
+desktop.cpp	7551	rename
+desktop.cpp	7552	paste
+desktop.cpp	7553	sort
+desktop.cpp	7554	empty-bin
+desktop.cpp	7556	cmd:
+desktop.cpp	7571	back
+desktop.cpp	7571	forward
+desktop.cpp	7571	up
+desktop.cpp	7571	refresh
+desktop.cpp	7604	crumb
+desktop.cpp	7621	Search 
+desktop.cpp	7638	/
+desktop.cpp	7646	nav
+desktop.cpp	7662	Name
+desktop.cpp	7662	Original location
+desktop.cpp	7662	Type
+desktop.cpp	7662	Date modified
+desktop.cpp	7662	Free space
+desktop.cpp	7662	Date modified
+desktop.cpp	7662	Type
+desktop.cpp	7663	Size
+desktop.cpp	7666	col
+desktop.cpp	7686	No items match your search.
+desktop.cpp	7687	The Recycle Bin is empty.
+desktop.cpp	7689	This folder can't be opened: the PS4 doesn't let the app read it.
+desktop.cpp	7690	This folder is empty.
+desktop.cpp	7697	row
+desktop.cpp	7697	check
+desktop.cpp	7784	 item
+desktop.cpp	7784	 items
+desktop.cpp	7795	      
+desktop.cpp	7795	 item selected
+desktop.cpp	7795	 items selected
+desktop.cpp	7796	  
+desktop.cpp	7812	Windows: 
+desktop.cpp	7815	Running:
+desktop.cpp	7817	 
+desktop.cpp	7817	 (
+desktop.cpp	7817	)
+desktop.cpp	7823	No program is running. Open one from Files or the Start menu.
+desktop.cpp	7861	On
+desktop.cpp	7861	Off
+desktop.cpp	7869	win:
+desktop.cpp	7869	:
+desktop.cpp	7873	PS4 user
+desktop.cpp	7874	WinePS4 
+desktop.cpp	7880	page
+desktop.cpp	7898	Theme
+desktop.cpp	7899	Dark or light windows, menus and taskbar
+desktop.cpp	7900	Dark
+desktop.cpp	7900	Light
+desktop.cpp	7901	theme
+desktop.cpp	7903	Background
+desktop.cpp	7904	A picture (any of yours too), or a solid color
+desktop.cpp	7905	Picture
+desktop.cpp	7905	Solid color
+desktop.cpp	7906	bgtab
+desktop.cpp	7911	tile
+desktop.cpp	7914	browse
+desktop.cpp	7926	swatch
+desktop.cpp	7931	customcolor
+desktop.cpp	7933	Custom color...
+desktop.cpp	7936	Now: #%06X
+desktop.cpp	7945	The switches go to /data/WinePS4/env.txt and apply the next time a program starts. 
+desktop.cpp	7946	Logs: /data/WinePS4/wine.log, crash.log, hang.log.
+desktop.cpp	7949	diagoff
+desktop.cpp	7950	Profilers and logs off
+desktop.cpp	7985	toggle
+desktop.cpp	8003	More below: D-pad, right stick or wheel
+desktop.cpp	8017	%.1f GB
+desktop.cpp	8024	WINEPS4_HOSTNAME
+desktop.cpp	8029	PS4
+desktop.cpp	8030	PlayStation 4 Pro, in its own (NEO) mode: CPU at 2.1 GHz
+desktop.cpp	8030	PlayStation 4 (CPU at 1.6 GHz)
+desktop.cpp	8033	/data
+desktop.cpp	8039	Memory for Windows programs
+desktop.cpp	8039	Storage (/data)
+desktop.cpp	8044	 used of 
+desktop.cpp	8049	win:
+desktop.cpp	8049	:
+desktop.cpp	8052	Screen area
+desktop.cpp	8053	1920 x 1080, 60 Hz, made smaller when the TV cuts its edges (PS4's: Settings > Sound and Screen)
+desktop.cpp	8055	PS4's
+desktop.cpp	8055	100%
+desktop.cpp	8055	95%
+desktop.cpp	8055	90%
+desktop.cpp	8055	85%
+desktop.cpp	8057	area
+desktop.cpp	8061	Start screen
+desktop.cpp	8062	What WinePS4 shows when it starts: this desktop, or the Library of your games
+desktop.cpp	8064	Desktop
+desktop.cpp	8064	Library
+desktop.cpp	8065	startscreen
+desktop.cpp	8069	Remove WinePS4's files
+desktop.cpp	8070	Deletes /data/WinePS4 (the C: drive, programs, settings) before you delete the app
+desktop.cpp	8073	removeall
+desktop.cpp	8074	Remove...
+desktop.cpp	8078	Quick menu: hold the buttons you want together for 2 seconds
+desktop.cpp	8078	Quick menu
+desktop.cpp	8082	Let go of every button first
+desktop.cpp	8083	...
+desktop.cpp	8084	Two buttons or more (not L1+L2+R1+R2 nor OPTIONS+touch pad); one alone cancels
+desktop.cpp	8086	 opens it, in games too: quit the game, the controller, the keyboard
+desktop.cpp	8087	Off: no buttons open it
+desktop.cpp	8089	Change
+desktop.cpp	8089	Default
+desktop.cpp	8089	Off
+desktop.cpp	8092	quickbtn
+desktop.cpp	8097	WinePS4 
+desktop.cpp	8097	: Windows programs on the PS4. Wine 11.0 (64-bit and 32-bit), wineserver in the app,
+desktop.cpp	8098	each program a process of its own, Windows' memory in the PS4's direct memory.
+desktop.cpp	8099	Wine (LGPL 2.1), FFmpeg (LGPL 2.1), stb (public domain), Roboto (SIL OFL), Mozilla's root certificates (MPL 2.0).
+desktop.cpp	8100	Data: /data/WinePS4 (the Windows C: drive is /data/WinePS4/prefix/drive_c).
+desktop.cpp	8110	win:
+desktop.cpp	8110	:
+desktop.cpp	8131	Mouse speed
+desktop.cpp	8132	A mouse is connected (also games' mouse look)
+desktop.cpp	8132	No mouse connected
+desktop.cpp	8134	speed
+desktop.cpp	8139	Left stick and touch pad speed
+desktop.cpp	8140	How fast the controller moves the pointer
+desktop.cpp	8141	stick
+desktop.cpp	8145	Pointer size
+desktop.cpp	8146	The desktop's pointer (programs' own cursors keep theirs)
+desktop.cpp	8147	Small
+desktop.cpp	8147	Medium
+desktop.cpp	8147	Large
+desktop.cpp	8147	Extra large
+desktop.cpp	8148	psize
+desktop.cpp	8153	A keyboard is connected
+desktop.cpp	8153	Keyboard
+desktop.cpp	8155	A USB keyboard plugged into the PS4 types straight into the program in front, as on a PC (ENG on the 
+desktop.cpp	8156	taskbar); Alt+Tab switches programs. Without one, Triangle over a program opens the PS4's keyboard.
+desktop.cpp	8160	autokb
+desktop.cpp	8161	Open the PS4's keyboard for a text field clicked
+desktop.cpp	8163	In programs (Steam's sign-in, Windows' text boxes) and Notepad; not while a USB keyboard is connected.
+desktop.cpp	8174	No controller connected
+desktop.cpp	8175	Controller connected
+desktop.cpp	8176	 controllers connected (one for each signed-in user)
+desktop.cpp	8178	Now a program's, as keys and the mouse
+desktop.cpp	8178	Now a program's, as an Xbox controller
+desktop.cpp	8179	Now the pointer's
+desktop.cpp	8181	Automatic
+desktop.cpp	8181	Pointer
+desktop.cpp	8181	Programs
+desktop.cpp	8182	padmode
+desktop.cpp	8184	Automatic: a game that reads controllers (XInput, DirectInput) gets them as Xbox controllers while it is in
+desktop.cpp	8185	front; the desktop's windows, Start and Steam keep the pointer. Programs: whichever program is in front.
+desktop.cpp	8186	Hold L1+L2+R1+R2: the controller to the program in front or back (remembered); OPTIONS+touch pad: close it.
+desktop.cpp	8187	A game without controller support gets it as keys: left stick WASD, right stick mouse, R2/L2 clicks,
+desktop.cpp	8188	R1/L1 wheel, Cross Space, Square E, Circle Ctrl, Triangle R, OPTIONS Esc, touch pad Tab, L3 Shift, D-pad 1-4.
+desktop.cpp	8189	Pointer: left stick or touch pad moves it, Cross clicks, Square right-clicks, Triangle keyboard, OPTIONS Start.
+desktop.cpp	8200	: gets the controller
+desktop.cpp	8200	: keeps the pointer
+desktop.cpp	8203	padforget
+desktop.cpp	8204	Forget
+desktop.cpp	8210	win:
+desktop.cpp	8210	:
+desktop.cpp	8215	chromium
+desktop.cpp	8217	Chromium programs in one process
+desktop.cpp	8218	Steam, Chrome, Edge, Discord: the PS4 runs 7 processes for the app, they would take more
+desktop.cpp	8220	WINEPS4_CHROMIUM_ONE_PROCESS
+desktop.cpp	8220	0
+desktop.cpp	8223	rules
+desktop.cpp	8225	Leave out helpers that only take processes
+desktop.cpp	8226	Steam's start-up probes, overlay window, error reporter and hardware updater
+desktop.cpp	8228	WINEPS4_PROCESS_RULES
+desktop.cpp	8228	0
+desktop.cpp	8231	outside
+desktop.cpp	8233	More than 7 processes (test)
+desktop.cpp	8234	Windows' services and helpers run outside the PS4's 7, which stay for programs and games. 
+desktop.cpp	8235	Close WinePS4 with Power > Exit
+desktop.cpp	8236	WINEPS4_OUTSIDE
+desktop.cpp	8236	0
+desktop.cpp	8239	dxvk
+desktop.cpp	8241	3D games on the PS4's GPU (DXVK)
+desktop.cpp	8242	Direct3D 8 to 11 through DXVK and Vulkan; off: Wine's own Direct3D, which has no GPU here
+desktop.cpp	8244	WINEPS4_DXVK
+desktop.cpp	8244	0
+desktop.cpp	8247	fps
+desktop.cpp	8249	Frame counter in games
+desktop.cpp	8250	Frames per second in the corner of Direct3D 8-11 games (DXVK's); from the next game started
+desktop.cpp	8252	DXVK_HUD
+desktop.cpp	8255	nosteam
+desktop.cpp	8257	Steam games without Steam
+desktop.cpp	8258	Library: Triangle > Start without Steam (gbe_fork)
+desktop.cpp	8258	Not in this package (gbe_fork)
+desktop.cpp	8260	WINEPS4_NOSTEAM
+desktop.cpp	8260	0
+desktop.cpp	8262	profiles
+desktop.cpp	8264	Per-game settings
+desktop.cpp	8265	Library: Triangle > Game settings; off: all are left unread
+desktop.cpp	8266	WINEPS4_PROFILES
+desktop.cpp	8266	0
+desktop.cpp	8267	No Windows programs are installed yet: run an installer (.exe or .msi) from Files.
+desktop.cpp	8268	Installed apps (
+desktop.cpp	8268	)
+desktop.cpp	8282	  |  
+desktop.cpp	8285	uninstall
+desktop.cpp	8286	Uninstall
+desktop.cpp	8292	%.1f MB
+desktop.cpp	8312	win:
+desktop.cpp	8312	:
+desktop.cpp	8320	tmtab
+desktop.cpp	8332	tmend
+desktop.cpp	8333	End task
+desktop.cpp	8336	Name
+desktop.cpp	8337	PID
+desktop.cpp	8338	CPU
+desktop.cpp	8339	Memory
+desktop.cpp	8354	tmrow
+desktop.cpp	8361	Desktop and Windows server
+desktop.cpp	8362	  (outside the 7)
+desktop.cpp	8366	%.1f %%
+desktop.cpp	8376	CPU  %.0f %%
+desktop.cpp	8380	Memory  
+desktop.cpp	8380	 of 
+desktop.cpp	8382	60 seconds
+desktop.cpp	8385	%ld:%02ld:%02ld
+desktop.cpp	8392	Windows processes
+desktop.cpp	8392	 of the PS4's 7
+desktop.cpp	8393	, 
+desktop.cpp	8393	 outside them
+desktop.cpp	8394	Cores
+desktop.cpp	8394	 for apps (AMD Jaguar)
+desktop.cpp	8395	CPU speed
+desktop.cpp	8395	2.13 GHz (PS4 Pro, NEO mode)
+desktop.cpp	8395	1.6 GHz
+desktop.cpp	8396	Up time
+desktop.cpp	8437	edtask:
+desktop.cpp	8450	wtask:
+desktop.cpp	8461	taskbar:
+desktop.cpp	8488	ENG
+desktop.cpp	8501	%H:%M
+desktop.cpp	8502	%d/%m/%Y
+desktop.cpp	8516	Search for programs and files
+desktop.cpp	8517	Pinned
+desktop.cpp	8520	pin:
+desktop.cpp	8525	Recent programs
+desktop.cpp	8528	Programs you run show here.
+desktop.cpp	8531	recent:
+desktop.cpp	8544	PS4 user
+desktop.cpp	8546	powerbutton
+desktop.cpp	8552	Restart WinePS4
+desktop.cpp	8552	Exit to the PS4 menu
+desktop.cpp	8555	power:
+desktop.cpp	8587	dialog:
+desktop.cpp	8593	Cancel
+desktop.cpp	8594	Save
+desktop.cpp	8594	Don't save
+desktop.cpp	8595	Delete
+desktop.cpp	8596	Empty
+desktop.cpp	8597	Remove and close
+desktop.cpp	8598	Set as background
+desktop.cpp	8599	OK
+desktop.cpp	8616	menu:
+desktop.cpp	8635	Deleting
+desktop.cpp	8636	 of 
+desktop.cpp	8637	 of 
+desktop.cpp	8775	C
+desktop.cpp	8775	sceSystemServiceGetDisplaySafeAreaInfo
+desktop.cpp	8889	-
+desktop.cpp	8890	WINEPS4_FRAMES_DIRECT
+desktop.cpp	8893	0
+desktop.cpp	8895	0
+desktop.cpp	9020	No program in front to give the controller to
+desktop.cpp	9040	The program
+desktop.cpp	9042	Controller: 
+desktop.cpp	9042	 as keys and mouse (hold L1+L2+R1+R2 for the pointer)
+desktop.cpp	9044	Controller: 
+desktop.cpp	9044	 (hold L1+L2+R1+R2 for the pointer)
+desktop.cpp	9046	Controller: the pointer
+desktop.cpp	9046	 (hold L1+L2+R1+R2 to give it to 
+desktop.cpp	9046	)
+desktop.cpp	9151	the program
+desktop.cpp	9152	Resume
+desktop.cpp	9152	Back to 
+desktop.cpp	9152	 (Circle)
+desktop.cpp	9152	Close this menu (Circle)
+desktop.cpp	9152	resume
+desktop.cpp	9154	quit
+desktop.cpp	9154	Quit 
+desktop.cpp	9154	? Cross again
+desktop.cpp	9154	Quit 
+desktop.cpp	9155	Asked to close as Alt+F4 does; ended if it still runs 6 seconds later
+desktop.cpp	9155	quit
+desktop.cpp	9157	Quit game
+desktop.cpp	9157	No program is in front
+desktop.cpp	9157	quit
+desktop.cpp	9159	Controller: back to the pointer
+desktop.cpp	9159	Controller: give it to 
+desktop.cpp	9160	Remembered for 
+desktop.cpp	9160	 (L1+L2+R1+R2 does the same)
+desktop.cpp	9160	pad
+desktop.cpp	9162	Controller
+desktop.cpp	9162	No program in front to give it to
+desktop.cpp	9162	pad
+desktop.cpp	9163	Type into 
+desktop.cpp	9163	The PS4's keyboard; what you type goes to it
+desktop.cpp	9163	keyboard
+desktop.cpp	9164	Library
+desktop.cpp	9164	Your games; 
+desktop.cpp	9164	 keeps running behind it
+desktop.cpp	9164	Your games
+desktop.cpp	9165	library
+desktop.cpp	9166	restart
+desktop.cpp	9166	Restart WinePS4? Cross again
+desktop.cpp	9166	Restart WinePS4
+desktop.cpp	9167	Ends every program, then starts WinePS4 again
+desktop.cpp	9167	restart
+desktop.cpp	9168	exit
+desktop.cpp	9168	Exit to the PS4 menu? Cross again
+desktop.cpp	9168	Exit to the PS4 menu
+desktop.cpp	9169	Ends every program and WinePS4
+desktop.cpp	9169	exit
+desktop.cpp	9211	quit
+desktop.cpp	9211	restart
+desktop.cpp	9211	exit
+desktop.cpp	9215	the program
+desktop.cpp	9216	resume
+desktop.cpp	9218	quit
+desktop.cpp	9221	Quitting 
+desktop.cpp	9223	pad
+desktop.cpp	9230	keyboard
+desktop.cpp	9232	Type into 
+desktop.cpp	9236	library
+desktop.cpp	9239	restart
+desktop.cpp	9241	/app0/eboot.bin
+desktop.cpp	9243	WinePS4 could not restart itself (%08x).
+desktop.cpp	9245	Restart WinePS4
+desktop.cpp	9246	exit
+desktop.cpp	9247	shell: exit to the PS4 menu (the quick menu)
+desktop.cpp	9264	Ended 
+desktop.cpp	9264	 (it did not close within 6 seconds)
+desktop.cpp	9290	Quick menu: still 
+desktop.cpp	9290	off
+desktop.cpp	9293	: hold others
+desktop.cpp	9300	Quick menu: 
+desktop.cpp	9377	Quick menu
+desktop.cpp	9382	%H:%M
+desktop.cpp	9385	%s   %.1f GB free
+desktop.cpp	9387	A program
+desktop.cpp	9387	 is in front; it keeps running
+desktop.cpp	9388	No program in front
+desktop.cpp	9405	Choose
+desktop.cpp	9407	Back
+desktop.cpp	9408	: open or close it
+desktop.cpp	9427	C
+desktop.cpp	9436	C
+desktop.cpp	9442	C
+desktop.cpp	9448	 ended (exit code 
+desktop.cpp	9448	)
+desktop.cpp	9456	C
+desktop.cpp	9466	C
+desktop.cpp	9474	C
+desktop.cpp	9530	reading the controller
+desktop.cpp	9538	on the system keyboard
+desktop.cpp	9560	taking the programs' output
+desktop.cpp	9578	starting a program
+desktop.cpp	9589	Run 
+desktop.cpp	9593	handling windows and input
+desktop.cpp	9604	 stopped
+desktop.cpp	9606	: done
+desktop.cpp	9633	giving the controllers
+desktop.cpp	9644	No program in front to close
+desktop.cpp	9647	Ended 
+desktop.cpp	9651	Closing 
+desktop.cpp	9651	 (hold OPTIONS + touch pad again to end it)
+desktop.cpp	9824	win:
+desktop.cpp	9873	Type into the program
+desktop.cpp	9906	taskbar
+desktop.cpp	9909	win:
+desktop.cpp	9910	win:
+desktop.cpp	9924	win:
+desktop.cpp	9925	win:
+desktop.cpp	9979	note-type
+desktop.cpp	10061	menu:
+desktop.cpp	10061	menu:
+desktop.cpp	10073	dialog:
+desktop.cpp	10073	dialog:
+desktop.cpp	10094	win:
+desktop.cpp	10095	win:
+desktop.cpp	10127	:edge
+desktop.cpp	10168	the performance log
+desktop.cpp	10186	drawing
+desktop.cpp	10199	presenting
+desktop.cpp	10204	presenting the pointer
+desktop.cpp	10208	idle
+exeicon.cpp	5	exeicon.h
+exeicon.cpp	13	third_party/stb_image.h
+exeicon.cpp	33	rb
+exeicon.cpp	114	PE\0\0
+exeicon.cpp	117	PE\0\0
+exeicon.cpp	467	rb
+exeicon.cpp	478	PE  
+exeicon.cpp	574	StringFileInfo
+exeicon.cpp	578	0409
+exeicon.cpp	581	ProductName
+exeicon.cpp	581	FileDescription
+fileops.cpp	4	fileops.h
+fileops.cpp	36	/
+fileops.cpp	40	 
+fileops.cpp	40	: 
+fileops.cpp	64	.
+fileops.cpp	64	..
+fileops.cpp	66	/
+fileops.cpp	78	Out of memory
+fileops.cpp	81	Could not open
+fileops.cpp	84	Could not create
+fileops.cpp	95	Could not read
+fileops.cpp	99	Could not write
+fileops.cpp	114	Could not read
+fileops.cpp	118	Could not create
+fileops.cpp	121	Could not open
+fileops.cpp	124	.
+fileops.cpp	124	..
+fileops.cpp	126	/
+fileops.cpp	126	/
+fileops.cpp	137	Could not read
+fileops.cpp	143	.
+fileops.cpp	143	..
+fileops.cpp	147	/
+fileops.cpp	153	Could not delete
+fileops.cpp	155	Could not delete
+fileops.cpp	161	name - Copy.ext
+fileops.cpp	161	name - Copy (2).ext
+fileops.cpp	167	 - Copy
+fileops.cpp	167	 (
+fileops.cpp	167	)
+fileops.cpp	168	/
+fileops.cpp	192	/
+fileops.cpp	193	The folder 
+fileops.cpp	193	 can't go inside itself
+fileops.cpp	199	/
+fileops.cpp	203	/
+fileops.cpp	251	 item
+fileops.cpp	251	 items
+fileops.cpp	257	 (
+fileops.cpp	257	)
+fileops.cpp	258	/
+fileops.cpp	264	Could not create
+fileops.cpp	270	Could not create
+fileops.cpp	277	 is already there
+fileops.cpp	278	Could not rename
+fileops.cpp	284	Moving 
+fileops.cpp	284	Copying 
+fileops.cpp	291	Deleting 
+gamepad.cpp	2	gamepad.h
+gamepad.cpp	17	../port/include/ps4_pad.h
+gamepad.cpp	18	shell.h
+gamepad.cpp	87	controller bus
+gamepad.cpp	93	shell: controllers: process %d's bus connected\n
+gamepad.cpp	118	shell: controllers: process %d's bus left\n
+gamepad.cpp	125	controllers
+gamepad.cpp	131	shell: controllers: accept: %s\n
+gamepad.cpp	147	shell: controllers: socket: %s\n
+gamepad.cpp	156	shell: controllers: %s: %s\n
+gamepad.cpp	163	shell: controllers: programs' controllers at %s\n
+gameprofile.cpp	2	gameprofile.h
+gameprofile.cpp	13	/data/WinePS4/profiles
+gameprofile.cpp	84	 = 
+gameprofile.cpp	90	 = 
+gameprofile.cpp	95	.dll
+gameprofile.cpp	129	/\\
+gameprofile.cpp	134	/
+gameprofile.cpp	134	.ini
+gameprofile.cpp	140	r
+gameprofile.cpp	156	[env]
+gameprofile.cpp	156	[dxvk]
+gameprofile.cpp	156	[dlls]
+gameprofile.cpp	182	.new
+gameprofile.cpp	183	w
+gameprofile.cpp	187	# WinePS4's settings for %s (the Library's game settings; read as it starts)\n
+gameprofile.cpp	189	%s\n
+gameprofile.cpp	191	[env]\n
+gameprofile.cpp	193	%s=%s\n
+gameprofile.cpp	196	[dxvk]\n
+gameprofile.cpp	198	%s\n
+gameprofile.cpp	201	[dlls]\n
+gameprofile.cpp	203	%s=%s\n
+hwkeyboard.cpp	7	hwkeyboard.h
+hwkeyboard.cpp	18	C
+hwkeyboard.cpp	42	libSceKeyboard's data
+hwkeyboard.cpp	45	C
+hwkeyboard.cpp	79	libSceIme's event
+hwkeyboard.cpp	88	libSceIme's keyboard parameters
+hwkeyboard.cpp	89	C
+hwkeyboard.cpp	239	hwkeyboard: %s (%08x)
+hwkeyboard.cpp	240	shell: %s\n
+hwkeyboard.cpp	253	the keyboard module did not load
+hwkeyboard.cpp	257	keyboard module loaded, sceKeyboardInit
+hwkeyboard.cpp	277	keyboard opened
+hwkeyboard.cpp	277	sceKeyboardOpen failed
+hwkeyboard.cpp	307	libSceIme keyboard: keyboards at its start
+hwkeyboard.cpp	311	libSceIme keyboard: a keyboard connected
+hwkeyboard.cpp	316	libSceIme keyboard: a keyboard disconnected
+hwkeyboard.cpp	322	libSceIme keyboard: ended by the system (opened again in 2 s)
+hwkeyboard.cpp	367	libSceIme did not load
+hwkeyboard.cpp	386	libSceIme keyboard opened
+hwkeyboard.cpp	386	sceImeKeyboardOpen failed
+hwkeyboard.cpp	396	WINEPS4_KEY_LOG
+hwkeyboard.cpp	397	0
+hwkeyboard.cpp	406	shell: hwkeyboard: libSceIme: %u presses, %u releases, %u repeats, %u without a key; %d keyboards\n
+hwkeyboard.cpp	423	sceImeUpdate failed
+hwkeyboard.cpp	594	WINEPS4_KEY_LOG
+hwkeyboard.cpp	595	0
+hwkeyboard.cpp	622	shell: hwkeyboard: read: count %d, keys in slots %#x, high bits %#x, %u not in the table, modifiers %s, 
+hwkeyboard.cpp	623	%s%s; %u presses\n
+hwkeyboard.cpp	624	held
+hwkeyboard.cpp	624	none
+hwkeyboard.cpp	624	connected
+hwkeyboard.cpp	624	not connected
+hwkeyboard.cpp	625	, the system's
+hwkeyboard.cpp	650	libSceIme keyboard closed for the system's keyboard dialog
+hwkeyboard.cpp	673	sceKeyboardReadState failed
+hwkeyboard.cpp	683	keyboard connected
+hwkeyboard.cpp	683	keyboard disconnected
+hwkeyboard.cpp	689	the system has the keyboard
+hwkeyboard.cpp	689	the keyboard is back
+input.cpp	9	input.h
+input.cpp	22	../port/include/ps4_pad.h
+input.cpp	23	screen.h
+input.cpp	24	usbmouse.h
+input.cpp	26	C
+input.cpp	48	libSceMouse's data
+input.cpp	51	C
+input.cpp	92	input: %s (%08x)
+input.cpp	93	shell: %s\n
+input.cpp	100	the mouse module did not load
+input.cpp	104	mouse module loaded, sceMouseInit
+input.cpp	142	another user's controller opened
+input.cpp	151	mouse opened
+input.cpp	154	sceMouseOpen failed
+input.cpp	256	Touch pad
+input.cpp	256	OPTIONS
+input.cpp	256	L1
+input.cpp	257	R1
+input.cpp	257	L2
+input.cpp	257	R2
+input.cpp	258	L3
+input.cpp	258	R3
+input.cpp	258	Cross
+input.cpp	259	Circle
+input.cpp	259	Square
+input.cpp	259	Triangle
+input.cpp	260	Up
+input.cpp	260	Down
+input.cpp	260	Left
+input.cpp	261	Right
+input.cpp	266	 + 
+input.cpp	267	none
+input.cpp	274	Hold two buttons or more
+input.cpp	278	L1+L2+R1+R2 gives the controller to a game and back
+input.cpp	282	OPTIONS + touch pad closes the program in front
+input.cpp	413	Enhance pointer precision
+input.cpp	428	sceMouseRead failed
+input.cpp	463	WINEPS4_MOUSE_LOG
+input.cpp	464	1
+input.cpp	476	shell: mouse (%s): %+.0f, %+.0f counts in %d of %d frames, the largest %.0f a frame, buttons %x\n
+input.cpp	477	USB reports
+input.cpp	477	libSceMouse
+keyboard.cpp	3	keyboard.h
+keyboard.cpp	4	hwkeyboard.h
+keyboard.cpp	14	C
+keyboard.cpp	26	keyboard: %s (%08x)
+keyboard.cpp	27	shell: %s\n
+keyboard.cpp	115	refused
+keyboard.cpp	120	opened
+library.cpp	4	library.h
+library.cpp	25	exeicon.h
+library.cpp	26	picture.h
+library.cpp	30	/data/WinePS4/covers
+library.cpp	34	/data/WinePS4/library.txt
+library.cpp	35	/data/WinePS4/recent.txt
+library.cpp	36	/data/WinePS4/prefix/drive_c
+library.cpp	51	/
+library.cpp	80	r
+library.cpp	125	program
+library.cpp	128	hidden
+library.cpp	130	title
+library.cpp	132	played
+library.cpp	134	start
+library.cpp	134	exe
+library.cpp	135	start
+library.cpp	143	.new
+library.cpp	144	w
+library.cpp	147	# WinePS4's Library: programs in it, ones removed from it, names given, when each was last started\n
+library.cpp	149	program\t%s\n
+library.cpp	151	hidden\t%s\n
+library.cpp	153	title\t%s\t%s\n
+library.cpp	155	played\t%s\t%lld\n
+library.cpp	157	start\t%s\t%s\n
+library.cpp	159	exe\t%s\t%s\n
+library.cpp	171	/app0/
+library.cpp	171	/windows/
+library.cpp	172	/program files (x86)/steam/
+library.cpp	172	/steamapps/
+library.cpp	174	setup
+library.cpp	174	install
+library.cpp	174	unins
+library.cpp	174	redist
+library.cpp	174	dxsetup
+library.cpp	174	dxweb
+library.cpp	174	directx
+library.cpp	174	dotnet
+library.cpp	174	crashreport
+library.cpp	175	crashhandler
+library.cpp	175	errorreporter
+library.cpp	175	updater
+library.cpp	175	vc_redist
+library.cpp	178	steam.exe
+library.cpp	178	steamwebhelper.exe
+library.cpp	178	steamservice.exe
+library.cpp	178	explorer.exe
+library.cpp	178	cmd.exe
+library.cpp	178	notepad.exe
+library.cpp	179	regedit.exe
+library.cpp	179	winecfg.exe
+library.cpp	179	control.exe
+library.cpp	179	taskmgr.exe
+library.cpp	179	msiexec.exe
+library.cpp	179	start.exe
+library.cpp	180	wineconsole.exe
+library.cpp	180	iexplore.exe
+library.cpp	180	winver.exe
+library.cpp	190	bin
+library.cpp	190	binaries
+library.cpp	190	bin32
+library.cpp	190	bin64
+library.cpp	190	win32
+library.cpp	190	win64
+library.cpp	190	x86
+library.cpp	190	x64
+library.cpp	190	x86_64
+library.cpp	190	amd64
+library.cpp	190	win
+library.cpp	190	windows
+library.cpp	191	release
+library.cpp	191	retail
+library.cpp	191	shipping
+library.cpp	191	common
+library.cpp	191	game
+library.cpp	191	games
+library.cpp	191	program files
+library.cpp	191	program files (x86)
+library.cpp	192	drive_c
+library.cpp	192	wineps4
+library.cpp	192	data
+library.cpp	192	app
+library.cpp	192	application
+library.cpp	192	system
+library.cpp	192	system32
+library.cpp	192	/
+library.cpp	198	Microsoft Windows
+library.cpp	203	microsoft
+library.cpp	203	windows
+library.cpp	203	unity
+library.cpp	203	unreal
+library.cpp	203	engine
+library.cpp	203	launcher
+library.cpp	203	setup
+library.cpp	203	install
+library.cpp	203	directx
+library.cpp	203	wine
+library.cpp	206	game
+library.cpp	206	app
+library.cpp	206	main
+library.cpp	206	client
+library.cpp	206	default
+library.cpp	206	steam
+library.cpp	206	application
+library.cpp	206	program
+library.cpp	213	bin
+library.cpp	222	.exe
+library.cpp	225	\xc2\xae
+library.cpp	225	\xe2\x84\xa2
+library.cpp	225	(R)
+library.cpp	225	(TM)
+library.cpp	225	(tm)
+library.cpp	233	.lnk
+library.cpp	233	.url
+library.cpp	235	/data/WinePS4
+library.cpp	248	.jpg
+library.cpp	248	.jpeg
+library.cpp	248	.png
+library.cpp	248	.webp
+library.cpp	248	.bmp
+library.cpp	253	\\/:*?\"<>|
+library.cpp	271	/
+library.cpp	278	/cover
+library.cpp	288	/
+library.cpp	290	/
+library.cpp	291	/
+library.cpp	292	/
+library.cpp	292	_
+library.cpp	293	/
+library.cpp	293	_
+library.cpp	301	/
+library.cpp	301	/
+library.cpp	302	/
+library.cpp	302	/
+library.cpp	356	USER
+library.cpp	357	/users/
+library.cpp	357	ps4
+library.cpp	357	/Desktop
+library.cpp	362	.url
+library.cpp	365	/
+library.cpp	367	url=
+library.cpp	369	iconfile=
+library.cpp	372	rungameid/
+library.cpp	387	.exe
+library.cpp	387	/
+library.cpp	390	/
+library.cpp	391	/
+library.cpp	398	library_600x900.jpg
+library.cpp	398	library_600x900_2x.jpg
+library.cpp	398	library_capsule.jpg
+library.cpp	399	header.jpg
+library.cpp	399	library_header.jpg
+library.cpp	405	.exe
+library.cpp	405	.lnk
+library.cpp	405	.bat
+library.cpp	405	.cmd
+library.cpp	405	.com
+library.cpp	415	C:\\Program Files (x86)\\Steam
+library.cpp	419	/steamapps/libraryfolders.vdf
+library.cpp	420	path
+library.cpp	430	/steamapps
+library.cpp	437	appmanifest_
+library.cpp	437	.acf
+library.cpp	438	/
+library.cpp	444	appid
+library.cpp	445	name
+library.cpp	445	installdir
+library.cpp	446	StateFlags
+library.cpp	449	/common/
+library.cpp	450	/
+library.cpp	452	228980
+library.cpp	452	redistributable
+library.cpp	454	steam:
+library.cpp	459	nosteam
+library.cpp	459	Steam, starts without Steam
+library.cpp	459	Steam
+library.cpp	461	LastPlayed
+library.cpp	462	/appcache/librarycache
+library.cpp	557	start
+library.cpp	564	start
+library.cpp	575	steam:
+library.cpp	672	|
+library.cpp	672	|
+library.cpp	672	x
+library.cpp	673	w
+library.cpp	715	|
+library.cpp	715	|
+nosteam.cpp	1	Start without Steam
+nosteam.cpp	2	nosteam.h
+nosteam.cpp	16	shell.h
+nosteam.cpp	22	/data/WinePS4/prefix/drive_c
+nosteam.cpp	23	/app0/wine/gbe
+nosteam.cpp	68	C:
+nosteam.cpp	70	\\
+nosteam.cpp	74	.new
+nosteam.cpp	75	wb
+nosteam.cpp	88	rb
+nosteam.cpp	107	.new
+nosteam.cpp	108	wb
+nosteam.cpp	144	/
+nosteam.cpp	209	/
+nosteam.cpp	216	%d
+nosteam.cpp	220	%g
+nosteam.cpp	224	%llu
+nosteam.cpp	238	rb
+nosteam.cpp	305	./
+nosteam.cpp	309	/
+nosteam.cpp	317	setup
+nosteam.cpp	317	unins
+nosteam.cpp	317	redist
+nosteam.cpp	317	crash
+nosteam.cpp	317	report
+nosteam.cpp	317	dxsetup
+nosteam.cpp	317	dotnet
+nosteam.cpp	317	vcredist
+nosteam.cpp	317	prereq
+nosteam.cpp	317	install
+nosteam.cpp	318	updater
+nosteam.cpp	318	cleanup
+nosteam.cpp	318	touchup
+nosteam.cpp	318	easyanticheat
+nosteam.cpp	318	be_service
+nosteam.cpp	318	battleye
+nosteam.cpp	331	.
+nosteam.cpp	331	..
+nosteam.cpp	333	/
+nosteam.cpp	334	.exe
+nosteam.cpp	338	_commonredist
+nosteam.cpp	338	redist
+nosteam.cpp	339	directx
+nosteam.cpp	339	support
+nosteam.cpp	348	C:\\Program Files (x86)\\Steam
+nosteam.cpp	353	rb
+nosteam.cpp	362	PE\0\0
+nosteam.cpp	383	=
+nosteam.cpp	383	\n
+nosteam.cpp	389	/ProgramData/WinePS4/nosteam/
+nosteam.cpp	393	/x32/steam_api.dll
+nosteam.cpp	393	/x64/steam_api64.dll
+nosteam.cpp	398	.bind
+nosteam.cpp	409	/appcache/appinfo.vdf
+nosteam.cpp	411	appinfo/config/launch/
+nosteam.cpp	420	config/oslist
+nosteam.cpp	420	executable
+nosteam.cpp	420	type
+nosteam.cpp	421	config/betakey
+nosteam.cpp	421	windows
+nosteam.cpp	422	.exe
+nosteam.cpp	422	server
+nosteam.cpp	422	editor
+nosteam.cpp	422	vr
+nosteam.cpp	426	arguments
+nosteam.cpp	427	workingdir
+nosteam.cpp	427	workingdir
+nosteam.cpp	428	description
+nosteam.cpp	428	Steam's launch option
+nosteam.cpp	428	Steam's launch option: 
+nosteam.cpp	428	description
+nosteam.cpp	431	default
+nosteam.cpp	431	none
+nosteam.cpp	444	in its folder
+nosteam.cpp	452	This WinePS4 package has no gbe_fork (/app0/wine/gbe): it was built without scripts/build-gbe.ps1.
+nosteam.cpp	470	No program to start was found in its folder.
+nosteam.cpp	475	 is wrapped by Steam's own DRM, which asks the Steam client for itself: 
+nosteam.cpp	476	start this game with Steam.
+nosteam.cpp	484	/config/loginusers.vdf
+nosteam.cpp	485	users/
+nosteam.cpp	491	mostrecent
+nosteam.cpp	491	1
+nosteam.cpp	493	personaname
+nosteam.cpp	493	personaname
+nosteam.cpp	493	accountname
+nosteam.cpp	497	Player
+nosteam.cpp	500	english
+nosteam.cpp	503	appstate/userconfig/language
+nosteam.cpp	505	appstate/installeddepots/
+nosteam.cpp	505	/dlcappid
+nosteam.cpp	510	/steam_settings
+nosteam.cpp	512	/x32/steam_api.dll
+nosteam.cpp	512	/steam_api.dll
+nosteam.cpp	513	/x64/steam_api64.dll
+nosteam.cpp	513	/steam_api64.dll
+nosteam.cpp	514	gbe_fork's steam_api could not be copied to 
+nosteam.cpp	514	.
+nosteam.cpp	517	# WinePS4's Library writes this before each start without Steam (Steam's own account)\n[user::general]\n
+nosteam.cpp	518	account_name
+nosteam.cpp	520	account_steamid
+nosteam.cpp	521	language
+nosteam.cpp	522	# WinePS4's Library writes this before each start without Steam\n
+nosteam.cpp	523	# DLC: only the ones installed through Steam (the app manifest's depots)\n[app::dlcs]\nunlock_all=0\n
+nosteam.cpp	525	DLC 
+nosteam.cpp	529	[app::paths]\n
+nosteam.cpp	529	..\\..\\..\\..\\
+nosteam.cpp	530	/steam_appid.txt
+nosteam.cpp	530	\n
+nosteam.cpp	530	/configs.user.ini
+nosteam.cpp	531	/configs.app.ini
+nosteam.cpp	532	gbe_fork's settings could not be written in 
+nosteam.cpp	532	.
+nosteam.cpp	541	 
+nosteam.cpp	553	WINEPS4_STEAM_API_DIR=
+nosteam.cpp	554	SteamAppId=
+nosteam.cpp	555	SteamGameId=
+nosteam.cpp	557	WINEPS4_WORKDIR=
+nosteam.cpp	561	/userdata/
+nosteam.cpp	563	\\
+nosteam.cpp	563	\\remote
+nosteam.cpp	564	GseSavePath=
+nosteam.cpp	564	\\
+nosteam.cpp	566	C:\\users\\ps4\\AppData\\Roaming\\GSE Saves\\
+nosteam.cpp	566	\\remote
+nosteam.cpp	568	desktop: start without Steam: appid 
+nosteam.cpp	568	, 
+nosteam.cpp	569	 
+nosteam.cpp	569	, as 
+nosteam.cpp	569	 (
+nosteam.cpp	569	, 
+nosteam.cpp	570	 DLC), Steam Cloud files in 
+nosteam.cpp	570	\n
+picture.cpp	4	picture.h
+picture.cpp	10	third_party/stb_image.h
+picture.cpp	12	C
+picture.cpp	82	not a picture WinePS4 can read
+picture.cpp	105	no picture in it
+picture.cpp	181	the picture could not be decoded (or is over 50 megapixels)
+picture.cpp	193	jpg
+picture.cpp	193	jpeg
+picture.cpp	193	jpe
+picture.cpp	193	jfif
+picture.cpp	193	png
+picture.cpp	193	bmp
+picture.cpp	193	gif
+picture.cpp	193	tga
+picture.cpp	193	psd
+picture.cpp	193	hdr
+picture.cpp	193	ppm
+picture.cpp	194	pgm
+picture.cpp	194	pnm
+picture.cpp	194	pbm
+picture.cpp	194	webp
+picture.cpp	194	heic
+picture.cpp	194	heif
+picture.cpp	194	tif
+picture.cpp	194	tiff
+picture.cpp	194	jp2
+picture.cpp	194	j2k
+picture.cpp	195	qoi
+picture.cpp	195	dds
+picture.cpp	195	sgi
+picture.cpp	195	pcx
+picture.cpp	195	pic
+ps4_canvas.cpp	25	ps4_canvas.h
+ps4_canvas.cpp	43	C
+ps4_canvas.cpp	85	rb
+ps4_canvas.cpp	96	PS4 launcher: font {} unreadable
+ps4_canvas.cpp	109	ltn0.pvf
+ps4_canvas.cpp	109	ltn4.pvf
+ps4_canvas.cpp	109	jpn0.pvf
+ps4_canvas.cpp	109	cn0.pvf
+ps4_canvas.cpp	109	kr0.pvf
+ps4_canvas.cpp	110	/preinst/common/font/
+ps4_canvas.cpp	110	SST-Roman.otf
+ps4_canvas.cpp	110	SST-Medium.otf
+ps4_canvas.cpp	110	SST-Bold.otf
+ps4_canvas.cpp	110	SST-Medium.otf
+ps4_canvas.cpp	111	SSTJpPro-Regular.otf
+ps4_canvas.cpp	111	DFHEI5-SONY.ttf
+ps4_canvas.cpp	111	SCEPS4Yoongd-Medium.otf
+ps4_canvas.cpp	112	/app0/fonts/
+ps4_canvas.cpp	112	Roboto-Regular.ttf
+ps4_canvas.cpp	112	Roboto-Bold.ttf
+ps4_canvas.cpp	121	launcher: no fonts, so no text
+ps4_canvas.cpp	136	launcher: fonts from {} ({} with the other scripts)
+ps4_canvas.cpp	139	PS4 {}
+ps4_canvas.cpp	797	...
+ps4_canvas.cpp	808	...
+screen.cpp	4	screen.h
+screen.cpp	14	C
+screen.cpp	15	sceKernelAllocateDirectMemory
+screen.cpp	16	sceKernelMapDirectMemory
+screen.cpp	17	sceKernelGetDirectMemorySize
+screen.cpp	32	WI
+screen.cpp	43	shell: %s\n
+screen.cpp	54	screen: sceVideoOutOpen failed (%08x)
+screen.cpp	63	screen: no direct memory for the screen (%08x %08x)
+screen.cpp	76	screen: sceVideoOutRegisterBuffers failed (%08x)
+screen.cpp	80	screen: ready (VideoOut %u, buffers %u-...)
+screen.cpp	103	C
+screen.cpp	106	Game Close detected
+screen.cpp	121	WINEPS4_DESKTOP_SUBMITDONE
+screen.cpp	122	1
+screen.cpp	126	/%s/common/lib/libSceGnmDriver.sprx
+screen.cpp	126	system
+screen.cpp	129	sceGnmSubmitDone
+screen.cpp	131	screen: the desktop calls sceGnmSubmitDone (module %08x): the compositor's resets finish between GPU programs
+screen.cpp	132	screen: sceGnmSubmitDone not found (module %08x)
+screen.cpp	148	screen: first frame (flip %08x)
+usbmouse.cpp	8	usbmouse.h
+usbmouse.cpp	17	C
+usbmouse.cpp	232	shell: USB mouse %04x:%04x gone\n
+usbmouse.cpp	305	shell: USB mouse %04x:%04x: open 0x%x (libSceMouse reads it)\n
+usbmouse.cpp	311	shell: USB mouse %04x:%04x iface %d: claim 0x%x (detach 0x%x; libSceMouse reads it)\n
+usbmouse.cpp	325	shell: USB mouse %04x:%04x iface %d read as it sends: X %d bits, Y %d bits%s\n
+usbmouse.cpp	326	, a wheel
+usbmouse.cpp	330	shell: USB mouse %04x:%04x iface %d: descriptor (%d bytes) not understood, boot protocol (0x%x)\n
+usbmouse.cpp	352	WINEPS4_USB_MOUSE
+usbmouse.cpp	353	0
+usbmouse.cpp	355	/system/common/lib/libSceUsbd.sprx
+usbmouse.cpp	357	shell: libSceUsbd did not load (0x%x): libSceMouse reads the mouse\n
+usbmouse.cpp	360	sceUsbdInit
+usbmouse.cpp	360	sceUsbdGetDeviceList
+usbmouse.cpp	361	sceUsbdFreeDeviceList
+usbmouse.cpp	362	sceUsbdGetDeviceDescriptor
+usbmouse.cpp	363	sceUsbdGetActiveConfigDescriptor
+usbmouse.cpp	364	sceUsbdFreeConfigDescriptor
+usbmouse.cpp	364	sceUsbdGetBusNumber
+usbmouse.cpp	365	sceUsbdGetDeviceAddress
+usbmouse.cpp	365	sceUsbdOpen
+usbmouse.cpp	366	sceUsbdClose
+usbmouse.cpp	366	sceUsbdDetachKernelDriver
+usbmouse.cpp	367	sceUsbdAttachKernelDriver
+usbmouse.cpp	367	sceUsbdClaimInterface
+usbmouse.cpp	368	sceUsbdReleaseInterface
+usbmouse.cpp	368	sceUsbdControlTransfer
+usbmouse.cpp	369	sceUsbdInterruptTransfer
+usbmouse.cpp	371	shell: libSceUsbd lacks a function: libSceMouse reads the mouse\n
+usbmouse.cpp	375	shell: libSceUsbd: init 0x%x; USB mice read as they send\n
+usbmouse.cpp	424	cmp esi, 4; jne scale
+usbmouse.cpp	427	C
+usbmouse.cpp	454	libSceMouse
+usbmouse.cpp	468	shell: libSceMouse's pointer speed stays (its code not writable: 0x%x)\n
+usbmouse.cpp	473	shell: libSceMouse gives the mouse's counts at every pointer speed (patched at +0x%x)\n
+usbmouse.cpp	476	shell: libSceMouse's pointer speed test not found (another firmware's library)\n
+usbmouse.cpp	480	shell: libSceMouse not loaded: nothing patched\n
+winwindows.cpp	2	winwindows.h
+winwindows.cpp	21	../port/include/ps4_display.h
+winwindows.cpp	22	shell.h
+winwindows.cpp	24	C
+winwindows.cpp	161	ssse3
+winwindows.cpp	302	shell: display: %s not opened: %s\n
+winwindows.cpp	312	shell: display: %s not mapped: %s\n
+winwindows.cpp	319	shell: display: %s isn't a program's frames\n
+winwindows.cpp	323	shell: display: process %d's frames in shared memory (%zu KiB)\n
+winwindows.cpp	376	display client
+winwindows.cpp	379	shell: display: bad message (type %u, size %u) from %d\n
+winwindows.cpp	387	shell: display: process %d connected\n
+winwindows.cpp	420	display
+winwindows.cpp	426	shell: display: accept: %s\n
+winwindows.cpp	498	shell: input: the wineserver did not take it\n
+winwindows.cpp	506	shell: display: socket: %s\n
+winwindows.cpp	515	shell: display: %s: %s\n
+winwindows.cpp	522	shell: display: programs' windows at %s\n
+winwindows.cpp	742	Window
+winwindows.cpp	868	C

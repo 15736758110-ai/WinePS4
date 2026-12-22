@@ -164,7 +164,7 @@ std::string copy_name(const std::string &folder, const std::string &name, bool d
     const std::string stem = dot == std::string::npos || dot == 0 ? name : name.substr(0, dot);
     const std::string ext = dot == std::string::npos || dot == 0 ? "" : name.substr(dot);
     for (int i = 1;; i++) {
-        const std::string candidate = stem + " - Copy" + (i > 1 ? " (" + std::to_string(i) + ")" : "") + ext;
+        const std::string candidate = stem + " - 副本" + (i > 1 ? " (" + std::to_string(i) + ")" : "") + ext;
         if (!exists(folder + "/" + candidate))
             return candidate;
     }
@@ -190,7 +190,7 @@ void paste_job(std::vector<std::string> sources, bool cut, std::string folder) {
     std::string error;
     for (const std::string &from : sources) {
         if (folder == from || folder.rfind(from + "/", 0) == 0) {
-            error = "The folder " + base_of(from) + " can't go inside itself";
+            error = "无法把文件夹 " + base_of(from) + " 放到它自身里面";
             break;
         }
         const std::string name = base_of(from);
@@ -248,7 +248,7 @@ bool start(const std::string &title) {
     return true;
 }
 
-std::string items_text(size_t n) { return std::to_string(n) + (n == 1 ? " item" : " items"); }
+std::string items_text(size_t n) { return std::to_string(n) + " 个项目"; }
 
 } // namespace
 
@@ -274,21 +274,21 @@ std::string make_file(const std::string &path) {
 
 std::string rename_entry(const std::string &from, const std::string &to) {
     if (exists(to))
-        return base_of(to) + " is already there";
+        return base_of(to) + " 已经存在";
     return rename(from.c_str(), to.c_str()) == 0 ? std::string() : why("无法重命名", from);
 }
 
 long long folder_size(const std::string &path, long long &items) { return tree_size(path, items); }
 
 bool job_paste(const std::vector<std::string> &sources, bool cut, const std::string &folder) {
-    if (!start((cut ? "Moving " : "Copying ") + items_text(sources.size())))
+    if (!start((cut ? "正在移动 " : "正在复制 ") + items_text(sources.size())))
         return false;
     std::thread(paste_job, sources, cut, folder).detach();
     return true;
 }
 
 bool job_delete(const std::vector<std::string> &paths) {
-    if (!start("Deleting " + items_text(paths.size())))
+    if (!start("正在删除 " + items_text(paths.size())))
         return false;
     std::thread(delete_job, paths).detach();
     return true;

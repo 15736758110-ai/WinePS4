@@ -528,7 +528,7 @@ static int copy_system32_from_lib( int repair )
             if (out) fprintf( out, "%s\n", line );
             continue;
         }
-        if (!told++) ps4_shell_status( "updating Windows' DLLs from this version (once, up to a minute)" );
+        if (!told++) ps4_shell_status( "正在用本版本更新 Windows 的 DLL 文件（一次性，最长约一分钟）" );
         if (!copy_file( src, dst, 0644 ))
         {
             logf_( "wineps4: could not copy %s: %s\n", src, strerror( errno ));
@@ -694,7 +694,7 @@ static void mend_prefix( const char *what )
 
     logf_( "wineps4: the C: drive is missing %s: putting back what is missing from the package (Settings > "
            "Diagnostics > C: drive check)\n", what );
-    ps4_shell_status( "mending the C: drive: Windows' files were missing (up to a minute)" );
+    ps4_shell_status( "正在修补 C: 盘：Windows 文件缺失（最长约一分钟）" );
     ok = copy_tree_missing( WINE_APP_DIR "/prefix/drive_c", PREFIX_DIR "/drive_c" );
     ok &= copy_system32_from_lib( 1 );
     links = mend_drive_links();
@@ -704,16 +704,16 @@ static void mend_prefix( const char *what )
     {
         logf_( "wineps4: the C: drive is still missing %s: is /data full? Settings > System > Remove WinePS4's "
                "files makes it again\n", still );
-        ps4_shell_notice( "The C: drive is missing Windows' files and could not be mended (is /data full?): "
-                          "Settings > System > Remove WinePS4's files makes it again" );
+        ps4_shell_notice( "C: 盘缺少 Windows 文件且无法修补（/data 是否已满？）："
+                          "在 设置 > 系统 > 删除 WinePS4 的文件 中可重新生成" );
     }
     else
     {
         if (copied_files == files)
-            snprintf( notice, sizeof(notice), "The C: drive's link was missing: made again" );
+            snprintf( notice, sizeof(notice), "C: 盘的链接缺失：已重新建立" );
         else
-            snprintf( notice, sizeof(notice), "The C: drive was missing Windows' files: %u put back from WinePS4's "
-                      "package%s", copied_files - files, links ? ", and its link made again" : "" );
+            snprintf( notice, sizeof(notice), "C: 盘缺少 Windows 文件：已从 WinePS4 的包中补回 %u 个%s",
+                      copied_files - files, links ? "，并重新建立了其链接" : "" );
         ps4_shell_notice( notice );
     }
 }
@@ -735,7 +735,7 @@ static void setup_prefix( void )
         return;
     }
     logf_( "wineps4: copying the prefix (" PREFIX_VERSION ") from " WINE_APP_DIR "/prefix\n" );
-    ps4_shell_status( "copying its files (first start of a version that has new ones, about a minute)" );
+    ps4_shell_status( "正在复制其文件（本版本有新文件时的首次启动，约一分钟）" );
     start = time( NULL );
     mkdir( PREFIX_DIR, 0777 );
     if (!copy_tree( WINE_APP_DIR "/prefix/drive_c", PREFIX_DIR "/drive_c" ) || !copy_system32_from_lib( 0 ) ||
@@ -1968,15 +1968,15 @@ static void *setup_thread( void *arg )
     const char *files_log = getenv( "WINEPS4_FILES_LOG" );
     int waited;
 
-    ps4_shell_status( "starting" );
+    ps4_shell_status( "正在启动" );
     setup_prefix();
     check_registry();
     make_user_folders();
     trim_windows_startup();
     add_user_defaults();
     add_system_defaults();
-    add_registry_keys( MONO_SUPPORT_DIR, "adding .NET's registry keys and folders (once)", "Wine Mono's support package" );
-    add_registry_keys( MEDIA_KEYS_DIR, "adding the video decoders' registry keys (once)", "the video decoders' classes" );
+    add_registry_keys( MONO_SUPPORT_DIR, "正在添加 .NET 的注册表键与文件夹（一次性）", "Wine Mono's support package" );
+    add_registry_keys( MEDIA_KEYS_DIR, "正在添加视频解码器的注册表键（一次性）", "the video decoders' classes" );
     install_dxvk();
     ps4_start_wineserver_listening();
     /* (its socket is there once the thread has opened it, before the registry loads: the first
@@ -1985,7 +1985,7 @@ static void *setup_thread( void *arg )
         usleep( 5000 );
     if (__atomic_load_n( &ps4_wineserver_stopped, __ATOMIC_SEQ_CST ))
     {
-        ps4_shell_status( "did not start: wineserver stopped (see /data/WinePS4/wine.log)" );
+        ps4_shell_status( "未能启动：wineserver 已停止（见 /data/WinePS4/wine.log）" );
         logf_( "wineps4: wineserver did not start\n" );
         return NULL;
     }

@@ -597,7 +597,7 @@ int ps4_local_spawn( char *const argv[], char *const envp[], int fd0, int fd1, i
         else if (local == 1) started = 1;
         else
         {
-            if (local == -1) ps4_shell_notice( "The PS4 runs 7 Windows processes at once at most: close a program first" );
+            if (local == -1) ps4_shell_notice( "PS4 最多同时运行 7 个 Windows 进程：请先关闭一个程序" );
             ret = local == -2 ? -ENOSYS : local == -1 ? -EAGAIN : -EIO;
             free( strings );
             return ret;
@@ -902,7 +902,7 @@ static void direct_guard( time_t *last_end )
     ps4_line_num( &l, (long long)(most >> 20) );
     ps4_line_str( &l, " MiB of Wine's memory) ended, its launcher starts it again" );
     guard_log( &l );
-    ps4_shell_notice( "Memory for programs was nearly used up: the launcher's window was restarted to free it" );
+    ps4_shell_notice( "程序可用的内存即将耗尽：已重启启动器的窗口以释放内存" );
 }
 
 static void *memory_guard( void *arg )
@@ -981,7 +981,7 @@ static void *memory_guard( void *arg )
         ps4_line_num( &l, (long long)(most >> 20) );
         ps4_line_str( &l, " MiB of it) ended, its launcher starts it again" );
         guard_log( &l );
-        ps4_shell_notice( "Memory for programs was nearly used up: the launcher's window was restarted to free it" );
+        ps4_shell_notice( "程序可用的内存即将耗尽：已重启启动器的窗口以释放内存" );
     }
     return NULL;
 }

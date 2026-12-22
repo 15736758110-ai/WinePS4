@@ -255,10 +255,10 @@ std::string input_buttons_name(uint32_t buttons) {
     static const std::pair<uint32_t, const char *> NAMES[] = {
         {ORBIS_PAD_BUTTON_TOUCH_PAD, "触控板"}, {ORBIS_PAD_BUTTON_OPTIONS, "OPTIONS"}, {ORBIS_PAD_BUTTON_L1, "L1"},
         {ORBIS_PAD_BUTTON_R1, "R1"},               {ORBIS_PAD_BUTTON_L2, "L2"},           {ORBIS_PAD_BUTTON_R2, "R2"},
-        {ORBIS_PAD_BUTTON_L3, "L3"},               {ORBIS_PAD_BUTTON_R3, "R3"},           {ORBIS_PAD_BUTTON_CROSS, "Cross"},
-        {ORBIS_PAD_BUTTON_CIRCLE, "Circle"},       {ORBIS_PAD_BUTTON_SQUARE, "Square"},   {ORBIS_PAD_BUTTON_TRIANGLE, "Triangle"},
-        {ORBIS_PAD_BUTTON_UP, "Up"},               {ORBIS_PAD_BUTTON_DOWN, "Down"},       {ORBIS_PAD_BUTTON_LEFT, "Left"},
-        {ORBIS_PAD_BUTTON_RIGHT, "Right"},
+        {ORBIS_PAD_BUTTON_L3, "L3"},               {ORBIS_PAD_BUTTON_R3, "R3"},           {ORBIS_PAD_BUTTON_CROSS, "叉"},
+        {ORBIS_PAD_BUTTON_CIRCLE, "圆"},       {ORBIS_PAD_BUTTON_SQUARE, "方块"},   {ORBIS_PAD_BUTTON_TRIANGLE, "三角"},
+        {ORBIS_PAD_BUTTON_UP, "上"},               {ORBIS_PAD_BUTTON_DOWN, "下"},       {ORBIS_PAD_BUTTON_LEFT, "左"},
+        {ORBIS_PAD_BUTTON_RIGHT, "右"},
     };
     std::string s;
     for (const auto &[bit, name] : NAMES)
