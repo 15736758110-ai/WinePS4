@@ -10,19 +10,14 @@ jobs:
     steps:
       - name: 列出可用 clang 与版本
         run: |
-          ls -l /usr/bin/clang* /usr/lib/llvm-*/bin/clang 2>/dev/null | head -20
+          ls -l /usr/bin/clang* 2>/dev/null | head -20
           for c in clang clang-13 clang-14 clang-15 clang-16 clang-17 clang-18 clang-19; do
             if command -v $c >/dev/null 2>&1; then echo "$c -> $($c --version | head -1)"; fi
           done
       - name: 逐个版本试编 const 结构体静态初始化
         run: |
-          cat > /tmp/p.c <<'C'
-          struct m { int a; long b; };
-          static const struct m n = { 1, 2 };
-          struct midi { struct m messages[2]; };
-          struct midi d = { { n, n } };
-          int main(void) { return 0; }
-C
+          printf '%s\n' 'struct m { int a; long b; };' 'static const struct m n = { 1, 2 };' 'struct midi { struct m messages[2]; };' 'struct midi d = { { n, n } };' 'int main(void) { return 0; }' > /tmp/p.c
+          cat /tmp/p.c
           for c in clang clang-13 clang-14 clang-15 clang-16 clang-17 clang-18 clang-19; do
             command -v $c >/dev/null 2>&1 || continue
             for t in i686-windows x86_64-windows; do
