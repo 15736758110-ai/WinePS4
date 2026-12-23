@@ -76,6 +76,9 @@ jobs:
           set -e
           mkdir -p "$WORK/build/wine-wow64" "$WORK/install/wine-wow64"
           cd "$WORK/build/wine-wow64"
+          # wineps4.drv/vulkan.c 用了 SSSE3 的 _mm_shuffle_epi8，而 Wine 默认只开到 SSE2，
+          # 宿主 gcc 会报 target specific option mismatch，所以宿主侧统一带 -mssse3。
+          export CFLAGS="-O2 -mssse3"
           "$WORK/src/wine/configure" --enable-archs=i386,x86_64 \
             --prefix="$WORK/install/wine-wow64" \
             --without-x --without-wayland --without-freetype --without-gstreamer --without-pulse --without-alsa \
@@ -88,20 +91,22 @@ jobs:
 
       - name: make（编 PE 的 DLL、程序与工具）
         run: |
-          set -e
+          set -e -o pipefail
           cd "$WORK/build/wine-wow64"
           make -j"${{ inputs.jobs }}" 2>&1 | tee build.log
-          echo "make 结束，退出码 0"
+          echo "make 成功结束"
 
       - name: 结果核对
         run: |
           set -e
           cd "$WORK/build/wine-wow64"
           echo "编译器版本："; ./tools/winebuild --version 2>&1 || true
-          echo "--- 生成的 PE 文件统计（i386 / x86_64）"
-          find . -name '*.dll' -o -name '*.exe' | sed 's#.*/##' | sort | uniq -c | sort -rn | head -20 || true
-          echo "x86_64 目标十进制数：$(find . -path '*x86_64*' -name '*.dll' -o -path '*x86_64*' -name '*.exe' | wc -l)"
-          echo "i386 目标文件数：$(find . -path '*i386*' -name '*.dll' -o -path '*i386*' -name '*.exe' | wc -l)"
+          echo "--- 生成的 PE 文件统计"
+          echo "PE 文件总数：$(find . \( -name '*.dll' -o -name '*.exe' \) -type f | wc -l)"
+          echo "其中 x86_64 目录下：$(find . -path '*x86_64*' \( -name '*.dll' -o -name '*.exe' \) -type f | wc -l)"
+          echo "其中 i386 目录下：$(find . -path '*i386*' \( -name '*.dll' -o -name '*.exe' \) -type f | wc -l)"
+          echo "--- 关键工具"
+          ls -l tools/winebuild/winebuild tools/widl/widl tools/wmc/wmc tools/wrc/wrc 2>/dev/null || true
           echo "--- 磁盘"
           df -h /
           du -sh "$WORK"/* 2>/dev/null | sort -h | tail -6
@@ -112,7 +117,7 @@ jobs:
         with:
           name: wine-pc-build-logs
           path: |
-            /mnt/wine-build/build/wine-wow64/configure.log
-            /mnt/wine-build/build/wine-wow64/build.log
+            /mnt/wine-build/build/wine-wow64/*.log
+            ${{ github.workspace }}/../wine-build/build/wine-wow64/*.log
           if-no-files-found: warn
           retention-days: 7
